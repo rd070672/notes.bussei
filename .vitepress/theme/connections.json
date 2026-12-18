@@ -173,5 +173,26 @@
       "Clebsch–Gordan係数の計算",
       "https://tools.bussei.jp/tools/clebsch-gordan"
     ]
+  ],
+  "/calc/elastic-constant": [
+    [
+      "AI",
+      "無機結晶の弾性特性を比較",
+      "https://ai.bussei.jp/#database"
+    ]
+  ],
+  "/data/db-materials-project": [
+    [
+      "AI",
+      "無機結晶の弾性特性を比較",
+      "https://ai.bussei.jp/#database"
+    ]
+  ],
+  "/data/materials-informatics": [
+    [
+      "AI",
+      "無機結晶の弾性特性を比較",
+      "https://ai.bussei.jp/#database"
+    ]
   ]
 }

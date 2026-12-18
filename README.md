@@ -27,7 +27,7 @@
 :::
 ```
 
-3. `npm.cmd run docs:dev` で解答の開閉、図、数式を確認し、Ctrl+C で停止して `.\up` で公開します。4サイトを同時に更新するときは親フォルダで `.\bussei\up-all --check` の後に `.\bussei\up-all` を使えます。
+3. `npm.cmd run docs:dev` で解答の開閉、図、数式を確認し、Ctrl+C で停止して `.\up` で公開します。5サイトを同時に更新するときは親フォルダで `.\bussei\up-all --check` の後に `.\bussei\up-all` を使えます。
 
 ## ビルドと公開
 
