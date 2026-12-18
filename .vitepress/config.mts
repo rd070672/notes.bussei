@@ -195,7 +195,7 @@ export default defineConfig({
 
     footer: {
       message: '<a href="/about">運営情報</a> <a href="/privacy">プライバシーポリシー</a> <a href="https://bussei.jp/contact">お問い合わせ</a>' ,
-      copyright: '<a href="/about#copyright">© 2026　著作権表示</a>',
+      copyright: '<a href="/about#copyright">© 2026– Bussei.jp. All rights reserved.</a>',
     },
   },
 

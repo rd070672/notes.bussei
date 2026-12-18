@@ -2,7 +2,7 @@
   "/exp/vsm": [
     [
       "Tools",
-      "磁化・磁場単位変換",
+      "磁化・磁場の単位換算",
       "https://tools.bussei.jp/tools/magnetic-units"
     ],
     [
@@ -14,7 +14,7 @@
   "/calc/damping-maelas-loss": [
     [
       "Tools",
-      "FMR・ダンピング定数解析",
+      "強磁性共鳴（FMR）の解析",
       "https://tools.bussei.jp/tools/fmr"
     ],
     [
@@ -26,7 +26,7 @@
   "/calc/perturbation-maelas": [
     [
       "Tools",
-      "磁歪・磁気弾性定数変換",
+      "磁歪と磁気弾性定数の換算",
       "https://tools.bussei.jp/tools/magnetostriction"
     ],
     [
@@ -38,7 +38,7 @@
   "/calc/domain-wall-movement": [
     [
       "Tools",
-      "磁壁幅・交換長計算",
+      "磁壁幅と交換長の計算",
       "https://tools.bussei.jp/tools/domain-wall"
     ],
     [
@@ -50,38 +50,38 @@
   "/exp/softmag-rf-phys": [
     [
       "Tools",
-      "表皮深さ計算",
+      "表皮深さの計算",
       "https://tools.bussei.jp/tools/skin-depth"
     ]
   ],
   "/elem/table": [
     [
       "Tools",
-      "at.%⇔wt.%変換",
+      "組成の換算（at.%・wt.%）",
       "https://tools.bussei.jp/tools/composition"
     ],
     [
       "Tools",
-      "元素物性データベース",
+      "元素の物性データベース",
       "https://tools.bussei.jp/tools/elements"
     ]
   ],
   "/exp/sr-xafs": [
     [
       "Tools",
-      "X線吸収端・蛍光X線",
+      "X線吸収端と蛍光X線",
       "https://tools.bussei.jp/tools/xray"
     ],
     [
       "Tools",
-      "XAFS試料厚さ計算",
+      "XAFS測定用の試料厚さ",
       "https://tools.bussei.jp/tools/xafs"
     ]
   ],
   "/exp/xps": [
     [
       "Tools",
-      "XPS結合エネルギー検索",
+      "XPS結合エネルギーの検索",
       "https://tools.bussei.jp/tools/xps"
     ]
   ],
@@ -93,7 +93,7 @@
     ],
     [
       "Tools",
-      "混合エンタルピー計算",
+      "混合エンタルピーの計算",
       "https://tools.bussei.jp/tools/mixing"
     ]
   ],
@@ -105,7 +105,7 @@
     ],
     [
       "Tools",
-      "粉末XRDシミュレーション",
+      "粉末X線回折（XRD）",
       "https://tools.bussei.jp/tools/xrd"
     ],
     [
@@ -117,12 +117,12 @@
   "/exp/ebsd": [
     [
       "Tools",
-      "結晶方位・極点図計算",
+      "結晶方位と極点図",
       "https://tools.bussei.jp/tools/pole-figure"
     ],
     [
       "Tools",
-      "結晶界面設計",
+      "結晶界面のモデリング",
       "https://tools.bussei.jp/tools/interface"
     ],
     [
@@ -134,12 +134,12 @@
   "/exp/tem": [
     [
       "Tools",
-      "TEM像・電子回折",
+      "TEM像と電子回折図形",
       "https://tools.bussei.jp/tools/tem"
     ],
     [
       "Tools",
-      "平均自由行程計算",
+      "平均自由行程の計算",
       "https://tools.bussei.jp/tools/mean-free-path"
     ],
     [
@@ -151,7 +151,7 @@
   "/calc/fem-maelas": [
     [
       "Tools",
-      "薄膜応力・反り計算",
+      "薄膜応力と基板の反り",
       "https://tools.bussei.jp/tools/film-stress"
     ],
     [
@@ -163,14 +163,14 @@
   "/calc/phase-diagram": [
     [
       "Tools",
-      "二元系状態図シミュレーション",
+      "二元系状態図の計算",
       "https://tools.bussei.jp/tools/binary-phase"
     ]
   ],
   "/exp/clebsch-gordan": [
     [
       "Tools",
-      "Clebsch–Gordan係数計算",
+      "Clebsch–Gordan係数の計算",
       "https://tools.bussei.jp/tools/clebsch-gordan"
     ]
   ]

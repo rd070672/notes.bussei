@@ -36,29 +36,29 @@ recent:
 
 hero:
   text: "Notes | Bussei.jp"
-  tagline: "材料科学と物性物理の基礎から、<br>実験・計算・データ解析の手法と応用まで"
+  tagline: "物性物理と材料科学の基礎<br>実験・計算・データ解析の手引き"
   actions:
     - theme: brand
-      text: About
+      text: このサイトについて
       link: /about
 
     - theme: alt
-      text: Favorite
+      text: お気に入り
       link: /favorites
 
 features:
   - title: 理論・計算
-    details: 電子状態や相平衡をどのように計算するか。目的に応じたモデルの選び方と計算例を紹介します。
+    details: 電子状態や相平衡の計算例をもとに、モデルの選び方と計算結果の見方を解説します。
     link: "#計算"
     linkText: 理論・計算の目次へ
 
   - title: 実験
-    details: 試料をどう作り、何を測るか。試料作製の手順と、測定値から物性を読み取る方法を紹介します。
+    details: 薄膜の作製から磁化測定、放射光を用いた分光測定まで、実験の手順と測定原理を解説します。
     link: "#実験"
     linkText: 実験の目次へ
 
   - title: データサイエンス
-    details: 材料データから何を予測できるか。データの可視化から、予測モデルの構築と評価までを扱います。
+    details: 材料データを可視化し、組成や結晶構造から物性を予測するモデルを作成・評価します。
     link: "#データサイエンス"
     linkText: データサイエンスの目次へ
 
