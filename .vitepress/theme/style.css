@@ -44,17 +44,17 @@
   --vp-c-default-3: var(--vp-c-gray-3);
   --vp-c-default-soft: var(--vp-c-gray-soft);
 
-  /* 画像の上とダークモードでは淡い藤色、白地では同系色の濃い紫。 */
-  --wiki-lavender: #bfafdf;
-  --wiki-lavender-hover: #d5c7ef;
-  --wiki-lavender-pressed: #ae99d1;
-  --wiki-ink: #211a32;
-  --vp-c-brand-1: #66508b;
-  --vp-c-brand-2: #513a78;
-  --vp-c-brand-3: #705695;
-  --vp-c-brand-soft: rgb(112 86 149 / 11%);
-  --vp-c-divider: #e4deec;
-  --vp-c-border: #c7bdd6;
+  /* 写真上とダークモードには明るいティールを使用。 */
+  --notes-teal: #99ede3;
+  --notes-teal-hover: #c2f9f2;
+  --notes-teal-pressed: #6ed7cb;
+  --notes-ink: #092e2a;
+  --vp-c-brand-1: #0b756c;
+  --vp-c-brand-2: #095d57;
+  --vp-c-brand-3: #0c786f;
+  --vp-c-brand-soft: rgb(13 148 136 / 11%);
+  --vp-c-divider: #dbe6e4;
+  --vp-c-border: #b5ceca;
 
   --vp-c-tip-1: var(--vp-c-brand-1);
   --vp-c-tip-2: var(--vp-c-brand-2);
@@ -82,17 +82,17 @@
   --vp-button-brand-hover-text: var(--vp-c-bg);
   --vp-button-brand-hover-bg: var(--vp-c-brand-2);
   --vp-button-brand-active-text: var(--vp-c-bg);
-  --vp-button-brand-active-bg: #443066;
+  --vp-button-brand-active-bg: #07504a;
 }
 
 .dark {
-  --vp-c-brand-1: var(--wiki-lavender);
-  --vp-c-brand-2: var(--wiki-lavender-hover);
-  --vp-c-brand-3: #74599b;
-  --vp-c-brand-soft: rgb(180 155 219 / 15%);
-  --vp-c-divider: #3b3546;
-  --vp-c-border: #554b65;
-  --vp-button-brand-active-bg: var(--wiki-lavender-pressed);
+  --vp-c-brand-1: var(--notes-teal);
+  --vp-c-brand-2: var(--notes-teal-hover);
+  --vp-c-brand-3: #0d9488;
+  --vp-c-brand-soft: rgb(94 210 194 / 15%);
+  --vp-c-divider: #343f40;
+  --vp-c-border: #4a605e;
+  --vp-button-brand-active-bg: var(--notes-teal-pressed);
 }
 
 @media (min-width: 640px) {
@@ -128,22 +128,22 @@
 
 /* 背景画像は両モードとも暗いので、3つのリンクを同じ配色にする。 */
 .VPHomeHero {
-  --vp-button-brand-bg: var(--wiki-lavender);
-  --vp-button-brand-hover-bg: var(--wiki-lavender-hover);
-  --vp-button-brand-active-bg: var(--wiki-lavender-pressed);
+  --vp-button-brand-bg: var(--notes-teal);
+  --vp-button-brand-hover-bg: var(--notes-teal-hover);
+  --vp-button-brand-active-bg: var(--notes-teal-pressed);
   --vp-button-alt-bg: var(--vp-button-brand-bg);
   --vp-button-alt-hover-bg: var(--vp-button-brand-hover-bg);
   --vp-button-alt-active-bg: var(--vp-button-brand-active-bg);
-  --vp-button-brand-text: var(--wiki-ink);
-  --vp-button-brand-hover-text: var(--wiki-ink);
-  --vp-button-brand-active-text: var(--wiki-ink);
-  --vp-button-alt-text: var(--wiki-ink);
-  --vp-button-alt-hover-text: var(--wiki-ink);
-  --vp-button-alt-active-text: var(--wiki-ink);
+  --vp-button-brand-text: var(--notes-ink);
+  --vp-button-brand-hover-text: var(--notes-ink);
+  --vp-button-brand-active-text: var(--notes-ink);
+  --vp-button-alt-text: var(--notes-ink);
+  --vp-button-alt-hover-text: var(--notes-ink);
+  --vp-button-alt-active-text: var(--notes-ink);
 }
 
 .VPHomeHero .VPButton:focus-visible {
-  outline: 2px solid #f6f2ff;
+  outline: 2px solid #effffb;
   outline-offset: 3px;
 }
 
@@ -448,11 +448,11 @@
 }
 
 .VPNavBar.home.top:not(.screen-open) :is(.VPNavBarMenuLink.active, .VPNavBarMenuLink:hover, .VPFlyout > .button:hover, .VPSocialLink:hover) {
-  color: var(--wiki-lavender-hover);
+  color: var(--notes-teal-hover);
 }
 
 .VPNavBar.home.top:not(.screen-open) :is(.VPNavBarAppearance, .VPNavBarSocialLinks)::before {
-  background-color: var(--wiki-lavender);
+  background-color: var(--notes-teal);
 }
 
 .home-hero-background .VPFeature {

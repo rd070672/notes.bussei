@@ -146,7 +146,7 @@ try {
             if ($path -notin $local) { throw "確認中に変更がありました。 $path" }
         }
         if ($selected.Count) {
-            Invoke-WikiGit diff --cached --check
+            Invoke-WikiGit -c core.whitespace=cr-at-eol diff --cached --check
             Invoke-WikiGit commit -m ('Notes | Bussei.jp を更新 ' + (Get-Date -Format 'yyyy-MM-dd HH:mm'))
         }
     }

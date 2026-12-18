@@ -1,6 +1,6 @@
 # AdSenseとAmazonアソシエイトの導入 {#github-pagesでの有料広告の設定の仕方}
 
-wiki | bussei.jp では、Google AdSenseのコードを全ページの共通設定に置き、Amazonアソシエイトの書籍リンクを教科書の紹介記事に限って掲載した。設定時に判断に迷ったのは、管理画面で登録が済んだあと、何をすれば読者の画面に広告が現れるのかという点である。
+Notes | Bussei.jp では、Google AdSenseのコードを全ページの共通設定に置き、Amazonアソシエイトの書籍リンクを教科書の紹介記事に限って掲載した。設定時に判断に迷ったのは、管理画面で登録が済んだあと、何をすれば読者の画面に広告が現れるのかという点である。
 
 ## 参考ドキュメント
 
@@ -28,7 +28,7 @@ GitHubは[利用規定の第10項](https://docs.github.com/ja/site-policy/accept
 
 ## 2. AdSenseにサイトを追加する
 
-[Google AdSense](https://adsense.google.com/) のサイト一覧から新しいサイトを追加する。ここで指定するのは `bussei.wiki` のようなドメイン名である。リポジトリ名や記事のパスとの違いは、関連記事「[独自ドメインの取得とDNS設定](/sys/website-domain#_3-github-pagesで先にサイトを開く)」の第3節に示した。
+[Google AdSense](https://adsense.google.com/) のサイト一覧から新しいサイトを追加する。ここで指定するのは `bussei.jp` のようなドメイン名である。リポジトリ名や記事のパスとの違いは、関連記事「[独自ドメインの取得とDNS設定](/sys/website-domain#_3-github-pagesで先にサイトを開く)」の第3節に示した。
 
 登録時に表示された所有権の確認方法は次の三つであった。三つとも同じ場所に貼り付けると考えると、`ads.txt` の扱いで迷う。
 
@@ -42,7 +42,7 @@ GitHubは[利用規定の第10項](https://docs.github.com/ja/site-policy/accept
 
 ## 3. 全ページに一度だけ入れる
 
-wiki | bussei.jp では全記事に共通する `.vitepress/config.mts` の [head 設定](https://vitepress.dev/reference/site-config#head)に、次の要素を加えた。
+Notes | Bussei.jp では全記事に共通する `.vitepress/config.mts` の [head 設定](https://vitepress.dev/reference/site-config#head)に、次の要素を加えた。
 
 ```ts
 head: [
@@ -59,7 +59,7 @@ head: [
 
 ## 4. ads.txtとrobots.txtを公開する
 
-wiki | bussei.jp では `srcDir: 'src'` を指定しているので、[公開用ディレクトリ](https://vitepress.dev/guide/asset-handling#the-public-directory)の `src/public/ads.txt` にAdSenseが示す一行を保存した。
+Notes | Bussei.jp では `srcDir: 'src'` を指定しているので、[公開用ディレクトリ](https://vitepress.dev/guide/asset-handling#the-public-directory)の `src/public/ads.txt` にAdSenseが示す一行を保存した。
 
 ```text
 google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
@@ -69,9 +69,9 @@ google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
 
 | リポジトリ内の場所 | 公開先 | 開いたときに読む箇所 |
 | --- | --- | --- |
-| `src/public/ads.txt` | [ads.txt](https://bussei.wiki/ads.txt) | Googleの販売者情報の行 |
-| `src/public/robots.txt` | [robots.txt](https://bussei.wiki/robots.txt) | クロールの指定とサイトマップのURL |
-| ビルド時に自動生成 | [sitemap.xml](https://bussei.wiki/sitemap.xml) | 公開記事のURL |
+| `src/public/ads.txt` | [ads.txt](https://notes.bussei.jp/ads.txt) | Googleの販売者情報の行 |
+| `src/public/robots.txt` | [robots.txt](https://notes.bussei.jp/robots.txt) | クロールの指定とサイトマップのURL |
+| ビルド時に自動生成 | [sitemap.xml](https://notes.bussei.jp/sitemap.xml) | 公開記事のURL |
 
 `robots.txt` には次の内容を入れた。検索ロボットに閲覧を許可する範囲を示し、サイトマップの場所を知らせる。これを置いてもAdSenseの審査や検索結果への掲載が自動的に完了するわけではない。
 
@@ -79,7 +79,7 @@ google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
 User-agent: *
 Allow: /
 
-Sitemap: https://bussei.wiki/sitemap.xml
+Sitemap: https://notes.bussei.jp/sitemap.xml
 ```
 
 ### GitHubで更新を反映する
@@ -105,7 +105,7 @@ GitHub Actionsが更新を公開したら、AdSenseでコードの配置を確�
 
 ## 6. Amazonにサイトと紹介内容を登録する
 
-[Amazonアソシエイト・セントラル](https://affiliate.amazon.co.jp/)で、紹介リンクを置くサイトのURLと内容を登録する。wiki | bussei.jp のように自分で解説記事を執筆して教科書を紹介するサイトなら、サイトの種類はコンテンツメディア、パブリッシャー、ブロガーに該当する選択肢が近い。紹介内容は、例えば次のように具体化できる。
+[Amazonアソシエイト・セントラル](https://affiliate.amazon.co.jp/)で、紹介リンクを置くサイトのURLと内容を登録する。Notes | Bussei.jp のように自分で解説記事を執筆して教科書を紹介するサイトなら、サイトの種類はコンテンツメディア、パブリッシャー、ブロガーに該当する選択肢が近い。紹介内容は、例えば次のように具体化できる。
 
 > 材料科学と物性物理を学ぶ学生向けに、基礎理論、実験、計算手法を解説する。各記事で取り上げた教科書や関連する専門書を紹介する。
 
@@ -115,7 +115,7 @@ Amazonの[申請審査の案内](https://affiliate.amazon.co.jp/help/node/topic/
 
 ## 7. 一冊のリンクを作る
 
-アソシエイト・ツールバーをオンにしても、wiki | bussei.jp には何も追加されない。ツールバーが現れる場所は、運営者がログインしているAmazonの商品ページである。そこで選んだ本へのリンクを作成し、自分の原稿かテンプレートに組み込んで初めて読者に届く。
+アソシエイト・ツールバーをオンにしても、Notes | Bussei.jp には何も追加されない。ツールバーが現れる場所は、運営者がログインしているAmazonの商品ページである。そこで選んだ本へのリンクを作成し、自分の原稿かテンプレートに組み込んで初めて読者に届く。
 
 1. Amazon.co.jpで紹介する書籍を開き、著者、版、上巻・下巻、紙版・電子版を確認する。
 2. [アソシエイト・ツールバー](https://affiliate.amazon.co.jp/help/node/topic/GJMMT7G4C8K4Y3AY)のリンク生成を開き、使用するトラッキングIDを選ぶ。
@@ -171,7 +171,7 @@ relatedBooks:
 
 ## 10. 読者に伝えること
 
-wiki | bussei.jp では[プライバシーポリシー](/privacy)に広告配信、Cookie、紹介料の扱いを記載した。読者がリンクを選ぶ時点で広告と分かる表示と、サイトの運営者がプログラムに参加していることの明示は、それぞれ目的が異なる。Amazonは参加の事実を目立つように示すことを求めている。ポリシーへのリンクを置いただけでこの条件を満たすとは限らない。掲載位置を含めて運営規約と照合する必要がある。
+Notes | Bussei.jp では[プライバシーポリシー](/privacy)に広告配信、Cookie、紹介料の扱いを記載した。読者がリンクを選ぶ時点で広告と分かる表示と、サイトの運営者がプログラムに参加していることの明示は、それぞれ目的が異なる。Amazonは参加の事実を目立つように示すことを求めている。ポリシーへのリンクを置いただけでこの条件を満たすとは限らない。掲載位置を含めて運営規約と照合する必要がある。
 
 ## まとめと展望
 

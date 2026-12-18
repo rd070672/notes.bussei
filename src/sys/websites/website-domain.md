@@ -2,6 +2,8 @@
 
 ムームードメインで取得した `bussei.wiki` をGitHub Pagesに接続し、HTTPSで記事を開けるようにした。取得から公開までの設定と、その後Google Search Consoleに登録する際に追加したDNSレコードを、入力欄ごとに示す。
 
+この記事は移行前の設定例です。現在は解説記事を [Notes](https://notes.bussei.jp/)、計算ツールを [Tools](https://tools.bussei.jp/) で公開しています。
+
 ## 参考ドキュメント
 
 1. ムームードメイン [ドメインのお申し込み手順](https://support.muumuu-domain.com/hc/ja/articles/360046369653)
@@ -139,7 +141,7 @@ Search Consoleでドメインを登録すると、GitHubでの確認とは別の
 
 `bussei.wiki` ではルートに4件のAレコードとGoogleの確認用TXTレコードを置いている。
 
-最後にSearch Consoleの「サイトマップ」から [sitemap.xml](https://bussei.wiki/sitemap.xml) を送信し、読み取り結果を確認する。ドメインの所有権を確認できても、個々の記事が検索対象に登録されたとは限らない。記事ごとの状態はURL検査で調べる。
+最後にSearch Consoleの「サイトマップ」から公開先ごとのサイトマップを送信し、読み取り結果を確認する。現在の公開先は [Notes のサイトマップ](https://notes.bussei.jp/sitemap.xml) と [Tools のサイトマップ](https://tools.bussei.jp/sitemap.xml) である。ドメインの所有権を確認できても、個々の記事が検索対象に登録されたとは限らない。記事ごとの状態はURL検査で調べる。
 
 <RelatedReading href="/sys/access-analysis#_1-1-ga4-解析・集計の本体" />
 
