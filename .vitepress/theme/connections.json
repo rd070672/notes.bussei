@@ -52,6 +52,11 @@
       "Tools",
       "表皮深さの計算",
       "https://tools.bussei.jp/tools/skin-depth"
+    ],
+    [
+      "AI",
+      "軟磁性薄帯の透磁率と磁気損失",
+      "https://ai.bussei.jp/ribbons"
     ]
   ],
   "/elem/table": [
@@ -165,6 +170,11 @@
       "Tools",
       "二元系状態図の計算",
       "https://tools.bussei.jp/tools/binary-phase"
+    ],
+    [
+      "AI",
+      "二元系状態図の相境界と不変反応",
+      "https://ai.bussei.jp/phase"
     ]
   ],
   "/exp/clebsch-gordan": [
@@ -193,6 +203,18 @@
       "AI",
       "無機結晶の弾性特性を比較",
       "https://ai.bussei.jp/#database"
+    ],
+    [
+      "AI",
+      "Fe/MgO 圧粉磁心の保磁力予測",
+      "https://ai.bussei.jp/composites"
+    ]
+  ],
+  "/exp/sr-amorphous": [
+    [
+      "AI",
+      "三元合金の非晶質形成と組成",
+      "https://ai.bussei.jp/glass"
     ]
   ]
 }

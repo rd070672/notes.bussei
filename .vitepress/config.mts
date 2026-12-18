@@ -61,6 +61,8 @@ export default defineConfig({
   ...math,
   markdown: {
     ...math.markdown,
+    // Cython のソースと表示名を維持し、Python の共通構文を色分けする。
+    languageAlias: { cython: 'python' },
     preConfig(md) {
       // タイトル直後に執筆日といいねを置く。末尾は記事フッターで表示する。
       md.core.ruler.after('block', 'article-favorite', state => {
