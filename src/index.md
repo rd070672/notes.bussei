@@ -36,19 +36,19 @@ recent:
 
 hero:
   text: "Notes | Bussei.jp"
-  tagline: "物性物理と材料科学の基礎<br>実験・計算・データ解析の手引き"
+  tagline: "物性物理と材料科学の基礎<br>実験・計算・データ解析へ応用"
   actions:
     - theme: brand
-      text: このサイトについて
+      text: About
       link: /about
 
     - theme: alt
-      text: お気に入り
+      text: Favorite
       link: /favorites
 
 features:
   - title: 理論・計算
-    details: 電子状態や相平衡の計算例をもとに、モデルの選び方と計算結果の見方を解説します。
+    details: 電子状態や相平衡の計算例をもとに、モデルの選び方と計算結果について解説します。
     link: "#計算"
     linkText: 理論・計算の目次へ
 
