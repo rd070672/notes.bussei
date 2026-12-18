@@ -30,7 +30,7 @@ GitHub Pagesは、GitHubに置いたファイルからウェブサイトを公�
 GitHubの `Settings → Pages` には、公開元を選ぶ `Source` という欄がある。ここで決めるのは、読者に渡すファイルをどのように用意するかである。
 
 - `Deploy from a branch` を選ぶと、指定したブランチのルートまたは `/docs` を公開元にできる。次節では完成したHTMLを `main` ブランチのルートに置く。
-- `GitHub Actions` を選ぶと、指定した処理でHTMLを生成して公開できる。wiki | bussei.jp ではMarkdownの原稿をVitePressで変換し、出力をGitHub Pagesに渡している。
+- `GitHub Actions` を選ぶと、指定した処理でHTMLを生成して公開できる。Notes ではMarkdownの原稿をVitePressで変換し、出力をGitHub Pagesに渡している。
 
 ブランチとは、変更履歴を管理する系列のことである。以下では、初期状態のブランチ名が `main` であるとする。
 

@@ -1,8 +1,8 @@
 # 独自ドメインの取得とDNS設定 {#ウェブサイトのドメイン取得と設定方法}
 
-ムームードメインで取得した `bussei.wiki` をGitHub Pagesに接続し、HTTPSで記事を開けるようにした。取得から公開までの設定と、その後Google Search Consoleに登録する際に追加したDNSレコードを、入力欄ごとに示す。
+ムームードメインで取得した独自ドメインをGitHub Pagesに接続し、HTTPSで記事を公開する。DNSの設定からGoogle Search Consoleの所有権確認まで、入力例を示す。
 
-この記事は移行前の設定例です。現在は解説記事を [Notes](https://notes.bussei.jp/)、計算ツールを [Tools](https://tools.bussei.jp/) で公開しています。
+以下では実際の設定例をもとに、ドメイン名を `example.com` に置き換えた。操作時には自分が管理しているドメイン名を使う。
 
 ## 参考ドキュメント
 
@@ -12,15 +12,15 @@
 
 ## 1. 名前とファイルを管理する場所
 
-ウェブサイトを開くときに入力する `https://bussei.wiki/sys/website` には、通信方式、ドメイン名、記事へのパスが含まれる。ムームードメインで取得するのはこのうち `bussei.wiki` の部分である。記事を一つ追加するたびにドメインを取得したり、DNSの設定を増やしたりする必要はない。
+ウェブサイトを開くときに入力する `https://example.com/sys/website` には、通信方式、ドメイン名、記事へのパスが含まれる。ムームードメインで取得するのはこのうち `example.com` の部分である。記事を一つ追加するたびにドメインを取得したり、DNSの設定を増やしたりする必要はない。
 
-ドメイン名と接続先を対応付ける仕組みをDNS（Domain Name System）という。ブラウザが `bussei.wiki` の接続先を調べると、DNSからGitHub PagesのIPアドレスが返る。問い合わせに使うのはホスト名であり、記事のパス `/sys/website` は含めない。GitHub Pagesは、アクセスされたドメイン名に対応するサイトから、指定したパスのページを返す。
+ドメイン名と接続先を対応付ける仕組みをDNS（Domain Name System）という。ブラウザが `example.com` の接続先を調べると、DNSからGitHub PagesのIPアドレスが返る。問い合わせに使うのはホスト名であり、記事のパス `/sys/website` は含めない。GitHub Pagesは、アクセスされたドメイン名に対応するサイトから、指定したパスのページを返す。
 
-| 管理するもの | wiki \| bussei.jp で使う場所 | 設定する内容 |
+| 管理するもの | 設定する場所 | 設定する内容 |
 | --- | --- | --- |
 | ドメインの契約 | ムームードメイン | 名前、登録者、契約期間、更新 |
 | 名前の問い合わせへの応答 | ムームーDNS | 接続先や所有権を確認するためのレコード |
-| 公開先の割り当て | GitHubのリポジトリ設定 | どのサイトを `bussei.wiki` として公開するか |
+| 公開先の割り当て | GitHubのリポジトリ設定 | どのサイトを `example.com` として公開するか |
 | 記事と公開ファイル | VitePressとGitHub Actions | 原稿からHTMLを生成してGitHub Pagesに送る |
 | 検索での確認 | Google Search Console | 所有権、検索結果への登録状況、サイトマップ |
 
@@ -28,7 +28,7 @@
 
 ## 2. ムームードメインで取得する
 
-[ムームードメイン](https://muumuu-domain.com/)の検索欄で希望する名前を調べる。例えば `bussei` という文字列が同じでも、`bussei.jp` と `bussei.wiki` は別々に登録し、別々に更新するドメインである。片方を取得しても、もう片方の管理権限は得られない。
+[ムームードメイン](https://muumuu-domain.com/)の検索欄で希望する名前を調べる。例えば `example` という文字列が同じでも、`example.jp` と `example.com` は別々に登録し、別々に更新するドメインである。片方を取得しても、もう片方の管理権限は得られない。
 
 1. 希望するドメインを検索し、取得可能な候補をカートに追加する。末尾の綴り、取得料金、更新料金を確認する。
 2. カートから申込みに進み、ムームーIDでログインする。初回はIDを作成して画面の案内に従い認証する。
@@ -57,7 +57,7 @@ GitHubにはアカウントの設定とリポジトリの設定の両方に `Pag
 
 例えばGitHubから `_github-pages-challenge-USERNAME.example.com` と指定された場合、`example.com` を管理するムームーDNSのサブドメイン欄には `_github-pages-challenge-USERNAME` だけを入れる。`USERNAME` や確認用文字列は自分の管理画面に表示された値を使う。
 
-確認後、公開対象のリポジトリで `Settings → Pages → Custom domain` にドメイン名を入力して `Save` を押す。今回の入力値は `bussei.wiki` であり、`https://` や末尾のスラッシュは付けない。ウェブ用のAレコードやCNAMEレコードをGitHub側に向けるのは、この保存を済ませた後である。
+確認後、公開対象のリポジトリで `Settings → Pages → Custom domain` にドメイン名を入力して `Save` を押す。今回の入力値は `example.com` であり、`https://` や末尾のスラッシュは付けない。ウェブ用のAレコードやCNAMEレコードをGitHub側に向けるのは、この保存を済ませた後である。
 
 ## 5. ムームーDNSの入力欄を読む
 
@@ -82,7 +82,7 @@ DNSの問い合わせに答えるサーバーをネームサーバーという�
 
 ## 6. ルートとwwwを設定する
 
-`bussei.wiki` のように先頭に `www` が付かないドメインを、ここではルートドメインと呼ぶ。wiki | bussei.jp はこの名前を正式な公開先とし、`www.bussei.wiki` からも同じサイトに到達できるようにしている。
+`example.com` のように先頭に `www` が付かないドメインを、ここではルートドメインと呼ぶ。この例ではこの名前を正式な公開先とし、`www.example.com` からも同じサイトに到達できるようにしている。
 
 次の表は2026年12月17日に公開DNSから取得した応答を、ムームーDNSの入力形式に直したものである。Aレコードの値はGitHub公式の一覧と照合した。CNAMEの参照先は第3節と同じく、アカウント名を `USERNAME` に置き換えて示す。
 
@@ -98,7 +98,7 @@ Aレコードは名前をIPv4アドレスに対応付ける。表の4件は、�
 
 CNAMEは別のホスト名を参照するレコードである。`www` にCNAMEを設定する場合、同じ `www` には別のAレコードなどを共存させない。ルートに登録した4件のAレコードは名前が違うため、そのまま使える。
 
-DNSのCNAMEと、GitHubのリポジトリに置くことがある `CNAME` ファイルは役割が異なる。ブランチから公開するとGitHubがそのファイルを作る場合がある。wiki | bussei.jp のように独自のGitHub Actionsワークフローから公開する構成では、リポジトリの `CNAME` ファイルは不要である。
+DNSのCNAMEと、GitHubのリポジトリに置くことがある `CNAME` ファイルは役割が異なる。ブランチから公開するとGitHubがそのファイルを作る場合がある。独自のGitHub Actionsワークフローから公開する構成では、リポジトリの `CNAME` ファイルは不要である。
 
 ## 7. HTTPSと記事の表示を確かめる
 
@@ -108,9 +108,9 @@ DNSのCNAMEと、GitHubのリポジトリに置くことがある `CNAME` ファ
 
 | 入力したURL | 最終URL | 最終HTTPステータス |
 | --- | --- | --- |
-| `http://bussei.wiki/` | `https://bussei.wiki/` | 200 |
-| `https://www.bussei.wiki/` | `https://bussei.wiki/` | 200 |
-| `https://bussei.wiki/` | `https://bussei.wiki/` | 200 |
+| `http://example.com/` | `https://example.com/` | 200 |
+| `https://www.example.com/` | `https://example.com/` | 200 |
+| `https://example.com/` | `https://example.com/` | 200 |
 
 DNSが決めるのは接続先であり、ブラウザのアドレス欄を `www` なしのURLに変えるのはウェブサーバーからの転送である。したがって、DNSの値とブラウザの最終URLは別々に調べる。
 
@@ -118,7 +118,7 @@ DNSが決めるのは接続先であり、ブラウザのアドレス欄を `www
 
 HTTPSでトップページを開けても、画像やCSSだけが読み込めないことがある。ブラウザの開発者ツールで、取得に失敗したファイルのURLに移行前のリポジトリ名が残っていないかを調べる。
 
-wiki | bussei.jp では独自ドメインの直下に公開するため、`.vitepress/config.mts` で `base: '/'`、サイトマップには `sitemap: { hostname: 'https://bussei.wiki' }` を指定した。
+この例では独自ドメインの直下に公開するため、`.vitepress/config.mts` で `base: '/'`、サイトマップには `sitemap: { hostname: 'https://example.com' }` を指定した。
 
 <RelatedReading href="/sys/website-wiki#_5-2-vitepressの-base-設定-重要" />
 
@@ -129,7 +129,7 @@ wiki | bussei.jp では独自ドメインの直下に公開するため、`.vite
 Search Consoleでドメインを登録すると、GitHubでの確認とは別のTXTレコードが発行される。先に設定した行を残し、Google用の行を追加する。
 
 1. [Google Search Console](https://search.google.com/search-console/)でプロパティを追加し、種類に「ドメイン」を選ぶ。
-2. `bussei.wiki` のようにドメイン名を入力し、TXTによる確認を選択する。
+2. `example.com` のようにドメイン名を入力し、TXTによる確認を選択する。
 3. `google-site-verification=` から始まる文字列を先頭から末尾までコピーする。
 4. ムームーDNSの設定2で、サブドメインを空欄、種別をTXTとし、内容にコピーした文字列を入れて新しい行として保存する。
 5. Googleの画面に戻り「確認」を押す。所有権の確認後もこのTXTレコードを維持する。
@@ -139,7 +139,7 @@ Search Consoleでドメインを登録すると、GitHubでの確認とは別の
 | GitHub Pages | `_github-pages-challenge-USERNAME` など、GitHubが指定した名前の左側 | GitHubが発行した値 |
 | Google Search Consoleのドメインプロパティ | ルートを確認する場合は空欄 | `google-site-verification=` を含む全文 |
 
-`bussei.wiki` ではルートに4件のAレコードとGoogleの確認用TXTレコードを置いている。
+`example.com` ではルートに4件のAレコードとGoogleの確認用TXTレコードを置いている。
 
 最後にSearch Consoleの「サイトマップ」から公開先ごとのサイトマップを送信し、読み取り結果を確認する。現在の公開先は [Notes のサイトマップ](https://notes.bussei.jp/sitemap.xml) と [Tools のサイトマップ](https://tools.bussei.jp/sitemap.xml) である。ドメインの所有権を確認できても、個々の記事が検索対象に登録されたとは限らない。記事ごとの状態はURL検査で調べる。
 
@@ -152,10 +152,10 @@ Search Consoleでドメインを登録すると、GitHubでの確認とは別の
 WindowsのPowerShellでは `Resolve-DnsName` でレコードの種類を指定できる。以下は公開中の設定を読み取る例である。自分のサイトで試す場合は、問い合わせ先の名前を置き換える。
 
 ```powershell
-Resolve-DnsName -Name bussei.wiki -Type NS
-Resolve-DnsName -Name bussei.wiki -Type A
-Resolve-DnsName -Name www.bussei.wiki -Type CNAME
-Resolve-DnsName -Name bussei.wiki -Type TXT
+Resolve-DnsName -Name example.com -Type NS
+Resolve-DnsName -Name example.com -Type A
+Resolve-DnsName -Name www.example.com -Type CNAME
+Resolve-DnsName -Name example.com -Type TXT
 ```
 
 今回のNSの応答は `dns01.muumuu-domain.com` と `dns02.muumuu-domain.com` であった。Aレコードは表の4件が揃うことを確認する。表示順は変わり得る。CNAMEの結果で `USERNAME.github.io.` のように末尾にピリオドが表示されることがあるが、これは完全なドメイン名の表記である。

@@ -3,12 +3,12 @@
 layout: home
 
 recent:
+  sys/access-analysis: "2026-12-19"
+  sys/website-domain: "2026-12-19"
+  sys/website-wiki: "2026-12-19"
+  sys/website: "2026-12-19"
   calc/phase-diagram: "2026-12-19"
-  sys/access-analysis: "2026-12-18"
   sys/github-pages-ads: "2026-12-18"
-  sys/website-domain: "2026-12-18"
-  sys/website-wiki: "2026-12-18"
-  sys/website: "2026-12-18"
   exp/moke: "2026-12-18"
   exp/ion-milling-bl25su: "2026-12-18"
   calc/aimd-amorphous: "2026-12-18"

@@ -2,11 +2,7 @@
 
 ### 2026-12-19
 
-- 解説記事を [Notes](https://notes.bussei.jp/)、計算ツールを [Tools](https://tools.bussei.jp/) に移行しました。
-
-### 2026-12-18
-
-- サイト名を「wiki | bussei.jp」に変更。公開URLは引き続き [https://bussei.wiki/](https://bussei.wiki/) を使用。
+- 解説記事を [Notes](https://notes.bussei.jp/)、計算ツールを [Tools](https://tools.bussei.jp/) で公開しています。
 
 ### 2026-12-17
 
@@ -15,7 +11,7 @@
 - ウェブサイトの管理に関する記事の重複を整理し、関連する手順を各記事の該当節から参照できるようにした。
 
 ### 2026-12-16
-- サイト名を Bussei.wiki に変更し、独自ドメインに移行。
+- 独自ドメインでの公開を開始。
 - [大強度陽子加速器施設J-PARC](exp/j-parc) を公開。
 - [2026年ノーベル化学賞](other/nobel2026-chem) を公開。
 - [2026年ノーベル物理学賞](other/nobel2026-phys) を公開。
