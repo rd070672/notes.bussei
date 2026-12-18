@@ -1,0 +1,76 @@
+name: Deploy VitePress site to Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 日本時間 09:23・21:23。push と手動実行は公開中の集計結果を引き継ぐ。
+    - cron: '23 0,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # VitePress uses the last commit for each page's lastUpdated timestamp.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+      - name: Install dependencies
+        run: npm ci
+      - name: Test ranking
+        run: node --test tests/*.test.mjs
+      - name: Restore rendered math
+        uses: actions/cache@v5
+        with:
+          path: .cache/mathjax.json
+          key: mathjax-${{ runner.os }}-${{ hashFiles('package-lock.json', '.vitepress/math-cache.mjs') }}-${{ hashFiles('src/**/*.md') }}
+          restore-keys: |
+            mathjax-${{ runner.os }}-${{ hashFiles('package-lock.json', '.vitepress/math-cache.mjs') }}-
+      - name: Build with VitePress and prepare ranking
+        env:
+          MATH_CACHE: disk
+        run: |
+          node .vitepress/theme/build-ranking.mjs &
+          ranking_pid=$!
+          npm run docs:build
+          wait "$ranking_pid"
+          mv ranking.json .vitepress/dist/ranking.json
+      - name: Record the deployed commit
+        run: printf '%s\n' "$GITHUB_SHA" > .vitepress/dist/revision.txt
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

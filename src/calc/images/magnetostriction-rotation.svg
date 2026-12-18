@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="506" viewBox="0 0 640 506" role="img" aria-labelledby="title desc">
+<title id="title">磁化方向と棒の長さ</title>
+<desc id="desc">正の飽和磁歪30 ppmの棒。測定方向を固定すると、平行と反平行の長さは等しく、垂直のときとの差は450 nm。</desc>
+<style>@media (prefers-color-scheme: dark){[stroke="#ffffff"]{stroke:#1b2027}[fill="#ffffff"]{fill:#1b2027}[stroke="#172f42"]{stroke:#eef3f9}[fill="#172f42"]{fill:#eef3f9}[stroke="#4b6273"]{stroke:#c7d6df}[fill="#4b6273"]{fill:#c7d6df}[stroke="#006b92"]{stroke:#6ad6f8}[fill="#006b92"]{fill:#6ad6f8}[stroke="#a44210"]{stroke:#ffac76}[fill="#a44210"]{fill:#ffac76}[stroke="#cedee6"]{stroke:#415565}[fill="#cedee6"]{fill:#415565}[stroke="#def1f6"]{stroke:#1b4353}[fill="#def1f6"]{fill:#1b4353}[stroke="#fbe8d9"]{stroke:#522f22}[fill="#fbe8d9"]{fill:#522f22}[stroke="#ecf2f5"]{stroke:#2b3841}[fill="#ecf2f5"]{fill:#2b3841}[stroke="#668295"]{stroke:#9fb6c6}[fill="#668295"]{fill:#9fb6c6}}</style>
+<rect x="0" y="0" width="640" height="506" fill="#ffffff" stroke="none" stroke-width="1"/>
+<g font-family="Arial, Meiryo, Yu Gothic, Noto Sans JP, sans-serif" font-weight="400">
+<text x="20" y="41" font-size="23" fill="#172f42" text-anchor="start" font-weight="400">磁化方向</text>
+<text x="297" y="41" font-size="23" fill="#172f42" text-anchor="middle" font-weight="400">長さを測る向き</text>
+<text x="615" y="41" font-size="23" fill="#172f42" text-anchor="end" font-weight="400">長さの変化</text>
+<line x1="176" y1="62" x2="420" y2="62" stroke="#4b6273" stroke-width="2.2"/>
+<polyline points="410.799,55.972 420,62 410.799,68.028" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#4b6273" stroke-width="2.2"/>
+<rect x="144" y="104" width="306" height="58" fill="#def1f6" stroke="#006b92" stroke-width="1.8"/>
+<rect x="169" y="98" width="256" height="70" fill="none" stroke="#4b6273" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="72" y="140" font-size="23" fill="#172f42" text-anchor="middle" font-weight="400">平行</text>
+<text x="616" y="140" font-size="25" fill="#172f42" text-anchor="end" font-weight="400">+300 nm</text>
+<line x1="245" y1="133" x2="349" y2="133" stroke="#006b92" stroke-width="4"/>
+<polyline points="338.126,125.876 349,133 338.126,140.124" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#006b92" stroke-width="4"/>
+<rect x="182" y="213" width="230" height="84" fill="#fbe8d9" stroke="#a44210" stroke-width="1.8"/>
+<rect x="169" y="220" width="256" height="70" fill="none" stroke="#4b6273" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="72" y="262" font-size="23" fill="#172f42" text-anchor="middle" font-weight="400">垂直</text>
+<text x="616" y="262" font-size="25" fill="#172f42" text-anchor="end" font-weight="400">−150 nm</text>
+<line x1="297" y1="282" x2="297" y2="228" stroke="#a44210" stroke-width="4"/>
+<polyline points="289.876,238.874 297,228 304.124,238.874" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#a44210" stroke-width="4"/>
+<rect x="144" y="348" width="306" height="58" fill="#def1f6" stroke="#006b92" stroke-width="1.8"/>
+<rect x="169" y="342" width="256" height="70" fill="none" stroke="#4b6273" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="72" y="384" font-size="23" fill="#172f42" text-anchor="middle" font-weight="400">反平行</text>
+<text x="616" y="384" font-size="25" fill="#172f42" text-anchor="end" font-weight="400">+300 nm</text>
+<line x1="349" y1="377" x2="245" y2="377" stroke="#006b92" stroke-width="4"/>
+<polyline points="255.874,384.124 245,377 255.874,369.876" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#006b92" stroke-width="4"/>
+<line x1="43" y1="468" x2="93" y2="468" stroke="#4b6273" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="104" y="475" font-size="22" fill="#172f42" text-anchor="start" font-weight="400">基準長 10.0 mm</text>
+<line x1="340" y1="467" x2="390" y2="467" stroke="#172f42" stroke-width="3"/>
+<polyline points="380.799,460.972 390,467 380.799,473.028" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#172f42" stroke-width="3"/>
+<text x="404" y="475" font-size="22" fill="#172f42" text-anchor="start" font-weight="400">磁化</text>
+<text x="610" y="475" font-size="21" fill="#4b6273" text-anchor="end" font-weight="400">変形は拡大</text>
+</g>
+</svg>

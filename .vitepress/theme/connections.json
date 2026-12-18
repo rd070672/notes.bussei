@@ -1,0 +1,177 @@
+{
+  "/exp/vsm": [
+    [
+      "Tools",
+      "磁化・磁場単位変換",
+      "https://tools.bussei.jp/tools/magnetic-units"
+    ],
+    [
+      "Review",
+      "交替磁性における量子幾何からの巨大スピン磁化",
+      "https://review.bussei.jp/topic/2605/2026-05_altermagnet-quantum-geometry"
+    ]
+  ],
+  "/calc/damping-maelas-loss": [
+    [
+      "Tools",
+      "FMR・ダンピング定数解析",
+      "https://tools.bussei.jp/tools/fmr"
+    ],
+    [
+      "Review",
+      "金属強磁性体における超低ギルバートダンピング：界面スピン軌道相互作用の制御と低損失磁気デバイスへの道",
+      "https://review.bussei.jp/topic/2604/2026-04_FeCo-ultralow-damping"
+    ]
+  ],
+  "/calc/perturbation-maelas": [
+    [
+      "Tools",
+      "磁歪・磁気弾性定数変換",
+      "https://tools.bussei.jp/tools/magnetostriction"
+    ],
+    [
+      "Review",
+      "磁歪と磁気ダンピングの第一原理的解明",
+      "https://review.bussei.jp/focus/miura/2026-05_magnetostriction-damping"
+    ]
+  ],
+  "/calc/domain-wall-movement": [
+    [
+      "Tools",
+      "磁壁幅・交換長計算",
+      "https://tools.bussei.jp/tools/domain-wall"
+    ],
+    [
+      "Review",
+      "渦電流損失の起源に迫る：アモルファス／ナノ結晶リボンにおける磁壁緩和ダイナミクスの実時間計測",
+      "https://review.bussei.jp/focus/mbn/2026-05_MBN-DomainWall"
+    ]
+  ],
+  "/exp/softmag-rf-phys": [
+    [
+      "Tools",
+      "表皮深さ計算",
+      "https://tools.bussei.jp/tools/skin-depth"
+    ]
+  ],
+  "/elem/table": [
+    [
+      "Tools",
+      "at.%⇔wt.%変換",
+      "https://tools.bussei.jp/tools/composition"
+    ],
+    [
+      "Tools",
+      "元素物性データベース",
+      "https://tools.bussei.jp/tools/elements"
+    ]
+  ],
+  "/exp/sr-xafs": [
+    [
+      "Tools",
+      "X線吸収端・蛍光X線",
+      "https://tools.bussei.jp/tools/xray"
+    ],
+    [
+      "Tools",
+      "XAFS試料厚さ計算",
+      "https://tools.bussei.jp/tools/xafs"
+    ]
+  ],
+  "/exp/xps": [
+    [
+      "Tools",
+      "XPS結合エネルギー検索",
+      "https://tools.bussei.jp/tools/xps"
+    ]
+  ],
+  "/calc/thermodynamics-calc": [
+    [
+      "Tools",
+      "エリンガム図",
+      "https://tools.bussei.jp/tools/ellingham"
+    ],
+    [
+      "Tools",
+      "混合エンタルピー計算",
+      "https://tools.bussei.jp/tools/mixing"
+    ]
+  ],
+  "/exp/xrd": [
+    [
+      "Tools",
+      "結晶構造ビューア",
+      "https://tools.bussei.jp/tools/crystal/"
+    ],
+    [
+      "Tools",
+      "粉末XRDシミュレーション",
+      "https://tools.bussei.jp/tools/xrd"
+    ],
+    [
+      "Review",
+      "結晶生成AIの安定性問題：MLIPの物理知識を生成モデルへ転移するCrystalREPA",
+      "https://review.bussei.jp/topic/2605/2026-05-14_CrystalREPA"
+    ]
+  ],
+  "/exp/ebsd": [
+    [
+      "Tools",
+      "結晶方位・極点図計算",
+      "https://tools.bussei.jp/tools/pole-figure"
+    ],
+    [
+      "Tools",
+      "結晶界面設計",
+      "https://tools.bussei.jp/tools/interface"
+    ],
+    [
+      "Review",
+      "3d/5d複合酸化物ヘテロ界面における電荷移動と電子状態制御——電気陰性度が拓く新しい界面物性工学",
+      "https://review.bussei.jp/topic/2603/2026-03_oxide-heterostructure-charge-transfer"
+    ]
+  ],
+  "/exp/tem": [
+    [
+      "Tools",
+      "TEM像・電子回折",
+      "https://tools.bussei.jp/tools/tem"
+    ],
+    [
+      "Tools",
+      "平均自由行程計算",
+      "https://tools.bussei.jp/tools/mean-free-path"
+    ],
+    [
+      "Review",
+      "ナノ結晶の「生きている」表面──液中ミリ秒電子顕微鏡と深層学習が明かす可逆的結晶化揺らぎ",
+      "https://review.bussei.jp/topic/2603/2026-03_liquid-cell-TEM-nanocrystal-dynamics"
+    ]
+  ],
+  "/calc/fem-maelas": [
+    [
+      "Tools",
+      "薄膜応力・反り計算",
+      "https://tools.bussei.jp/tools/film-stress"
+    ],
+    [
+      "Review",
+      "ハフニア薄膜の二つの強誘電相：菱面体晶 R 相と斜方晶 OIII 相の正体と安定化メカニズム",
+      "https://review.bussei.jp/topic/2604/2026-04_hafnia-ferroelectric-phases"
+    ]
+  ],
+  "/calc/phase-diagram": [
+    [
+      "Tools",
+      "二元系状態図シミュレーション",
+      "https://tools.bussei.jp/tools/binary-phase"
+    ]
+  ],
+  "/exp/clebsch-gordan": [
+    [
+      "Tools",
+      "Clebsch–Gordan係数計算",
+      "https://tools.bussei.jp/tools/clebsch-gordan"
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "duplicate": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "duplicate",
+    "reason",
+    "related"
+  ],
+  "additionalProperties": false
+}

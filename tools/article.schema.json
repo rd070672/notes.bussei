@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "newTopic": {
+      "type": "boolean"
+    },
+    "difference": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "after": {
+      "type": "string"
+    },
+    "markdown": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "newTopic",
+    "difference",
+    "id",
+    "after",
+    "markdown"
+  ],
+  "additionalProperties": false
+}
