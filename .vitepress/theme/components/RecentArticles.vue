@@ -15,6 +15,12 @@ const filtered = computed(() => articles.value.filter(a => !selected.value || se
 const visible = computed(() => expanded.value ? filtered.value : filtered.value.slice(0, previewCount))
 watch(selected, () => { expanded.value = false })
 
+function restore() {
+  selected.value = ''
+  expanded.value = false
+  section.value?.querySelector('select')?.focus({ preventScroll: true })
+}
+
 async function toggleArticles(event: MouseEvent) {
   const button = event.currentTarget as HTMLButtonElement
   expanded.value = !expanded.value
@@ -52,6 +58,10 @@ function formatDate(date: string) {
         </select>
       </label>
     </div>
+    <div v-if="selected || expanded" class="recent-state">
+      <span role="status">{{ selected || '全カテゴリ' }}　{{ visible.length }} / {{ filtered.length }} 件を表示</span>
+      <button type="button" @click="restore">初期表示に戻す</button>
+    </div>
     <div v-for="[date, items] in groups" :key="date" class="day">
       <time :datetime="date">{{ formatDate(date) }}更新</time>
       <ul>
@@ -72,7 +82,7 @@ function formatDate(date: string) {
     </p>
     <button v-if="filtered.length > previewCount" type="button" class="toggle"
       :aria-expanded="expanded" @click="toggleArticles">
-      {{ expanded ? '折りたたむ' : 'もっと見る' }}
+      {{ expanded ? '最初の12件だけ表示' : '残りの' + (filtered.length - previewCount) + '件を表示' }}
     </button>
     <div class="history"><a :href="withBase('/changelog')">更新履歴を見る</a></div>
   </section>
@@ -83,6 +93,15 @@ function formatDate(date: string) {
   margin-top: 64px;
   position: relative;
 }
+.recent-state {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 4px 12px; margin-top: 10px; font-size: 14px; color: var(--vp-c-text-2);
+}
+.recent-state button {
+  color: var(--vp-c-brand-1); font-weight: 600; min-height: 40px;
+  padding: 6px 12px; border-radius: 8px; background: var(--vp-c-brand-soft);
+}
+.recent-state button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .recent-header {
   display: flex;
   flex-wrap: wrap;
