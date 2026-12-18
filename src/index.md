@@ -3,6 +3,7 @@
 layout: home
 
 recent:
+  calc/phase-diagram: "2026-12-19"
   sys/access-analysis: "2026-12-18"
   sys/github-pages-ads: "2026-12-18"
   sys/website-domain: "2026-12-18"
@@ -32,7 +33,6 @@ recent:
   data/kalman-filter: "2026-12-14"
   data/analysis: "2026-06-02"
   data/neural-entropy: "2026-03-03"
-  other/industry5: "2026-03-03"
 
 hero:
   text: "Notes | Bussei.jp"
