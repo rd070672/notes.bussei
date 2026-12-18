@@ -4,7 +4,9 @@ import { useData } from 'vitepress'
 
 const { frontmatter, page } = useData()
 const enabled = computed(() =>
-  page.value.relativePath === 'index.md' || frontmatter.value.pageClass === 'article-page'
+  page.value.relativePath === 'index.md' ||
+  /^tools?[-/]/.test(page.value.relativePath) ||
+  frontmatter.value.pageClass === 'article-page'
 )
 const controls = [
   { direction: 'up', label: 'ページの先頭へ' },
@@ -35,7 +37,7 @@ function jump(direction: 'up' | 'down') {
 <style scoped>
 .page-scroll {
   position: fixed;
-  right: calc(16px + env(safe-area-inset-right));
+  right: calc(clamp(6px, (var(--series-gutter) - 44px) / 2, 16px) + env(safe-area-inset-right));
   bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 10;
   display: grid;
@@ -49,14 +51,14 @@ function jump(direction: 'up' | 'down') {
   height: 44px;
   border: 1px solid currentColor;
   border-radius: 50%;
-  background: #202026;
-  color: var(--wiki-lavender);
+  background: var(--vp-c-bg-elv);
+  color: var(--vp-c-brand-1);
   box-shadow: 0 2px 6px rgb(0 0 0 / 16%);
   pointer-events: auto;
 }
 .page-scroll button:hover {
-  background: #2d2937;
-  color: var(--wiki-lavender-hover);
+  background: color-mix(in srgb, var(--accent) 10%, var(--vp-c-bg-elv));
+  color: var(--vp-c-brand-1);
 }
 .page-scroll button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .up { transform: rotate(180deg); }
@@ -67,6 +69,7 @@ function jump(direction: 'up' | 'down') {
   .page-scroll button::before { content: ''; position: absolute; inset: -3px; }
   .page-scroll svg { width: 20px; height: 20px; }
 }
+:global(body:has(.VPNavScreen, .VPLocalSearchBox, dialog[open]) .page-scroll) { display: none; }
 @media print {
   .page-scroll { display: none; }
 }
