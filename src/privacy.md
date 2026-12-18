@@ -17,7 +17,7 @@ Notes | Bussei.jp（notes.bussei.jp）では、記事の改善にアクセス解
 
 ## アクセス解析
 
-Google タグ マネージャーで計測用のタグを管理しています。設定に応じて記事の閲覧数や参照元を集計し、記事の内容や目次の改善に役立てます。
+Bussei.jp、Review、Notes、Tools、AI では、記事や機能の改善とサイト間の移動の把握に Google アナリティクスを共同で利用しています。Google タグ マネージャーを通じて、閲覧したページの URL、参照元、端末・ブラウザの情報、スクロールやリンクのクリックなどの操作に関する情報が Google に送信されます。集計には Cookie が使われることがあります。
 
 対応するブラウザでは、[Google アナリティクス オプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)を使って、Google アナリティクスへのデータ送信を停止できます。
 
