@@ -35,7 +35,7 @@ function reset() {
       </g>
       <text x="221" y="301">B の濃度（wt.%）</text>
       <text x="280" y="87">液相 L</text>
-      <text x="128" :y="t < 760 ? 158 : 194">α + L</text><text x="327" y="171">L + β</text>
+      <text x="141" :y="t < 760 ? 158 : 194">α + L</text><text x="319" y="192">L + β</text>
       <text x="65" y="209">α</text><text x="376" y="209">β</text>
       <text x="220" y="247">α + β</text>
       <path :d="'M'+x(c)+' 29V269'" class="guide" style="opacity:.32"/>
@@ -65,7 +65,7 @@ function reset() {
 </template>
 
 <style scoped>
-.lever {margin:1.5em auto;padding:16px;border:1px solid var(--vp-c-divider);border-radius:12px;font-size:15px;line-height:1.7;font-variant-numeric:tabular-nums}
+.lever {scroll-margin-top:124px;margin:1.5em auto;padding:16px;border:1px solid var(--vp-c-divider);border-radius:12px;font-size:15px;line-height:1.7;font-variant-numeric:tabular-nums}
 figcaption {font-weight:600}
 svg {display:block;width:100%;max-width:550px;margin:12px auto 20px;overflow:visible;text-anchor:middle;fill:currentColor;font-size:15px}
 path {fill:none;stroke:currentColor;stroke-width:1.5}
