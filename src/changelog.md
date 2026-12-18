@@ -1,5 +1,9 @@
 # 更新履歴
 
+### 2026-12-19
+
+- 解説記事を [Notes](https://notes.bussei.jp/)、計算ツールを [Tools](https://tools.bussei.jp/) に移行しました。
+
 ### 2026-12-18
 
 - サイト名を「wiki | bussei.jp」に変更。公開URLは引き続き [https://bussei.wiki/](https://bussei.wiki/) を使用。

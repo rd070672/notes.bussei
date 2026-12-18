@@ -5,19 +5,19 @@ next: false
 
 # プライバシーポリシー
 
-wiki | bussei.jp は、記事の改善に Google アナリティクスを、広告の配信に Google AdSense を利用します。このページでは、各サービスに送信される情報と、閲覧者が設定を変更する方法を説明します。
+Notes | Bussei.jp（notes.bussei.jp）では、記事の改善にアクセス解析を、広告の配信に Google AdSense を利用します。このページでは、各サービスに送信される情報と、閲覧者が設定を変更する方法を説明します。
 
 ## 閲覧時に送信される情報
 
 ページを開くと、閲覧したページの URL や IP アドレスなどがブラウザから Google に送信されます。Google は、ブラウザに Cookie を保存したり、保存済みの Cookie を読み取ったりすることがあります。詳しくは [Google による情報の利用方法](https://policies.google.com/technologies/partner-sites?hl=ja)をご覧ください。
 
-## 結晶構造ビューア
+## 計算ツールの利用
 
-結晶構造ビューアは、選択したファイルの名前・内容や手入力した結晶構造をブラウザ内で処理し、サイト運営者や外部サービスに送信しません。PNG・CIF・POSCAR の保存も端末内で完結します。
+リンク先の計算ツールや結晶構造ビューアでの入力データの取り扱いは、[Tools のプライバシーポリシー](https://tools.bussei.jp/privacy)をご覧ください。
 
 ## アクセス解析
 
-当サイトでは、Google タグマネージャーを通じて Google アナリティクスを利用しています。記事ごとの閲覧数や、どのページから記事に移動したかを集計し、記事の内容や目次の改善に役立てます。
+Google タグ マネージャーで計測用のタグを管理しています。設定に応じて記事の閲覧数や参照元を集計し、記事の内容や目次の改善に役立てます。
 
 対応するブラウザでは、[Google アナリティクス オプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)を使って、Google アナリティクスへのデータ送信を停止できます。
 
@@ -31,7 +31,7 @@ Google 以外の配信事業者については、[Google が認定する広告�
 
 ## Amazon アソシエイト
 
-Amazonのアソシエイトとして、wiki | bussei.jp は適格販売により収入を得ています。記事末尾の「関連書籍」で広告と表示したリンクには、紹介元を識別するための ID が含まれます。リンクを開いた後の情報の取り扱いについては、[Amazon.co.jp のプライバシー規約](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010)をご覧ください。
+Amazonのアソシエイトとして、Notes | Bussei.jp は適格販売により収入を得ています。記事末尾の「関連書籍」で広告と表示したリンクには、紹介元を識別するための ID が含まれます。リンクを開いた後の情報の取り扱いについては、[Amazon.co.jp のプライバシー規約](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010)をご覧ください。
 
 ## お気に入りといいね数の集計
 
