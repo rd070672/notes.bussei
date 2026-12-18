@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 // 移行コミットの日付で旧記事の更新日が上書きされるのを防ぐ。
 const first = new Set(execFileSync('git', ['log','--format=%ct','--grep=^Migrate Bussei ','-1'], {encoding:'utf8'}).trim().split('\n').map(s => Number(s)*1000))
 function originalUpdate(page, date) {
-  if (date && (!page.lastUpdated || first.has(page.lastUpdated))) page.lastUpdated = Date.parse(date + 'T00:00:00+09:00')
+  if (date && (!page.lastUpdated || first.has(page.lastUpdated))) page.lastUpdated = typeof date === 'number' ? date : Date.parse(date + 'T00:00:00+09:00')
 }
 import { fileURLToPath, URL } from 'node:url'
 import { spawnSync } from 'node:child_process'
@@ -84,7 +84,7 @@ export default defineConfig({
   },
   transformPageData(page) {
     const { relativePath, frontmatter } = page
-    originalUpdate(page, dates.updated[relativePath])
+    originalUpdate(page, dates.updated[page.filePath ?? relativePath])
     const article = articleForPath(relativePath)
     if (relativePath === 'index.md') {
       frontmatter.recent = catalog.recent(frontmatter.recent)
@@ -95,7 +95,7 @@ export default defineConfig({
       frontmatter.pageClass = 'article-page'
       frontmatter.articleLink = article.link
       frontmatter.relatedReading = related.get(article.link.slice(1))
-      frontmatter.writtenOn = dates.written[relativePath] ?? writingDates.get(article.link)
+      frontmatter.writtenOn = dates.written[page.filePath ?? relativePath] ?? writingDates.get(article.link)
       const share = new URL('https://x.com/intent/tweet')
       share.searchParams.set('text', page.title.replace(/\s*\{#[^}]+\}\s*$/, ''))
       share.searchParams.set('url', new URL(article.link, siteOrigin).href)
