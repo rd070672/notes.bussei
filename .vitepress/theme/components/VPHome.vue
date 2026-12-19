@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { VPHomeHero } from 'vitepress/theme'
-import { VPHomeFeatures } from 'vitepress/theme'
 import { VPHomeContent } from 'vitepress/theme'
 import { useData } from 'vitepress'
 
@@ -24,9 +23,6 @@ const { frontmatter, theme } = useData()
       </VPHomeHero>
       <slot name="home-hero-after" />
 
-      <slot name="home-features-before" />
-      <VPHomeFeatures />
-      <slot name="home-features-after" />
     </div>
 
     <VPHomeContent v-if="frontmatter.markdownStyles !== false">

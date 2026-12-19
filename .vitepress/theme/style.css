@@ -350,33 +350,23 @@
   padding-top: 1lh;
 }
 
-/* トップの3つのボタンを小さな画面でも横に並べる。 */
-@media (max-width: 459px) {
-  .VPHomeHero .actions .VPButton {
-    padding-inline: clamp(5px, calc((100vw - 332px) / 6), 20px);
-  }
+/* Review と同じボタン幅と行間にそろえる。 */
+.home-hero-background .actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 348px;
+  gap: 12px;
+  margin: 0;
 }
-
-@media (max-width: 359px) {
-  .VPHomeHero .actions {
-    margin-inline: -4px;
-  }
-
-  .VPHomeHero .actions .action {
-    padding-inline: 4px;
-  }
-
-  .VPHomeHero .actions .VPButton {
-    font-size: clamp(12px, calc(5vw - 4px), 14px);
-  }
+.home-hero-background .action { padding: 0; }
+.home-hero-background .VPButton.medium {
+  width: 100%;
+  padding-inline: 0;
+  font-size: clamp(13px, 3.6vw, 14px);
 }
-
-/* 紹介文の長い行は全角19文字。狭い画面で末尾だけが折り返さないようにする。 */
-@media (max-width: 639px) {
-  .VPHero.VPHomeHero .tagline {
-    font-size: clamp(14px, calc((100vw - 48px) / 19.2), 18px);
-    line-height: 1.6;
-  }
+@media (max-width: 479px) {
+  .home-hero-background .actions { gap: 6px; }
+  .home-hero-background .tagline { font-size: min(18px, 5.1vw); }
 }
 
 .home-hero-background,
@@ -418,8 +408,24 @@
 
 .home-hero-background {
   background-position: left 80%;
-  padding-bottom: 48px;
-  margin-bottom: -48px;
+  /* Review の VPHome.vue と同じ高さ。ボタン下の余白を 70% にする。 */
+  --space-scale: 0.7;
+  --base-height: clamp(740px, 100svh, 848px);
+  --top-gap: clamp(44px, 6vw, 80px);
+  --buttons-end: calc(348px + var(--top-gap));
+  min-height: calc(var(--buttons-end) + (var(--base-height) - var(--buttons-end)) * var(--space-scale));
+}
+.home-hero-background .VPHomeHero {
+  padding-bottom: clamp(32px, 4vw, 52px);
+}
+@media (max-width: 959px) {
+  .home-hero-background {
+    --base-height: clamp(520px, 72svh, 740px);
+    --buttons-end: calc(324px + var(--top-gap));
+  }
+}
+@media (max-width: 639px) {
+  .home-hero-background { --buttons-end: 316px; }
 }
 
 @media (max-width:767px) {
@@ -427,17 +433,6 @@
     background-position:right center;
     background-image:linear-gradient(105deg,#010a20ac,transparent 90%),url("./images/crystal.jpg");
   }
-  .home-hero-background .actions {gap:6px;margin-left:0}
-  .home-hero-background .action {padding:0}
-  .home-hero-background .VPButton.medium {padding-inline:12px}
-}
-.dark .home-hero-background::before{
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  content: ' ';
 }
 
 /* 写真に重なる文字とメニュー。メニューを開いたときは標準の文字色に戻る。 */
@@ -462,18 +457,6 @@
 
 .VPNavBar.home.top:not(.screen-open) :is(.VPNavBarAppearance, .VPNavBarSocialLinks)::before {
   background-color: var(--notes-teal);
-}
-
-.home-hero-background .VPFeature {
-  background-color: rgb(248 247 251 / 95%);
-}
-
-.dark .home-hero-background .VPFeature {
-  background-color: rgb(29 27 36 / 95%);
-}
-
-.home-hero-background .VPFeature:not(:hover, :focus-visible) {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 24%, transparent);
 }
 
 /* 冒頭と本文中の関連記事は、枠全体から移動できるようにする。 */

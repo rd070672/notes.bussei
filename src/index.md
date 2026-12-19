@@ -1,6 +1,8 @@
 ---
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+title: "Bussei Notes"
+titleTemplate: false
 
 recent:
   sys/access-analysis: "2026-12-19"
@@ -35,7 +37,7 @@ recent:
   data/neural-entropy: "2026-03-03"
 
 hero:
-  text: "Notes | Bussei.jp"
+  text: "Bussei Notes"
   tagline: "物性物理と材料科学の基礎<br>実験・計算・データ解析へ応用"
   actions:
     - theme: brand
@@ -49,22 +51,6 @@ hero:
     - theme: alt
       text: Favorite
       link: /favorites
-
-features:
-  - title: 理論・計算
-    details: 電子状態や相平衡の計算例をもとに、モデルの選び方と計算結果について解説します。
-    link: "#計算"
-    linkText: 理論・計算の目次へ
-
-  - title: 実験
-    details: 薄膜の作製から磁化測定、放射光を用いた分光測定まで、実験の手順と測定原理を解説します。
-    link: "#実験"
-    linkText: 実験の目次へ
-
-  - title: データサイエンス
-    details: 材料データを可視化し、組成や結晶構造から物性を予測するモデルを作成・評価します。
-    link: "#データサイエンス"
-    linkText: データサイエンスの目次へ
 
 ---
 
