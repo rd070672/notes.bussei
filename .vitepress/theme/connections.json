@@ -67,7 +67,7 @@
     ],
     [
       "Tools",
-      "元素の物性データベース",
+      "各元素の物性データ",
       "https://tools.bussei.jp/tools/elements"
     ]
   ],
@@ -168,8 +168,8 @@
   "/calc/phase-diagram": [
     [
       "Tools",
-      "二元系状態図の計算",
-      "https://tools.bussei.jp/tools/binary-phase"
+      "合金の混合エンタルピー",
+      "https://tools.bussei.jp/tools/mixing"
     ],
     [
       "AI",
