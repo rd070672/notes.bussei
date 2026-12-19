@@ -43,6 +43,10 @@ hero:
       link: /about
 
     - theme: alt
+      text: Latest
+      link: "/#最新記事"
+
+    - theme: alt
       text: Favorite
       link: /favorites
 

@@ -422,6 +422,15 @@
   margin-bottom: -48px;
 }
 
+@media (max-width:767px) {
+  .home-hero-background {
+    background-position:right center;
+    background-image:linear-gradient(105deg,#010a20ac,transparent 90%),url("./images/crystal.jpg");
+  }
+  .home-hero-background .actions {gap:6px;margin-left:0}
+  .home-hero-background .action {padding:0}
+  .home-hero-background .VPButton.medium {padding-inline:12px}
+}
 .dark .home-hero-background::before{
   position: absolute;
   top: 0;
