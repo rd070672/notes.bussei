@@ -430,8 +430,8 @@
 
 @media (max-width:767px) {
   .home-hero-background {
-    background-position:right center;
-    background-image:linear-gradient(105deg,#010a20ac,transparent 90%),url("./images/crystal.jpg");
+    background-position:center;
+    background-image:linear-gradient(105deg,#010a20b8,transparent 92%),url("./images/home-mobile.webp");
   }
 }
 

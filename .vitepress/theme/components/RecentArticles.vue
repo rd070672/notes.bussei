@@ -8,13 +8,7 @@ const { frontmatter } = useData()
 const articles = computed<Article[]>(() => frontmatter.value.recent.slice(0, 30))
 const fields = computed<Field[]>(() => frontmatter.value.fields)
 const selected = ref('')
-const section = ref<HTMLElement>()
 const filtered = computed(() => articles.value.filter(a => !selected.value || selected.value === a.field))
-
-function restore() {
-  selected.value = ''
-  section.value?.querySelector('select')?.focus({ preventScroll: true })
-}
 
 const groups = computed(() => {
   const days = new Map<string, Article[]>()
@@ -32,7 +26,7 @@ function formatDate(date: string) {
 </script>
 
 <template>
-  <section ref="section" id="最近の記事" class="recent" aria-labelledby="最新記事">
+  <section id="最近の記事" class="recent" aria-labelledby="最新記事">
     <div id="新着記事" class="recent-header">
       <h2 id="最新記事">最新記事</h2>
       <label class="filter">
@@ -44,7 +38,6 @@ function formatDate(date: string) {
     </div>
     <div v-if="selected" class="recent-state">
       <span role="status">{{ selected }}　{{ filtered.length }} / {{ articles.length }} 件を表示</span>
-      <button type="button" @click="restore">初期表示に戻す</button>
     </div>
     <div v-for="[date, items] in groups" :key="date" class="day">
       <time :datetime="date">{{ formatDate(date) }}更新</time>
@@ -76,11 +69,6 @@ function formatDate(date: string) {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 4px 12px; margin-top: 10px; font-size: 14px; color: var(--vp-c-text-2);
 }
-.recent-state button {
-  color: var(--vp-c-brand-1); font-weight: 600; min-height: 40px;
-  padding: 6px 12px; border-radius: 8px; background: var(--vp-c-brand-soft);
-}
-.recent-state button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .recent-header {
   display: flex;
   flex-wrap: wrap;
