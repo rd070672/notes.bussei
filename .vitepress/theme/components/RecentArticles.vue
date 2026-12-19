@@ -64,7 +64,6 @@ function formatDate(date: string) {
       このカテゴリの最新記事はありません。
       <a :href="withBase(fieldLink)">{{ selected }}の目次を見る</a>
     </p>
-    <div class="history"><a :href="withBase('/changelog')">更新履歴を見る</a></div>
   </section>
 </template>
 
@@ -187,11 +186,6 @@ function formatDate(date: string) {
   color: var(--vp-c-bg);
 }
 .recent :is(button, select, a):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
-.history {
-  margin-top: 14px;
-  text-align: right;
-  font-size: 14px;
-}
 @media (max-width: 800px) {
   .day { grid-template-columns: 1fr; gap: 8px; }
 }

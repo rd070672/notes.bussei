@@ -172,8 +172,8 @@ export default defineConfig({
         text: 'その他',
         items: [
           { text: 'このサイトについて', link: '/about' },
-          { text: '変更履歴', link: '/changelog' },
           { text: 'プライバシーポリシー', link: '/privacy' },
+          { text: 'お問い合わせ', link: 'https://bussei.jp/contact' }
         ],
       },
     ],
@@ -182,7 +182,6 @@ export default defineConfig({
       ...catalog.sidebar,
       { text: 'ホーム', link: '/' },
       { text: 'このサイトについて', link: '/about' },
-      { text: '更新履歴', link: '/changelog' },
     ],
 
     busseiLinks: [
@@ -191,7 +190,6 @@ export default defineConfig({
     ],
 
     footer: {
-      message: '<a href="/about">このサイトについて</a> <a href="/privacy">プライバシーポリシー</a> <a href="https://bussei.jp/contact">お問い合わせ</a>' ,
       copyright: '© 2026– Bussei.jp. All rights reserved.',
     },
   },
