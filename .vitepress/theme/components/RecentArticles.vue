@@ -1,40 +1,24 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 
 type Article = { date: string; text: string; link: string; field: string }
 type Field = { text: string; link: string }
 const { frontmatter } = useData()
-const articles = computed<Article[]>(() => frontmatter.value.recent)
+const articles = computed<Article[]>(() => frontmatter.value.recent.slice(0, 30))
 const fields = computed<Field[]>(() => frontmatter.value.fields)
 const selected = ref('')
-const previewCount = 12
-const expanded = ref(false)
 const section = ref<HTMLElement>()
 const filtered = computed(() => articles.value.filter(a => !selected.value || selected.value === a.field))
-const visible = computed(() => expanded.value ? filtered.value : filtered.value.slice(0, previewCount))
-watch(selected, () => { expanded.value = false })
 
 function restore() {
   selected.value = ''
-  expanded.value = false
   section.value?.querySelector('select')?.focus({ preventScroll: true })
-}
-
-async function toggleArticles(event: MouseEvent) {
-  const button = event.currentTarget as HTMLButtonElement
-  expanded.value = !expanded.value
-  await nextTick()
-  if (expanded.value) {
-    section.value?.querySelectorAll<HTMLAnchorElement>('.day li a')[previewCount]?.focus({ preventScroll: true })
-  } else {
-    button.scrollIntoView({ block: 'nearest' })
-  }
 }
 
 const groups = computed(() => {
   const days = new Map<string, Article[]>()
-  for (const article of visible.value) {
+  for (const article of filtered.value) {
     if (!days.has(article.date)) days.set(article.date, [])
     days.get(article.date)!.push(article)
   }
@@ -58,8 +42,8 @@ function formatDate(date: string) {
         </select>
       </label>
     </div>
-    <div v-if="selected || expanded" class="recent-state">
-      <span role="status">{{ selected || '全カテゴリ' }}　{{ visible.length }} / {{ filtered.length }} 件を表示</span>
+    <div v-if="selected" class="recent-state">
+      <span role="status">{{ selected }}　{{ filtered.length }} / {{ articles.length }} 件を表示</span>
       <button type="button" @click="restore">初期表示に戻す</button>
     </div>
     <div v-for="[date, items] in groups" :key="date" class="day">
@@ -76,14 +60,10 @@ function formatDate(date: string) {
         </li>
       </ul>
     </div>
-    <p v-if="!visible.length && fieldLink" class="empty">
+    <p v-if="!filtered.length && fieldLink" class="empty">
       このカテゴリの最新記事はありません。
       <a :href="withBase(fieldLink)">{{ selected }}の目次を見る</a>
     </p>
-    <button v-if="filtered.length > previewCount" type="button" class="toggle"
-      :aria-expanded="expanded" @click="toggleArticles">
-      {{ expanded ? '最初の12件だけ表示' : '残りの' + (filtered.length - previewCount) + '件を表示' }}
-    </button>
     <div class="history"><a :href="withBase('/changelog')">更新履歴を見る</a></div>
   </section>
 </template>
@@ -207,28 +187,6 @@ function formatDate(date: string) {
   color: var(--vp-c-bg);
 }
 .recent :is(button, select, a):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
-.toggle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px auto 0;
-  padding: 8px 22px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 20px;
-  color: var(--vp-c-brand-1);
-  font-size: 14px;
-  font-weight: 600;
-}
-.toggle:hover { background: var(--vp-c-brand-soft); }
-.toggle::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid;
-  border-bottom: 1.5px solid;
-  transform: translateY(-2px) rotate(45deg);
-}
-.toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 .history {
   margin-top: 14px;
   text-align: right;
