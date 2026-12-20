@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 
 type Article = { date: string; text: string; link: string; field: string }
@@ -23,73 +23,80 @@ function formatDate(date: string) {
   const [year, month, day] = date.split('-').map(Number)
   return year + '年' + month + '月' + day + '日'
 }
+
+// 同じハッシュへの再移動でも、スクロール前に最新記事を開き直す。
+const recent = ref<HTMLDetailsElement>()
+function openRecent(event: MouseEvent) {
+  const link = (event.target as Element)?.closest('a')
+  if (link && link.pathname === location.pathname &&
+      ['最新記事', '新着記事', '最近の記事'].some(id => link.hash === '#' + encodeURIComponent(id))) {
+    if (recent.value) recent.value.open = true
+  }
+}
+onMounted(() => document.addEventListener('click', openRecent, true))
+onUnmounted(() => document.removeEventListener('click', openRecent, true))
 </script>
 
 <template>
   <section id="最近の記事" class="recent" aria-labelledby="最新記事">
-    <div id="新着記事" class="recent-header">
-      <h2 id="最新記事">最新記事</h2>
+    <details ref="recent" id="新着記事" open>
+      <summary id="最新記事">最新記事</summary>
       <label class="filter">
         <select v-model="selected" aria-label="最新記事をカテゴリで絞り込む">
           <option value="">すべてのカテゴリ</option>
           <option v-for="field in fields" :key="field.text" :value="field.text">{{ field.text }}</option>
         </select>
       </label>
-    </div>
-    <div v-if="selected" class="recent-state">
-      <span role="status">{{ selected }}　{{ filtered.length }} / {{ articles.length }} 件を表示</span>
-    </div>
-    <div v-for="[date, items] in groups" :key="date" class="day">
-      <time :datetime="date">{{ formatDate(date) }}更新</time>
-      <ul>
-        <li v-for="article in items" :key="article.link">
-          <button type="button" class="badge" :data-field="article.field"
-            :aria-pressed="selected === article.field"
-            :aria-label="selected === article.field ? '絞り込みを解除' : article.field + 'で絞り込む'"
-            @click="selected = selected === article.field ? '' : article.field">
-            {{ article.field }}
-          </button>
-          <a :href="withBase(article.link)">{{ article.text }}</a>
-        </li>
-      </ul>
-    </div>
-    <p v-if="!filtered.length && fieldLink" class="empty">
-      このカテゴリの最新記事はありません。
-      <a :href="withBase(fieldLink)">{{ selected }}の目次を見る</a>
-    </p>
+      <div v-if="selected" class="recent-state">
+        <span role="status">{{ selected }}　{{ filtered.length }} / {{ articles.length }} 件を表示</span>
+      </div>
+      <div v-for="[date, items] in groups" :key="date" class="day">
+        <time :datetime="date">{{ formatDate(date) }}更新</time>
+        <ul>
+          <li v-for="article in items" :key="article.link">
+            <button type="button" class="badge" :data-field="article.field"
+              :aria-pressed="selected === article.field"
+              :aria-label="selected === article.field ? '絞り込みを解除' : article.field + 'で絞り込む'"
+              @click="selected = selected === article.field ? '' : article.field">
+              {{ article.field }}
+            </button>
+            <a :href="withBase(article.link)">{{ article.text }}</a>
+          </li>
+        </ul>
+      </div>
+      <p v-if="!filtered.length && fieldLink" class="empty">
+        このカテゴリの最新記事はありません。
+        <a :href="withBase(fieldLink)">{{ selected }}の目次を見る</a>
+      </p>
+    </details>
   </section>
 </template>
 
 <style scoped>
 .recent {
-  margin-top: 64px;
   position: relative;
+  margin-top: 40px;
 }
-.recent-state {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 4px 12px; margin-top: 10px; font-size: 14px; color: var(--vp-c-text-2);
-}
-.recent-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--vp-c-brand-1);
-}
-.recent h2 {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 22px;
-  line-height: 1.5;
-}
-.recent, .recent-header, .recent h2 {
+.recent, .recent details, .recent summary {
   scroll-margin-top: 90px;
 }
+.recent summary {
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.recent summary::marker, .recent summary:hover {
+  color: var(--vp-c-brand-1);
+}
+.recent-state {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
 .filter {
-  position: relative;
+  position: absolute;
+  top: 0;
+  right: 0;
   font-size: 14px;
 }
 .filter select {
@@ -98,7 +105,7 @@ function formatDate(date: string) {
   color: var(--vp-c-text-1);
   border: 1px solid var(--vp-c-border);
   border-radius: 7px;
-  padding: 6px 34px 6px 12px;
+  padding: 4px 34px 4px 12px;
   line-height: 22px;
   cursor: pointer;
 }
@@ -106,7 +113,7 @@ function formatDate(date: string) {
   content: '';
   position: absolute;
   right: 14px;
-  top: 12px;
+  top: 10px;
   width: 7px;
   height: 7px;
   border-right: 1.5px solid var(--vp-c-text-2);
@@ -114,56 +121,51 @@ function formatDate(date: string) {
   transform: rotate(45deg);
   pointer-events: none;
 }
-.day {
-  display: grid;
-  grid-template-columns: 11em minmax(0, 1fr);
-  gap: 16px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
 .day time {
-  font-size: 14px;
-  line-height: 26px;
+  display: block;
+  margin: 20px 0 2px;
   color: var(--vp-c-text-2);
+  font-size: .85rem;
+  font-weight: 500;
+  line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }
 .recent ul {
-  display: grid;
-  gap: 14px;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 .recent .day li {
   display: grid;
-  grid-template-columns: 9em minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 5.65em minmax(0, 1fr);
+  gap: .8em;
   align-items: start;
   margin: 0;
-  padding: 0;
-  line-height: 26px;
+  padding: 8px 0;
 }
 .day li a {
   color: var(--vp-c-text-1);
-  font-weight: 600;
+  line-height: 1.8;
+  text-wrap: pretty;
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 .day li a:hover, .day li a:focus-visible {
   color: var(--vp-c-brand-1);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: .25em;
 }
 .badge {
-  justify-self: start;
-  padding: 2px 9px;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--vp-c-text-1) 8%, var(--vp-c-bg));
-  color: color-mix(in srgb, var(--vp-c-text-1) 80%, var(--vp-c-bg));
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 22px;
-  white-space: nowrap;
+  margin-top: .2em;
+  min-height: 1.95em;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+  font-size: .77rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: .025em;
+  text-wrap: balance;
 }
 .badge:hover, .badge:focus-visible {
   background: var(--vp-c-brand-soft);
@@ -174,13 +176,19 @@ function formatDate(date: string) {
   color: var(--vp-c-bg);
 }
 .recent :is(button, select, a):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
-@media (max-width: 800px) {
-  .day { grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 760px) {
+  .day {
+    display: grid;
+    grid-template-columns: 164px minmax(0, 1fr);
+    padding: 8px 0;
+  }
+  .day + .day { border-top: 1px solid var(--vp-c-divider); }
+  .day time { margin: 0; padding-top: 8px; }
+  .recent .day li { padding: 5px 0; }
 }
-@media (max-width: 560px) {
-  .recent h2 { font-size: 18px; }
+@media (max-width: 600px) {
+  .recent .day li { grid-template-columns: 4.85em minmax(0, 1fr); gap: .6em; }
+  .badge { font-size: .72rem; }
   .filter select { font-size: 13px; padding-left: 8px; padding-right: 26px; }
-  .recent .day li { grid-template-columns: 1fr; gap: 5px; }
-  .badge { font-size: 12px; }
 }
 </style>
