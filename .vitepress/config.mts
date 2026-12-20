@@ -1,3 +1,4 @@
+import { withEnglish } from './theme/english/build.mjs'
 import { analyticsScript } from './theme/analytics.mjs'
 import { execFileSync } from 'node:child_process'
 // 移行コミットの日付で旧記事の更新日が上書きされるのを防ぐ。
@@ -44,7 +45,7 @@ function articleForPath(relativePath: string) {
 }
 
 // https://vitepress.dev/reference/site-config
-export default defineConfig({
+export default defineConfig(withEnglish({
 
   base: '/',
   lang: 'ja-JP',
@@ -214,4 +215,4 @@ export default defineConfig({
       ]
     }
   }
-})
+}))

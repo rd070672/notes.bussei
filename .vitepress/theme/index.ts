@@ -1,4 +1,4 @@
-import { h } from 'vue'
+import { h, onBeforeMount, onMounted } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import ArticleFavorite from './components/ArticleFavorite.vue'
@@ -10,9 +10,17 @@ import './style.css'
 import Bussei from './Bussei.vue'
 import './accent.css'
 import './brand.css'
+import './english/english.css'
 
 export default {
   extends: DefaultTheme,
+  setup() {
+    if (typeof window === 'undefined') return
+    const locale = (window as any).__BUSSEI_EN__
+    if (!locale) return
+    onBeforeMount(() => locale.prepare())
+    onMounted(() => locale.finish())
+  },
   enhanceApp({ app }) {
     app.component('ArticleFavorite', ArticleFavorite)
     app.component('RelatedReading', RelatedReading)
