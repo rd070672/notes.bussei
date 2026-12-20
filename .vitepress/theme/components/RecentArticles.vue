@@ -19,10 +19,7 @@ const groups = computed(() => {
   return days
 })
 const fieldLink = computed(() => fields.value.find(f => f.text === selected.value)?.link)
-function formatDate(date: string) {
-  const [year, month, day] = date.split('-').map(Number)
-  return year + '年' + month + '月' + day + '日'
-}
+
 
 // 同じハッシュへの再移動でも、スクロール前に最新記事を開き直す。
 const recent = ref<HTMLDetailsElement>()
@@ -38,6 +35,14 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
 </script>
 
 <template>
+  <section class="start-here">
+    <h2>初めての方へ <span>{{ frontmatter.articleCount }} 記事</span></h2>
+    <ol>
+      <li><a href="/calc/physical-constants">物理定数と単位系</a><span>量と単位を確認する</span></li>
+      <li><a href="/calc/phase-diagram">平衡状態図の読み方</a><span>組成と相分率を読み取る</span></li>
+      <li><a href="/exp/xrd">X線回折の基礎</a><span>実験で結晶相を調べる</span></li>
+    </ol>
+  </section>
   <section id="最近の記事" class="recent" aria-labelledby="最新記事">
     <details ref="recent" id="新着記事" open>
       <summary id="最新記事">最新記事</summary>
@@ -51,7 +56,7 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
         <span role="status">{{ selected }}　{{ filtered.length }} / {{ articles.length }} 件を表示</span>
       </div>
       <div v-for="[date, items] in groups" :key="date" class="day">
-        <time :datetime="date">{{ formatDate(date) }}更新</time>
+        <time :datetime="date">記事更新 {{ date }}</time>
         <ul>
           <li v-for="article in items" :key="article.link">
             <button type="button" class="badge" :data-field="article.field"
@@ -137,7 +142,7 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
 }
 .recent .day li {
   display: grid;
-  grid-template-columns: 5.65em minmax(0, 1fr);
+  grid-template-columns: 8em minmax(0, 1fr);
   gap: .8em;
   align-items: start;
   margin: 0;
@@ -155,6 +160,7 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
   text-underline-offset: .25em;
 }
 .badge {
+  white-space: nowrap;
   margin-top: .2em;
   min-height: 1.95em;
   border: 1px solid var(--vp-c-divider);
@@ -187,8 +193,16 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
   .recent .day li { padding: 5px 0; }
 }
 @media (max-width: 600px) {
-  .recent .day li { grid-template-columns: 4.85em minmax(0, 1fr); gap: .6em; }
+  .recent .day li { grid-template-columns: 7em minmax(0, 1fr); gap: .6em; }
   .badge { font-size: .72rem; }
   .filter select { font-size: 13px; padding-left: 8px; padding-right: 26px; }
 }
+html[lang=en] .recent .day li {grid-template-columns: minmax(0,1fr); gap:4px}
+html[lang=en] .badge {justify-self:start; white-space:normal}
+.start-here {margin:24px 0}
+.start-here h2 {display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.start-here span {font-size:14px;color:var(--vp-c-text-2);font-weight:400;display:block}
+.start-here ol {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;padding:0;counter-reset:step}
+.start-here li {list-style:none;margin:0;padding:14px 16px;background:var(--vp-c-bg-soft);border-radius:8px;line-height:1.65;counter-increment:step}
+.start-here li:before {content:counter(step) ". ";color:var(--vp-c-brand-1)}
 </style>

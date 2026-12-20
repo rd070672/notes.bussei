@@ -1,0 +1,7 @@
+{
+  "Bussei Notes は、物性物理と材料科学の理論、実験、データ解析を解説します。測定結果をどう読むか、計算にどの仮定が必要かを、具体例から学べます。": "Bussei Notes covers theory, experiments and data analysis in condensed matter physics and materials science. Worked examples show how to interpret measurements and identify the assumptions behind a calculation.",
+  "[最新記事]はカテゴリで絞り込めます。基礎から学ぶときは[講義資料]、測定法を調べるときは[磁気物性測定]や[放射光計測]からお探しください。": "Filter [recent articles] by topic. Start with [lecture notes] for the fundamentals, or explore [magnetic measurements] and [synchrotron techniques].",
+  "式を使うときは、記号の定義、単位、近似の適用範囲をご確認ください。例えば[平衡状態図の読み方]では、相の組成と相の割合を区別して説明しています。": "Before using an equation, check the definitions, units and range of validity. For example, [Reading Equilibrium Phase Diagrams] explains how phase composition differs from phase fraction.",
+  "測定値や図表を引用する際は各記事に挙げた原論文や公式資料を、独自の解説を引用する際は記事名・URL・閲覧日を記載してください。": "For data and figures, cite the original papers or official sources linked in each article. For explanations from Bussei Notes, include the article title, URL and date accessed.",
+  "[運営者] · [訂正のご連絡]": "[Site owner] · [Report a correction]"
+}

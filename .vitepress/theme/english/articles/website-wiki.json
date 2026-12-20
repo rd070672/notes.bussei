@@ -1,0 +1,15 @@
+{
+  "前任者から冷却実験のCSVを受け取ったとき、列名が ~ だけでは、試料の表面温度と室温のどちらを記録したのか、単位は何かが分からない。ここでは測定条件と列の意味を記した手順書を一つ作り、VitePressで目次と検索を付け、GitHub Pagesで公開して次の担当者が更新できるところまでを扱う。": "A CSV column labeled ~ tells the next researcher neither which temperature was recorded nor which units were used. We will document a cooling experiment, add navigation and search in VitePress, and publish a lab wiki on GitHub Pages that the next researcher can maintain.",
+  "VitePress [はじめに]": "VitePress, [Getting started].",
+  "VitePress [VitePressサイトをデプロイする]": "VitePress, [Deploying a site].",
+  "GitHub Docs [GitHub Pagesでのカスタムワークフローの使用]": "GitHub Docs, [GitHub Pages].",
+  "[リポジトリの作成手順]に沿って、名前を ~ とし、READMEを追加して ~ ブランチを用意する。": "[Create a repository] named ~ and add a README to initialize the ~ branch.",
+  "[Node.js] と [Git] を用意する。ここではNode.js 24系と、Notes で使っているVitePress 1.6.4を用いる。Node.jsに付属するnpmで必要なパッケージを管理する。": "Install [Node.js] and [Git]. The example uses Node.js 24.",
+  "記事を追加したら、トップページとサイドバーの両方から新しい手順書を開けるか確認する。記事名を一か所で管理し、分野別目次からサイドバーを生成する方法は[第7.1節]で紹介する。": "Open the new protocol from both the home page and the sidebar. [Section 7.1] shows how to generate both from a single list of titles.",
+  "第3節の例では、トップページとサイドバーに同じ題名を二度書いた。題名を変更したときに片方だけ直すと、検索結果と目次で名前が違ってしまう。Notes では、[トップページの分野別目次]からサイドバーを自動生成し、記事名を一か所で管理している。": "Section 3 specified each title twice. To prevent discrepancies when a title changes, Notes generates its sidebar from the [subject index on the home page].",
+  "記事ごとに末尾の表示を変える応用例は、関連記事「[AdSenseとAmazonアソシエイトの導入]」の第8節にある。Markdownの冒頭に書誌情報がある記事だけに書籍欄を表示する。": "For an example of a page-specific footer, see Section 8 of [the guide to AdSense and Amazon Associates].",
+  "VitePress [ルーティング]、[サイト設定]": "VitePress, [Routing] and [Site configuration].",
+  "VitePress [サイドバー]、[検索]": "VitePress, [Sidebar] and [Search].",
+  "VitePress [アセットの取り扱い]": "VitePress, [Asset handling].",
+  "GitHub Docs [GitHub Pagesサイトの公開元の設定]": "GitHub Docs, [GitHub Pages]."
+}

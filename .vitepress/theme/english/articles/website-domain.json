@@ -1,0 +1,16 @@
+{
+  "ムームードメインで取得した独自ドメインをGitHub Pagesに接続し、HTTPSで記事を公開する。DNSの設定からGoogle Search Consoleの所有権確認まで、入力例を示す。": "Connect a domain registered through Muumuu Domain to GitHub Pages, enable HTTPS and verify ownership in Google Search Console. The examples show what to enter in each DNS record.",
+  "ムームードメイン [ドメインのお申し込み手順]": "Muumuu Domain, [Registering a domain].",
+  "ムームードメイン [ムームーDNSカスタム設定]": "Muumuu Domain, [Custom DNS settings].",
+  "GitHub Docs [GitHub Pagesサイトのカスタムドメインの管理]": "GitHub Docs, [Custom domains and GitHub Pages].",
+  "[ムームードメイン]の検索欄で希望する名前を調べる。例えば ~ という文字列が同じでも、~ と ~ は別々に登録し、別々に更新するドメインである。片方を取得しても、もう片方の管理権限は得られない。": "Search for the name on [Muumuu Domain]. Even with the same first label, ~, the domains ~ and ~ require separate registrations.",
+  "コントロールパネルの契約一覧で、目的のドメインを取得できたことと有効期限を確認する。[ドメイン情報認証]の案内が届いたら、記載された期限内に手続きする。": "Check the registered name and expiration date in the control panel. If you receive a [domain verification notice], complete verification by the stated deadline.",
+  "[公開元の設定]がブランチの場合は、選択したブランチとフォルダーに目的のファイルがあるかを調べる。GitHub Actionsの場合は、公開用に渡した成果物の直下に ~ があるかを確かめる。": "If the [publishing source] is a branch, check that the selected branch and folder contain ~.",
+  "GitHubにはアカウントの設定とリポジトリの設定の両方に ~ がある。アカウント側ではドメインを管理できることを証明し、リポジトリ側では公開するサイトを選ぶ。新たに設定する場合は、GitHubが推奨する[カスタムドメインの確認]を先に行う。": "GitHub lists ~ under both account and repository settings. Use the account settings to [verify your custom domain].",
+  "[Google Search Console]でプロパティを追加し、種類に「ドメイン」を選ぶ。": "Add a property in [Google Search Console] and select Domain.",
+  "最後にSearch Consoleの「サイトマップ」から公開先ごとのサイトマップを送信し、読み取り結果を確認する。現在の公開先は [Notes のサイトマップ] と [Tools のサイトマップ] である。ドメインの所有権を確認できても、個々の記事が検索対象に登録されたとは限らない。記事ごとの状態はURL検査で調べる。": "Submit each sitemap in Search Console. Compare the [Notes sitemap] and the [Tools sitemap] to see how the domains differ.",
+  "ムームードメイン [自動更新の設定・解除について]": "Muumuu Domain, [Managing automatic renewal].",
+  "GitHub Docs [HTTPSを使用してGitHub Pagesサイトをセキュリティで保護する]": "GitHub Docs, [Securing GitHub Pages with HTTPS].",
+  "Google Search Console ヘルプ [サイトの所有権を確認する]": "Google Search Console Help, [Verify site ownership].",
+  "Google 検索セントラル [サイトマップの作成と送信]": "Google Search Central, [Build and submit a sitemap]."
+}

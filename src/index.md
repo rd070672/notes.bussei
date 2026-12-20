@@ -5,6 +5,7 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  elem/15-p: "2026-12-21"
   sys/access-analysis: "2026-12-19"
   sys/website-domain: "2026-12-19"
   sys/website-wiki: "2026-12-19"
@@ -19,7 +20,6 @@ recent:
   calc/wien2k: "2026-12-18"
   calc/bloch: "2026-12-18"
   data/free-energy-principle: "2026-12-18"
-  elem/15-p: "2026-12-18"
   exp/softmag-rf-phys: "2026-12-18"
   sys/good-code: "2026-12-18"
   sys/python-for: "2026-12-18"
@@ -41,15 +41,15 @@ hero:
   tagline: "物性物理と材料科学の基礎<br>実験・計算・データ解析へ応用"
   actions:
     - theme: brand
-      text: About
+      text: サイト案内
       link: /about
 
     - theme: alt
-      text: Latest
+      text: 新着記事
       link: "/#最新記事"
 
     - theme: alt
-      text: Favorite
+      text: お気に入り
       link: /favorites
 
 ---

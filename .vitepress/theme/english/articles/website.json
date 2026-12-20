@@ -1,0 +1,18 @@
+{
+  "研究室のウェブサイトは、研究内容と連絡先を書いた ~ を一つ用意すれば、GitHubの画面から公開できる。本稿では、架空の材料物性研究室を例に、最初のページを公開し、研究業績を一件追加して、変更が読者に届いたことを確認するまでを扱う。": "A single ~ file describing your research and listing contact details is enough to publish a lab website through GitHub. Using a fictional materials research group, we will publish a page, add a paper and verify the change on the public site.",
+  "GitHub Docs [GitHub Pagesのクイックスタート]": "GitHub Docs, [Introduction to GitHub Pages].",
+  "GitHub Docs [GitHub Pagesサイトの作成]": "GitHub Docs, [Creating a GitHub Pages site].",
+  "GitHub Docs [GitHub Pagesサイトの公開元の設定]": "GitHub Docs, [Configuring a publishing source].",
+  "学術向けのJekyllテーマには [al-folio] などがある。導入前に、配布元の説明に沿って論文や研究プロジェクトのサンプルを一件だけ差し替えてみる。見た目が好みに合っていても、更新のたびに複数のファイルを探す必要があると引き継ぎに時間がかかる。": "[al-folio] is one example of an academic Jekyll theme. Read the project’s setup and maintenance instructions before adopting it.",
+  "配布元に ~ があれば、[テンプレートからリポジトリを作る手順]に従う。試作は本番と別のリポジトリで行い、次の点を確認する。": "If the project offers ~, follow the [template repository instructions]. Test in a separate repository.",
+  "個人サイトをひな型にする場合は、元の所有者の計測・広告コードも確認する。関連記事「[AdSenseとAmazonアソシエイトの導入]」の第3節にあるように、共通設定に追加したコードが全ページに反映される。研究室で使わない設定は公開前に外しておく。": "When adapting a personal website, look for analytics and advertising code tied to its owner. See the [AdSense and Amazon Associates guide].",
+  "リポジトリの ~ から ~ を開き、鉛筆アイコンで[ファイルを編集する]。第2節の「代表論文を準備中である。」を囲む ~ 行全体を次の例に置き換える。": "In the repository’s ~ tab, open ~ and select the pencil icon to [edit the file]. Replace the placeholder ~ element in the publications section.",
+  "公開後に業績欄を開き、準備中の一文が論文に置き換わったかを見る。DOIのリンクをたどり、出版社のページと題名・著者順を照合する。変更が見えない場合は[第6節]で公開元を確認する。": "Open the published list and check that the paper replaces the placeholder. Check the title and author order at the DOI destination. If the page is unchanged, see [Section 6].",
+  "この場合は、論文ごとに識別子を一つ決め、題名、著者、年、DOI、研究テーマを一か所に記録する。研究室ですでにBibTeXを共有しているなら、利用するテーマがその形式を読めるか確認する。Jekyllでは[データファイル]に保存した情報を複数のページから参照する方法もある。": "Give each paper an identifier and store its title, authors, year, DOI and topic together. Check whether the theme reads your shared BibTeX file. Jekyll can also reuse [data files] across pages.",
+  "MarkdownをHTMLに変換する場合は、[VitePressの公開設定]でビルドの出力先とGitHub Pagesに渡すフォルダーを照合する。": "If you convert Markdown to HTML, check the output directory described in [the VitePress deployment guide].",
+  "GitHub Actionsで公開する場合は、引き継ぎの際に担当者と一緒に更新を試す。変更が反映されないときは、[Wikiの更新が反映されないときの確認表]に沿って、ビルドと公開のどの段階で更新が止まったかを調べる。": "Test an update with the next maintainer. If the public page stays unchanged, use the [wiki troubleshooting checklist] to locate the failed build or deployment step.",
+  "GitHub Docs [GitHub Pagesとは]": "GitHub Docs, [GitHub Pages].",
+  "GitHub Docs [新しいファイルの作成]": "GitHub Docs, [Creating new files].",
+  "GitHub Docs [GitHub Pagesサイトの404エラーのトラブルシューティング]": "GitHub Docs, [GitHub Pages publishing sources].",
+  "MDN Web Docs [リンクの作成]": "MDN Web Docs, [Creating links]."
+}

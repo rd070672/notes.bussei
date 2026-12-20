@@ -1,3 +1,5 @@
+import { moveReferences } from './references.mjs'
+import { readFileSync } from 'node:fs'
 import { withEnglish } from './theme/english/build.mjs'
 import { analyticsScript } from './theme/analytics.mjs'
 import { execFileSync } from 'node:child_process'
@@ -18,6 +20,7 @@ const siteName = 'Notes | Bussei.jp'
 const siteOrigin = 'https://notes.bussei.jp'
 const math = mathRendering()
 const catalog = readCatalog(new URL('../src/index.md', import.meta.url))
+const recentDates = new Map(Array.from(readFileSync('src/index.md','utf8').split('hero:')[0].matchAll(/^  ([\w-]+\/[\w-]+): ["']?(\d{4}-\d\d-\d\d)/gm), m => ['/' + m[1], m[2]]))
 const related = relatedArticles(catalog.sources, new URL('../src/', import.meta.url))
 
 // 小分類の導入前も含め、公開 URL ごとに最初に原稿が追加された日を拾う。
@@ -70,6 +73,7 @@ export default defineConfig(withEnglish({
       md.core.ruler.after('block', 'article-favorite', state => {
         const article = articleForPath(state.env.relativePath ?? '')
         if (!article) return
+        moveReferences(state)
         const heading = state.tokens.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')
         const button = new state.Token('html_block', '', 0)
         button.content = '<ArticleFavorite link="' + article.link + '" position="top" />\n'
@@ -93,11 +97,13 @@ export default defineConfig(withEnglish({
     if (relativePath === 'index.md') {
       frontmatter.recent = catalog.recent(frontmatter.recent)
       frontmatter.fields = catalog.nav
+      frontmatter.articleCount = catalog.articles.size
     } else if (relativePath === 'favorites.md' || relativePath === 'ranking.md') {
       frontmatter.articles = Array.from(catalog.articles.values())
     } else if (article) {
       frontmatter.pageClass = 'article-page'
       frontmatter.articleLink = article.link
+      frontmatter.recentUpdate = recentDates.get(article.link)
       frontmatter.relatedReading = related.get(article.link.slice(1))
       frontmatter.writtenOn = dates.written[page.filePath ?? relativePath] ?? writingDates.get(article.link)
       const share = new URL('https://x.com/intent/tweet')
@@ -105,7 +111,7 @@ export default defineConfig(withEnglish({
       share.searchParams.set('url', new URL(article.link, siteOrigin).href)
       frontmatter.shareUrl = share.href
       // 標準フッターとの二重表示を避け、関連書籍より前に更新日を置く。
-      frontmatter.updatedAt = page.lastUpdated
+      frontmatter.updatedAt = frontmatter.recentUpdate || page.lastUpdated
       delete page.lastUpdated
     }
   },
@@ -189,10 +195,6 @@ export default defineConfig(withEnglish({
       { icon: 'x', link: 'https://x.com/antimeron' },
       { icon: 'github', link: 'https://github.com/rd070672/notes.bussei' }
     ],
-
-    footer: {
-      copyright: '© 2026– Bussei.jp. All rights reserved.',
-    },
   },
 
   // https://vitepress.dev/guide/extending-default-theme#overriding-internal-components

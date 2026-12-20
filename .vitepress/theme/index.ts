@@ -31,7 +31,7 @@ export default {
       'doc-before': () => h(Bussei, {area:'trail'}),
       'doc-after': () => h(Bussei, {area:'related'}),
       'page-bottom': () => h(Bussei, {area:'related'}),
-    'layout-bottom': () => h(PageScroll),
+    'layout-bottom': () => [h(Bussei, {area:'footer'}), h(PageScroll)],
     'doc-footer-before': () => h(ArticleFooter)
   })
 } satisfies Theme
