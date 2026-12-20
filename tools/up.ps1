@@ -121,6 +121,9 @@ try {
     foreach ($path in $pending) { Assert-SitePath $path }
     $local = @(Invoke-WikiGit diff --name-only --no-renames HEAD '--' @paths
                Invoke-WikiGit ls-files --others --exclude-standard '--' @paths)
+    if ($env:BUSSEI_JA_ONLY -eq '1') {
+        $local = @($local | Where-Object { $_ -notlike '.vitepress/theme/english/*' })
+    }
     $partial = @(Invoke-WikiGit diff --name-only --no-renames '--' @paths | Where-Object { $_ -in $staged })
     if ($partial.Count) { throw "一部だけがステージされています。内容をそろえてください。 $partial" }
     foreach ($path in ($local + $pending | Sort-Object -Unique)) {
