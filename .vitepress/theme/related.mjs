@@ -52,7 +52,11 @@ export function relatedArticles(sources, root) {
     const title = heading?.[1].replace(/\s*\{#[^}]+\}\s*$/, '').trim()
     if (!title) throw new Error('記事タイトルがありません: ' + path)
     const body = text.slice(heading.index + heading[0].length).trim()
-    articles.set(id, { title, text, category: path.split('/')[1], note: excerpt(body) })
+    const topics = [...body.matchAll(/^## +(.+)$/gm)].map(m=>m[1].replace(/\s*\{#.*$/,'').replace(/^[\d.．]+\s*/,'').trim())
+      .filter(t=>t.length>2 && t.length<=32 && !/[<>{}$*\[\]]|参考|文献|はじめに|まとめ|リンク|おわりに|目次|基本情報|演習|概要/.test(t))
+    const outline = [...new Set(topics)].slice(0,3)
+    while(outline.join('、').length>71)outline.pop()
+    articles.set(id, { title, text, category: path.split('/')[1], note: outline.length?'主な内容　'+outline.join('、'):excerpt(body) })
   }
 
   function card(id, link) {

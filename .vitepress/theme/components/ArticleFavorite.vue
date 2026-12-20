@@ -14,9 +14,9 @@ const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatt
 <template>
   <div v-if="position === 'top'" class="article-date article-meta">
     <span v-if="written">
-      記事執筆 <time :datetime="written">{{ written }}</time>
+      記事執筆日 <time :datetime="written">{{ written }}</time>
     </span>
-    <span v-if="frontmatter.recentUpdate">記事更新 <time :datetime="frontmatter.recentUpdate">{{ frontmatter.recentUpdate }}</time></span>
+    <span v-if="updated">記事更新日 <time :datetime="updated.toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})">{{ updated.toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'}) }}</time></span>
     <a class="share-x no-icon" :href="frontmatter.shareUrl" target="_blank"
       rel="noopener noreferrer" aria-label="Xで共有（新しいタブで開く）">
       <span class="vpi-social-x" aria-hidden="true"></span>で共有
@@ -28,9 +28,7 @@ const updated = computed(() => frontmatter.value.updatedAt && new Date(frontmatt
     <span v-if="error" role="alert">{{ error }}</span>
     <span v-else-if="notice" role="status">{{ notice }}</span>
   </div>
-  <div v-if="position === 'bottom' && updated" class="article-date">
-    最終更新 <time :datetime="updated.toISOString()">{{ updated.toLocaleDateString('sv-SE', {timeZone:'Asia/Tokyo'}) }}</time>
-  </div>
+
 </template>
 
 <style scoped>

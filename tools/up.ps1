@@ -18,7 +18,7 @@ $publicTools = @('article.cmd', 'up.cmd', 'tools/.gitattributes', 'tools/article
     'tests/ranking.test.mjs', 'tests/related.test.mjs')
 
 function Assert-SitePath([string]$path) {
-    if (($path -cnotin $publicTools -and $path -notmatch '^(src/|\.vitepress/(theme/|config\.mts$|digest\.mjs$|math-cache\.mjs$)|README\.md$|package(?:-lock)?\.json$|\.github/workflows/deploy\.yml$)') -or
+    if (($path -cnotin $publicTools -and $path -notmatch '^(src/|\.vitepress/(theme/|config\.mts$|digest\.mjs$|references\.mjs$|math-cache\.mjs$)|README\.md$|package(?:-lock)?\.json$|\.github/workflows/deploy\.yml$)') -or
         $path -match '(^|/)(arch|\.cache|\.git|node_modules|AGENTS\.md|CLAUDE\.md|\.env[^/]*)(/|$)') {
         throw "サイト外のファイルが含まれています。送信を中止しました。 $path"
     }
@@ -108,7 +108,7 @@ try {
     foreach ($state in 'MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','rebase-apply','rebase-merge') {
         if (Test-Path -LiteralPath (Invoke-WikiGit rev-parse --git-path $state)) { throw '進行中の Git 操作を先に完了してください。' }
     }
-    $paths = @('src', '.vitepress/digest.mjs', '.vitepress/config.mts', '.vitepress/math-cache.mjs', '.vitepress/theme', 'README.md',
+    $paths = @('src', '.vitepress/digest.mjs', '.vitepress/config.mts', '.vitepress/math-cache.mjs', '.vitepress/references.mjs', '.vitepress/theme', 'README.md',
                'package.json', 'package-lock.json', '.github/workflows/deploy.yml') + $publicTools
     Invoke-WikiGit fetch --quiet --no-tags origin main
     $remote = Invoke-WikiGit rev-parse FETCH_HEAD

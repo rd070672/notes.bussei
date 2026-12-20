@@ -1,0 +1,17 @@
+{
+  "解説記事を [Notes]、計算ツールを [Tools] で公開しています。": "Find the articles in [Notes] and the calculators in [Tools].",
+  "[MASAMUNE-弐の使い方]を改訂。体積とエネルギーの集計を例に、PBSへの投入から検算までの手順と、CPU・GPUの選び方、ノード時間の見積もりを追加。": "Updated the [MASAMUNE-II guide]. A worked example shows how to submit a PBS job, check the volume and energy totals, choose between CPUs and GPUs and estimate node hours.",
+  "マテリアルズ・インフォマティクスの記事を[基礎]と[最前線]に分け、MatterGen2による結晶生成、汎用機械学習ポテンシャルの比較、合成・構造解析・自律実験の研究例を追加。": "Split the materials informatics guide into [fundamentals] and [current research]. New examples cover MatterGen2, machine learning potentials, synthesis, structural analysis and autonomous experiments.",
+  "ウェブサイトの管理に関する記事の重複を整理し、関連する手順を各記事の該当節から参照できるようにした。": "Consolidated the site administration guides and linked to the relevant procedures.",
+  "独自ドメインでの公開を開始。": "Moved the site to its own domain.",
+  "[大強度陽子加速器施設J-PARC] を公開。": "Published a [guide to J-PARC].",
+  "[2026年ノーベル化学賞] を公開。": "Published an [article on the 2026 Nobel Prize in Chemistry].",
+  "[2026年ノーベル物理学賞] を公開。": "Published an [article on the 2026 Nobel Prize in Physics].",
+  "上部メニューに[最新記事]を追加し、全分野を「分野別記事」に集約。最新記事は更新日順に表示し、カテゴリで絞り込めるように変更。": "Added [recent articles] to the menu. Readers can browse by subject or filter recent articles by category.",
+  "分野別目次とサイドバーを再編し、[結晶構造の生成AI]、[機械学習ポテンシャル]、[ノーベル賞]の項目を新設。": "Added sections on [generative models for crystals], [machine learning potentials] and [Nobel Prizes] to the contents and sidebar.",
+  "[密度汎関数理論（DFT）]や[第一原理分子動力学（AIMD）]など、内容が重なる記事をテーマごとに統合。": "Combined overlapping articles on topics including [density functional theory (DFT)] and [ab initio molecular dynamics (AIMD)].",
+  "[磁気トルク測定]、[破壊力学]、[機械学習ポテンシャルの数理]の記事を公開。": "Published articles on [magnetic torque measurements], [fracture mechanics] and [the mathematics of machine learning potentials].",
+  "第一原理計算とカルマンフィルターの解説を改訂。": "Revised the guides to first-principles calculations and Kalman filtering.",
+  "記事を追加。": "Added new articles.",
+  "サイトを公開。": "Launched the site."
+}

@@ -14,5 +14,6 @@
   "GitHub Docs [GitHub Pagesとは]": "GitHub Docs, [GitHub Pages].",
   "GitHub Docs [新しいファイルの作成]": "GitHub Docs, [Creating new files].",
   "GitHub Docs [GitHub Pagesサイトの404エラーのトラブルシューティング]": "GitHub Docs, [GitHub Pages publishing sources].",
-  "MDN Web Docs [リンクの作成]": "MDN Web Docs, [Creating links]."
+  "MDN Web Docs [リンクの作成]": "MDN Web Docs, [Creating links].",
+  "ブランチとは、変更履歴を管理する系列のことである。以下では、初期状態のブランチ名が ~ であるとする。": "A branch tracks a line of changes. This example assumes that the initial branch is named ~."
 }
