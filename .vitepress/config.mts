@@ -1,3 +1,4 @@
+import { practiceLinks } from './theme/practice.mjs'
 import { moveReferences } from './references.mjs'
 import { readFileSync } from 'node:fs'
 import { withEnglish } from './theme/english/build.mjs'
@@ -97,12 +98,12 @@ export default defineConfig(withEnglish({
     if (relativePath === 'index.md') {
       frontmatter.recent = catalog.recent(frontmatter.recent)
       frontmatter.fields = catalog.nav
-      frontmatter.articleCount = catalog.articles.size
     } else if (relativePath === 'favorites.md' || relativePath === 'ranking.md') {
       frontmatter.articles = Array.from(catalog.articles.values())
     } else if (article) {
       frontmatter.pageClass = 'article-page'
       frontmatter.articleLink = article.link
+      frontmatter.practice = practiceLinks(article.link)
       frontmatter.recentUpdate = recentDates.get(article.link)
       frontmatter.relatedReading = related.get(article.link.slice(1))
       frontmatter.writtenOn = dates.written[page.filePath ?? relativePath] ?? writingDates.get(article.link)

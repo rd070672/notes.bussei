@@ -51,7 +51,7 @@ $$
 y = f(\mathbf{x}) + \varepsilon,\quad \varepsilon \sim \mathcal{N}(0,\sigma_n^2)
 $$
 
-学習データを $X=[\mathbf{x}_1,\dots,\mathbf{x}_N]$、$ \mathbf{y}=[y_1,\dots,y_N]^T$ とすると、
+学習データを $X=[\mathbf{x}_1,\dots,\mathbf{x}_N]$、$\mathbf{y}=[y_1,\dots,y_N]^T$ とすると、
 予測平均と分散は
 $$
 \mu(\mathbf{x}) = k(\mathbf{x},X)\left(K+\sigma_n^2 I\right)^{-1}\mathbf{y}
@@ -75,7 +75,7 @@ $$
 |---|---|---|
 | PI（Probability of Improvement） | $P(f(\mathbf{x}) \ge f_{\mathrm{best}}+\xi)$ | 改善確率を重視、保守的になりうる |
 | EI（Expected Improvement） | $E[\max(0, f(\mathbf{x})-f_{\mathrm{best}}-\xi)]$ | 実務で定番、探索と活用のバランスが良い |
-| UCB（Upper Confidence Bound） | $ \mu(\mathbf{x})+\kappa\sigma(\mathbf{x}) $ | 直感的、$\kappa$ が探索強度 |
+| UCB（Upper Confidence Bound） | $\mu(\mathbf{x})+\kappa\sigma(\mathbf{x})$ | 直感的、$\kappa$ が探索強度 |
 
 （最小化では符号を反転するか、$f_{\mathrm{best}}$ の定義を入れ替える。）
 

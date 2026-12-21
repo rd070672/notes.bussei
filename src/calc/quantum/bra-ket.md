@@ -247,9 +247,9 @@ $$
 
 | 文脈 | 代表記号 | 対象 | 基本の意味 |
 |---|---|---|---|
-| Dirac 記法 | $|\psi\rangle,\ \langle\phi|$ | 状態と双対 | ベクトルとその随伴 |
-| Dirac 記法 | $\langle\phi|\psi\rangle$ | 内積 | 重なり（複素数） |
-| Dirac 記法 | $\langle\psi|\hat{A}|\psi\rangle$ | 期待値 | 測定量の平均 |
+| Dirac 記法 | $\vert \psi\rangle,\ \langle\phi\vert$ | 状態と双対 | ベクトルとその随伴 |
+| Dirac 記法 | $\langle\phi\vert \psi\rangle$ | 内積 | 重なり（複素数） |
+| Dirac 記法 | $\langle\psi\vert \hat{A}\vert \psi\rangle$ | 期待値 | 測定量の平均 |
 | 結晶学 | $(hkl),\ \{hkl\}$ | 面（族） | 格子面・等価面 |
 | 結晶学 | $[uvw],\ \langle uvw\rangle$ | 方向（族） | 格子方向・等価方向 |
 

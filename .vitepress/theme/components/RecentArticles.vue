@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Course from './Course.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 
@@ -36,10 +35,6 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
 </script>
 
 <template>
-  <section class="start-here">
-    <h2>初めての方へ <span>{{ frontmatter.articleCount }} 記事</span></h2>
-    <Course />
-  </section>
   <section id="最近の記事" class="recent" aria-labelledby="最新記事">
     <details ref="recent" id="新着記事" open>
       <summary id="最新記事">最新記事</summary>
@@ -196,7 +191,4 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
 }
 html[lang=en] .recent .day li {grid-template-columns: minmax(0,1fr); gap:4px}
 html[lang=en] .badge {justify-self:start; white-space:normal}
-.start-here {margin:24px 0}
-.start-here h2 {display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.start-here span {font-size:14px;color:var(--vp-c-text-2);font-weight:400;display:block}
 </style>

@@ -29,9 +29,9 @@ ASE は「外部コードや多様なポテンシャルを同じAPIで回す」�
 - MD integrator：Calculator から力を受け取り、時間積分してトラジェクトリを生成する
 
 力は
-\[
+$$
 \mathbf{F}_i = -\nabla_{\mathbf r_i} U(\{\mathbf r\})
-\]
+$$
 であり、ASE では「U と F を返せるか」が Calculator の最小要件になる。
 
 ### 2.2 ASE の MD 機能
@@ -60,9 +60,9 @@ JAX-MD はデータを配列として保持し、状態（positions, velocities 
 
 ### 3.2 NVT の代表：Langevin の形
 Langevin は確率微分方程式として
-\[
+$$
 m\dot{\mathbf v} = \mathbf F(\mathbf r) - \gamma m \mathbf v + \sqrt{2\gamma m k_B T}\,\boldsymbol\eta(t)
-\]
+$$
 で記述され、熱浴との結合を摩擦とノイズで表す。JAX-MD は NVT/NPT を含む複数のサーモ/バロスタットを用意している。
 
 ### 3.3 JAX-MD が得意なこと

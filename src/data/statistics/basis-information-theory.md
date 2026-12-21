@@ -43,9 +43,9 @@ $$
 
 - 非負性：$H(X)\ge 0$
 - 一様分布で最大：$X$ が $|\mathcal{X}|$ 通り一様なら
-  $ H(X)=\log|\mathcal{X}| $
+  $H(X)=\log|\mathcal{X}|$
 - 連鎖律（チェインルール）：
-  $ H(X,Y)=H(X)+H(Y\mid X) = H(Y)+H(X\mid Y) $
+  $H(X,Y)=H(X)+H(Y\mid X) = H(Y)+H(X\mid Y)$
 
 ここで条件付きエントロピーは
 

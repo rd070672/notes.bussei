@@ -18,7 +18,7 @@
 ### 1.1 時間領域
 
 観測波形を $x(t)$ とし、平均（直流成分）を $\langle x\rangle$ とすると、ゆらぎ成分は
-$ x_{\mathrm{ac}}(t)=x(t)-\langle x\rangle $
+$x_{\mathrm{ac}}(t)=x(t)-\langle x\rangle$
 である。帯域制限された実効値（RMS）は
 $$
 x_{\mathrm{rms}}=\sqrt{\langle x_{\mathrm{ac}}^2\rangle}

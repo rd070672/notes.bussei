@@ -1107,7 +1107,7 @@ f_{\mathrm{el}}
 =\frac{1}{2}\,\boldsymbol{\varepsilon}^{\mathrm{e}}:\mathbb{C}:\boldsymbol{\varepsilon}^{\mathrm{e}}
 =\frac{1}{2}\,(\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}^*):\mathbb{C}:(\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}^*)
 $$
-である。ここで「$: $」は二階テンソルの二重内積を表し、成分表示では$\mathbf{A}:\mathbf{B}=\sum_{i,j}A_{ij}B_{ij}$である。固有ひずみは、析出相の体積ミスマッチ（等方的）であれば$\boldsymbol{\varepsilon}^*=\varepsilon_0\mathbf{I}$の形になり、マルテンサイト変態のようにせん断成分を持てば非対角成分を含む形になる。どの成分が非ゼロであるかが、最終的な形態（板状・針状・ラメラなど）や配列秩序に強い影響を与える。
+である。ここで「$:$」は二階テンソルの二重内積を表し、成分表示では$\mathbf{A}:\mathbf{B}=\sum_{i,j}A_{ij}B_{ij}$である。固有ひずみは、析出相の体積ミスマッチ（等方的）であれば$\boldsymbol{\varepsilon}^*=\varepsilon_0\mathbf{I}$の形になり、マルテンサイト変態のようにせん断成分を持てば非対角成分を含む形になる。どの成分が非ゼロであるかが、最終的な形態（板状・針状・ラメラなど）や配列秩序に強い影響を与える。
 
 重要なのは、弾性が長距離相互作用である点である。$\boldsymbol{\varepsilon}^*$が局所的に変化しても、機械平衡を満たすために変位場$\mathbf{u}$が空間全体で調整され、応力が遠方まで伝播する。フェーズフィールドの局所エネルギー（化学自由エネルギー）や勾配エネルギーが主として界面近傍を支配するのに対し、弾性項は組織スケールの選択則そのものを変え得る。したがって、弾性連成を入れると、同じ化学系でも等方的なドメイン分割から方向性のある配列へと組織が変わることがある。
 

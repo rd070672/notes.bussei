@@ -639,10 +639,10 @@ $$
 
 | 目的 | 代表的定式化 | 構造仮定 | 主要近接写像 |
 |---|---|---|---|
-| 疎回帰 | $\min_x \frac12\|Ax-b\|_2^2+\lambda\|x\|_1$ | $x$ が疎 | ソフトしきい値 |
-| 疎復元（制約型） | $\min_x \|x\|_1\ \text{s.t.}\ \|Ax-b\|_2\le\varepsilon$ | $x$ が疎 | 射影としきい値 |
-| 低ランク近似 | $\min_L \frac12\|L-M\|_F^2+\lambda\|L\|_*$ | $L$ が低ランク | SVT |
-| 低ランク＋疎分離 | $\min_{L,S}\|L\|_*+\lambda\|S\|_1\ \text{s.t.}\ L+S=M$ | $L$ 低ランク、$S$ 疎 | SVT とソフトしきい値 |
+| 疎回帰 | $\min_x \frac12\\vert Ax-b\\vert _2^2+\lambda\\vert x\\vert _1$ | $x$ が疎 | ソフトしきい値 |
+| 疎復元（制約型） | $\min_x \\vert x\\vert _1\ \text{s.t.}\ \\vert Ax-b\\vert _2\le\varepsilon$ | $x$ が疎 | 射影としきい値 |
+| 低ランク近似 | $\min_L \frac12\\vert L-M\\vert _F^2+\lambda\\vert L\\vert _*$ | $L$ が低ランク | SVT |
+| 低ランク＋疎分離 | $\min_{L,S}\\vert L\\vert _*+\lambda\\vert S\\vert _1\ \text{s.t.}\ L+S=M$ | $L$ 低ランク、$S$ 疎 | SVT とソフトしきい値 |
 
 ### 3.5　圧縮センシングと行列補完
 圧縮センシングは、未知ベクトルが疎であるという仮定の下で、観測数が未知数より少ない状況から復元を可能にする理論である。行列補完は、未知行列が低ランクであるという仮定の下で、観測エントリが欠けた状況から全体を復元する理論であり、疎性と低ランク性が互いに鏡像のような位置にあることを示すのである。
@@ -1143,7 +1143,7 @@ $$
 | 観測モデル | 条件付き分布 | 負の対数尤度（1点） | 推定で現れる量 |
 |---|---|---|---|
 | 実数値＋ガウスノイズ | $\mathcal{N}(y;f,\sigma^2)$ | $\frac{1}{2\sigma^2}(y-f)^2$ | 二乗誤差（$\ell^2$） |
-| 実数値＋ラプラスノイズ | $\propto e^{-|y-f|/b}$ | $\frac{1}{b}|y-f|$ | 絶対誤差（$\ell^1$） |
+| 実数値＋ラプラスノイズ | $\propto e^{-\vert y-f\vert /b}$ | $\frac{1}{b}\vert y-f\vert$ | 絶対誤差（$\ell^1$） |
 | 二値分類 | $\mathrm{Bernoulli}(y;\pi)$ | $-y\log\pi-(1-y)\log(1-\pi)$ | 交差エントロピー |
 | カウント | $\mathrm{Poisson}(y;\lambda)$ | $\lambda-y\log\lambda$ | ログリンクと整合 |
 

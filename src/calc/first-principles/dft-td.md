@@ -81,7 +81,7 @@ TDDFTでは、相互作用系の$\chi$とKohn–Sham系の$\chi_s$は、核と�
 $$
 \chi(\omega)=\chi_s(\omega)+\chi_s(\omega)\left[v+f_{xc}(\omega)\right]\chi(\omega)
 $$
-で結ばれる。ここで$ v(\mathbf{r},\mathbf{r}')=1/|\mathbf{r}-\mathbf{r}'|$、交換相関カーネルは
+で結ばれる。ここで$v(\mathbf{r},\mathbf{r}')=1/|\mathbf{r}-\mathbf{r}'|$、交換相関カーネルは
 $$
 f_{xc}(\mathbf{r},\mathbf{r}',t,t')=\frac{\delta v_{xc}(\mathbf{r},t)}{\delta \rho(\mathbf{r}',t')}
 $$

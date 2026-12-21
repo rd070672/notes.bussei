@@ -16,4 +16,13 @@ const related = computed(() => {
     <p><a :href="withBase(related.link)">{{ related.title }}</a></p>
     <p v-if="related.note">{{ related.note }}</p>
   </aside>
+  <aside v-if="!href && frontmatter.practice?.length" class="article-reference practice">
+    <p v-for="item in frontmatter.practice" :key="item.href">
+      <a :href="item.href"><strong>{{ item.site }}</strong>　{{ item.title }}</a>
+    </p>
+  </aside>
 </template>
+<style scoped>
+.practice strong { white-space: nowrap }
+.practice p { margin: .4rem 0 }
+</style>
