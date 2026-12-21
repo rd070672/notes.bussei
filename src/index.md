@@ -5,6 +5,7 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  data/free-energy-principle: "2026-12-21"
   elem/15-p: "2026-12-21"
   sys/access-analysis: "2026-12-19"
   sys/website-domain: "2026-12-19"
@@ -19,7 +20,6 @@ recent:
   calc/amorphous: "2026-12-18"
   calc/wien2k: "2026-12-18"
   calc/bloch: "2026-12-18"
-  data/free-energy-principle: "2026-12-18"
   exp/softmag-rf-phys: "2026-12-18"
   sys/good-code: "2026-12-18"
   sys/python-for: "2026-12-18"

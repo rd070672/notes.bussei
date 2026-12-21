@@ -1,0 +1,23 @@
+{
+  "WIEN2k は全電子法で結晶の電子状態を計算するプログラムである。原子核を囲む球内では動径関数と球面調和関数を用い、球の外では平面波を用いる。本稿ではTiCを例に、結晶構造の入力から自己無撞着計算、状態密度（DOS）とバンド構造の計算までを扱う。": "WIEN2k calculates the electronic structure of crystals using an all-electron approach. Inside spheres around the nuclei, it expands wavefunctions in radial functions and spherical harmonics. In the interstitial region it uses plane waves. This TiC example takes you from structure input through self-consistency to the density of states (DOS) and band structure.",
+  "対象構造（例：TiC NaCl 構造）を準備。": "Prepare the crystal structure, here TiC in the rock-salt structure.",
+  "~ ファイルを作成（または CIF → struct 変換）": "Create a ~ file or convert a CIF to the WIEN2k structure format.",
+  "初期格子定数・原子位置を記入，空間群・対称性を設定": "Enter the initial lattice parameters and atomic positions and specify the space group and symmetry.",
+  "~ スクリプトを実行して初期化（近傍距離・原子球半径 RMT 等をチェック）": "Initialize with ~ and check nearest-neighbor distances and muffin-tin radii (RMT).",
+  "メインスクリプト：~（通常モード）や ~（スピン分極）を実行": "Run ~ for a standard calculation or ~ for a spin-polarized one.",
+  "例：~ のようにエネルギー収束（EC）・チャージ収束（CC）を指定。": "Set energy (EC) and charge (CC) convergence criteria, as in ~.",
+  "出力ファイル ~ や ~ をチェック：エネルギー変化、チャージ距離 (~) を確認。": "Inspect ~ and ~ for the energy change and charge distance (~).",
+  "収束後、必要に応じて格子最適化・内部座標最適化を実施": "Once the calculation converges, optimize the lattice and internal coordinates if needed.",
+  "SCF収束後、DOS 計算用に ~, ~, ~ 等のスクリプトを実行。": "After SCF convergence, run the DOS scripts, including ~, ~ and ~.",
+  "バンド構造取得には k-点パスを定義し、~ 等を用いる。": "For the band structure, define a k-point path and run ~ as appropriate.",
+  "例：FeSe のチュートリアルでは ~, ~, ~ を順につないでいる。": "The FeSe tutorial, for example, runs ~, ~ and ~ in sequence.",
+  "得られた ~ / ~ ファイルを Gnuplot／Grace 等で可視化": "Plot the resulting ~ and ~ files with Gnuplot, Grace or a similar program.",
+  "SOCを含める場合は ~ を実行して、~ または ~ で計算。": "To include spin–orbit coupling, run ~ and then calculate with ~ or ~.",
+  "バンドギャップの評価に使う[Tran–BlahaのmBJ交換ポテンシャル]は半局所型である。厳密交換の一部を混合するハイブリッド汎関数とは区別して、使用した手法を明記する。": "The [Tran–Blaha modified Becke–Johnson exchange potential] used for band gaps is semilocal. Hybrid functionals mix in a fraction of exact exchange. Specify which approach you used.",
+  "~ は[最小の原子球半径]と球外の平面波の最大波数の積であり、無次元である。同じ値でも原子球半径を変えると基底に含む平面波の範囲が変わる。": "The dimensionless parameter ~ is the product of the [smallest muffin-tin radius] and the maximum interstitial plane-wave wavenumber. Changing the radii at fixed parameter value changes the plane-wave cutoff.",
+  "まず原子球半径と波数点を固定して ~ を増やし、次に基底の条件を固定して波数点を増やす。比較したい全エネルギー差が必要な精度で安定するかをそれぞれ確認する。": "First increase ~ at fixed sphere radii and k-point mesh. Then refine the mesh at a fixed basis. At each stage check that the total energy differences of interest converge to the required precision.",
+  "SOC／高精度モードでは計算コストが急増するため、リソース（メモリ・並列数）を考慮。": "Spin–orbit coupling and high-precision calculations can be costly. Plan memory and parallel resources accordingly.",
+  "出力ログを ~ や ~ などで監視し、計算状態を把握。": "Monitor progress in the output logs using ~ or ~.",
+  "WIEN2k ユーザーガイド： [http://www.wien2k.at/reg_user/textbooks/usersguide.pdf]": "WIEN2k User’s Guide — []",
+  "“DFT (WIEN2k) and Wannier orbitals” チュートリアル： [https://triqs.github.io/dft_tools/latest/tutorials/sr2mgoso6_soc.html]": "Tutorial on DFT (WIEN2k) and Wannier orbitals — []"
+}

@@ -489,7 +489,8 @@
   text-underline-offset: 3px;
 }
 
-.vp-doc .article-reference a::after {
+/* Reserve ::after for the language marker on links to Japanese articles. */
+.vp-doc .article-reference a::before {
   content: "";
   position: absolute;
   inset: 0;

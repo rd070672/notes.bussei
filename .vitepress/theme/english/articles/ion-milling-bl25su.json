@@ -1,6 +1,6 @@
 {
-  "表面スパッタによる酸化物/表面キャップの除去": "Removing surface oxides or capping layers by sputtering",
-  "LL室(E-6)、prep室(E-6前半)の真空度であることを確認": "Check the pressure readings in the load lock (LL, E−6 range) and preparation chamber (prep, low E−6 range).",
+  "表面スパッタによる酸化物/表面キャップの除去": "Remove surface oxides or capping layers by sputtering.",
+  "LL室(E-6)、prep室(E-6前半)の真空度であることを確認": "Check the pressure gauges. The load lock (LL) should be in the 10⁻⁶ range and the preparation chamber (prep) near the lower end of that range.",
   "LL/prep間のゲートバルブを開ける": "Open the gate valve between the LL and prep chambers.",
   "サンプルをLL室からprep室へ移動": "Transfer the sample from the LL to the prep chamber.",
   "ミリング用ステージの回すやつから紐を外す": "Remove the retaining cord from the milling stage control.",
@@ -8,7 +8,7 @@
   "サンプルを挿入し、離す（10回転）": "Insert the sample and release it (10 turns).",
   "サンプルロッドはデフォルト位置に戻す": "Return the sample rod to its starting position.",
   "180度から135度に回転する（xy軸は調整不要）": "Rotate the stage from 180° to 135°. Leave x and y unchanged.",
-  "イオンポンプを全閉する（超大事！）": "**Important. Close the ion pump valve completely.**",
+  "イオンポンプを全閉する（超大事！）": "**Make sure the ion pump valve is fully closed.**",
   "ターボの開口部を全閉して半回転開ける": "Close the turbopump valve fully, then open it half a turn.",
   "Arガスの動線の緑バルブを3つ空ける（緩くなる程度）": "Open the three green valves on the argon line until they turn freely.",
   "Prepの真空度を見ながらニードルバルブをゆっくり開ける（急に開けすぎないように注意）": "Slowly open the needle valve while monitoring the prep chamber pressure. Avoid sudden changes.",
@@ -16,7 +16,7 @@
   "安定するまで待つ（数分程度）": "Allow a few minutes for the pressure to stabilize.",
   "スパッタ電源をスタンバイからオペレート（上）に回す": "Turn the sputter power supply from STANDBY to OPERATE (upper position).",
   "エネルギーを2keVに設定（最大3keV）": "Set the energy to 2 keV (maximum 3 keV).",
-  "銃口がオレンジ色に発色してるか確認（サンプルへの照射部分を確認）": "Check for an orange glow at the gun aperture and check where the beam strikes the sample.",
+  "銃口がオレンジ色に発色してるか確認（サンプルへの照射部分を確認）": "Look for an orange glow at the gun aperture and check where the beam strikes the sample.",
   "所望の時間まで待機": "Maintain irradiation for the required time.",
   "ミリングが終わったらエネルギーをゼロにし、スタンバイに合わせる": "After milling, reduce the energy to zero and return the power supply to STANDBY.",
   "ニードルバルブを閉じる（回す向きを間違えないように、始めはゆっくりまわす）": "Close the needle valve. Turn it slowly at first to check the direction.",
@@ -29,9 +29,9 @@
   "リトラクト位置までステージを上げて紐で固定": "Raise the stage to its retracted position and secure it with the cord.",
   "5e-6よりprepが下がるのを待機": "Wait for the prep chamber pressure reading to fall below 5 × 10⁻⁶.",
   "メインを開けてサンプル導入": "Open the main chamber valve and transfer the sample.",
-  "FeN（キャップ無し）の表面酸化：2keVx4h + 3keVx4h（20250130）": "Surface oxide on uncapped FeN, January 30, 2025 — 4 h at 2 keV followed by 4 h at 3 keV.",
+  "FeN（キャップ無し）の表面酸化：2keVx4h + 3keVx4h（20250130）": "Uncapped FeN with surface oxidation, January 30, 2025. The sample was milled for 4 h at 2 keV and then for 4 h at 3 keV.",
   "保護膜のない別の試料でも表面酸化を確認した。照射条件は未記載。": "A second uncapped sample also showed surface oxidation. The irradiation conditions were not recorded.",
-  "FePtErのCキャップ5nm：2keVx2h（20250616）": "A 5 nm carbon cap on FePtEr, June 16, 2025 — 2 h at 2 keV.",
+  "FePtErのCキャップ5nm：2keVx2h（20250616）": "FePtEr with a 5 nm carbon cap, June 16, 2025. The sample was milled for 2 h at 2 keV.",
   "イオンの照射範囲が限定的": "The ion beam covered only part of the sample.",
   "右半分程度はスパッタされるが、左半分は全然スパッタされない": "Sputtering occurred over roughly the right half of the sample. The left half remained virtually untouched."
 }
