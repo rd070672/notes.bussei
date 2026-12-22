@@ -68,7 +68,6 @@
   "配信するフォルダー直下の ~": "~ at the root of the deployed folder",
   "生成したHTMLの親フォルダーを渡した": "The workflow uploaded the parent of the generated HTML directory",
   "既定のURLで使い続ける場合は追加設定は要らない。新しいドメインに移す前に、トップページと業績一覧を開き、現在のURLを控えておく。": "The default URL needs no further configuration. Before switching domains, open the home page and the publication list and record their current URLs.",
-  "手順を引き継ぐ人に、次の更新を一件試してもらう。書き換える場所が多いときは、更新頻度の高い情報から管理方法を見直す。": "Ask the next maintainer to try one of the updates below. If a change requires edits in several places, simplify how you manage the most frequently updated information first.",
   "次に行う更新": "Next update",
   "構成の候補": "Possible setup",
   "担当者が編集するもの": "What the maintainer edits",
@@ -98,5 +97,8 @@
   "最初に何を準備するのか": "What should I prepare first?",
   "公開可能な手順書や教材へ": "To procedures and teaching materials cleared for publication",
   "引き継ぎ用のREADMEには、編集するファイル、公開結果を確かめるURL、ドメイン更新の担当者を記録する。パスワードや認証情報は書き込まない。": "In the handover README, list the files to edit, the URLs to check after publishing and the person responsible for renewing the domain. Keep passwords and credentials out of the file.",
-  "研究室サイトの最初の到達点は、公開URLを学生に伝えられ、担当者が論文を一件追加できることである。個別ページを増やすのは、見学案内を探しにくくなったり、同じ書誌情報を複数箇所で直すようになったりした時点でよい。既定のURLで公開と更新を確かめておけば、独自ドメインへの移行やサイト生成方法の変更も一つずつ検証できる。": "The first milestone is a URL you can give students and a site the maintainer can update by adding a paper. Split the site into pages when visit information becomes hard to find or a citation needs editing in several places. Once you can publish and update the default URL, you can test a custom domain or a new build process one change at a time."
+  "研究室サイトの最初の到達点は、公開URLを学生に伝えられ、担当者が論文を一件追加できることである。個別ページを増やすのは、見学案内を探しにくくなったり、同じ書誌情報を複数箇所で直すようになったりした時点でよい。既定のURLで公開と更新を確かめておけば、独自ドメインへの移行やサイト生成方法の変更も一つずつ検証できる。": "The first milestone is a URL you can give students and a site the maintainer can update by adding a paper. Split the site into pages when visit information becomes hard to find or a citation needs editing in several places. Once you can publish and update the default URL, you can test a custom domain or a new build process one change at a time.",
+  "更新を引き継ぐ人に、論文を一件追加してもらう。編集したファイル、GitHubに保存した変更の履歴、読者が開くURLの三つを対応づけられれば、次の更新で問題が起きたときに調べる場所が分かる。": "Ask the next maintainer to add one publication. Have them identify the file they edited, the commit on GitHub and the URL readers open. These three points help locate a problem when a later update fails.",
+  "公開方法を選ぶ際は、原稿を誰が読めるかと、完成したサイトを誰が読めるかを別々に確認する。個人アカウントでは、GitHub FreeでPagesを使う場合は公開リポジトリが必要である。GitHub Proでは非公開リポジトリからも一般公開できる。利用できる範囲は[GitHub Pagesの提供条件]で確認できる。": "Check who can read the source files and who can visit the published site. On a personal account, GitHub Free requires a public repository for Pages. GitHub Pro can also publish a public site from a private repository. See [GitHub Pages availability].",
+  "サイトを更新するときの処理時間と、読者が記事を読む時間も別に扱う。例えば、GitHub ActionsでHTMLを生成して公開する場合、ワークフローが動くのは更新時である。公開リポジトリで標準のGitHubホステッドランナーを使った実行は、[Actionsの無料利用枠]を消費しない。": "A site build and a page view are separate operations. If GitHub Actions builds and publishes HTML on updates, reading the page does not trigger that workflow. Runs on standard GitHub-hosted runners in public repositories do not draw down the [included Actions allowance]."
 }

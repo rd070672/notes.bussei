@@ -297,7 +297,6 @@
   "exp/neutron-mag": "exp/neutron-diff-scat",
   "exp/neutron": "exp/j-parc",
   "exp/cvd": "exp/pvd",
-  "exp/ion-milling-bl25su": "exp/xps",
   "exp/maskless-lithography": "exp/photo-lithography",
   "exp/millor-polishing": "exp/ebsd",
   "exp/photo-lithography": "exp/maskless-lithography",

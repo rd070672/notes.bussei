@@ -5,6 +5,21 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  calc/aimd-amorphous: "2026-12-22"
+  calc/aimd: "2026-12-22"
+  calc/amorphous: "2026-12-22"
+  calc/wien2k: "2026-12-22"
+  calc/bloch: "2026-12-22"
+  calc/phase-diagram: "2026-12-22"
+  data/free-energy-principle: "2026-12-22"
+  elem/15-p: "2026-12-22"
+  exp/moke: "2026-12-22"
+  exp/xrd-rietveld: "2026-12-22"
+  sys/access-analysis: "2026-12-22"
+  sys/github-pages-ads: "2026-12-22"
+  sys/website-domain: "2026-12-22"
+  sys/website-wiki: "2026-12-22"
+  sys/website: "2026-12-22"
   calc/dft-td: "2026-12-21"
   calc/curie-weiss-law: "2026-12-21"
   calc/elastic-constant: "2026-12-21"
@@ -20,21 +35,6 @@ recent:
   data/semi-learning: "2026-12-21"
   data/dr-probabilistic-bayse: "2026-12-21"
   elem/14-si: "2026-12-21"
-  exp/low-noise: "2026-12-21"
-  exp/noise: "2026-12-21"
-  exp/sr-cdi: "2026-12-21"
-  other/lecture-large-scale-computing: "2026-12-21"
-  other/lecture-phase-field: "2026-12-21"
-  sys/linux: "2026-12-21"
-  data/free-energy-principle: "2026-12-21"
-  elem/15-p: "2026-12-21"
-  sys/access-analysis: "2026-12-19"
-  sys/website-domain: "2026-12-19"
-  sys/website-wiki: "2026-12-19"
-  sys/website: "2026-12-19"
-  calc/phase-diagram: "2026-12-19"
-  sys/github-pages-ads: "2026-12-18"
-  exp/moke: "2026-12-18"
 
 hero:
   text: "Bussei Notes"
@@ -338,7 +338,6 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [フォトリソグラフィの化学](exp/photo-lithography)
 - [マスクレス露光装置の物理](exp/maskless-lithography)
 - [鏡面研磨のノウハウ](exp/millor-polishing)
-- [表面洗浄のためのイオンミリング](exp/ion-milling-bl25su)
 
 </details>
 

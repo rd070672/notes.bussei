@@ -1,4 +1,5 @@
 {
+  "[リートベルト解析]を改訂。粉末X線回折の実測データを例に、結晶構造から回折図を計算する方法と差曲線の読み方を解説。": "Revised [Rietveld Refinement]. Measured powder X-ray diffraction data illustrate how to calculate a pattern from a crystal structure and interpret the difference curve.",
   "解説記事を [Notes]、計算ツールを [Tools] で公開しています。": "Find the articles in [Notes] and the calculators in [Tools].",
   "[MASAMUNE-弐の使い方]を改訂。体積とエネルギーの集計を例に、PBSへの投入から検算までの手順と、CPU・GPUの選び方、ノード時間の見積もりを追加。": "Updated the [MASAMUNE-II guide]. A worked example shows how to submit a PBS job, check the volume and energy totals, choose between CPUs and GPUs and estimate node hours.",
   "マテリアルズ・インフォマティクスの記事を[基礎]と[最前線]に分け、MatterGen2による結晶生成、汎用機械学習ポテンシャルの比較、合成・構造解析・自律実験の研究例を追加。": "Split the materials informatics guide into [fundamentals] and [current research]. New examples cover MatterGen2, machine learning potentials, synthesis, structural analysis and autonomous experiments.",

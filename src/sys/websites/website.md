@@ -207,13 +207,17 @@ MarkdownをHTMLに変換する場合は、[VitePressの公開設定](/sys/websit
 
 ## 7. 更新作業に合う方式を選ぶ {#_7-方式比較}
 
-手順を引き継ぐ人に、次の更新を一件試してもらう。書き換える場所が多いときは、更新頻度の高い情報から管理方法を見直す。
+更新を引き継ぐ人に、論文を一件追加してもらう。編集したファイル、GitHubに保存した変更の履歴、読者が開くURLの三つを対応づけられれば、次の更新で問題が起きたときに調べる場所が分かる。
 
 | 次に行う更新 | 構成の候補 | 担当者が編集するもの |
 | --- | --- | --- |
 | 見学案内や連絡先を直す | 1ページのHTML | `index.html` の該当箇所 |
 | 毎年メンバーと論文を追加する | Jekyllと学術向けテーマ | メンバー情報、書誌データ |
 | 複数人で実験・計算手順を執筆する | VitePressとGitHub Actions | 分野ごとのMarkdownと目次 |
+
+公開方法を選ぶ際は、原稿を誰が読めるかと、完成したサイトを誰が読めるかを別々に確認する。個人アカウントでは、GitHub FreeでPagesを使う場合は公開リポジトリが必要である。GitHub Proでは非公開リポジトリからも一般公開できる。利用できる範囲は[GitHub Pagesの提供条件](https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages)で確認できる。
+
+サイトを更新するときの処理時間と、読者が記事を読む時間も別に扱う。例えば、GitHub ActionsでHTMLを生成して公開する場合、ワークフローが動くのは更新時である。公開リポジトリで標準のGitHubホステッドランナーを使った実行は、[Actionsの無料利用枠](https://docs.github.com/ja/billing/concepts/product-billing/github-actions)を消費しない。
 
 ## 8. 読者に合わせてページを分ける {#_8-構成案}
 

@@ -27,7 +27,6 @@ export default {
     "/calc/phase-diagram",
     "/sys/github-pages-ads",
     "/exp/moke",
-    "/exp/ion-milling-bl25su",
     "/calc/aimd-amorphous",
     "/calc/aimd",
     "/calc/amorphous",

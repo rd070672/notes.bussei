@@ -97,7 +97,7 @@ export function social(html,origin,route,outDir,en=false){
  const body=html.split('<main')[1]?.split('</main>')[0]||''
  const heading=body.match(/<h1\b[^>]*>(.*?)<\/h1>/s)
  const title=plain(article&&heading?heading[1]:head.match(/<title>(.*?)<\/title>/s)?.[1]||site).replace(/ \| (?:(?:Notes|Review|Tools|Data & AI) \| )?Bussei\.jp$/,'')
- const description=!en&&host==='notes'&&summaries[route]?summaries[route]:route==='/exp/ion-milling-bl25su'?(en?'Notes on sample transfer, argon ion milling and surface cleaning at SPring-8 BL25SU.':'SPring-8 BL25SU で表面酸化膜やキャップ層を取り除くための試料搬送、アルゴンイオンミリング、照射条件の記録です。'):article?excerpt(body.split('</h1>').at(-1),title,en):plain(head.match(/<meta name="description" content="([^"]*)"/)?.[1]||title)
+ const description=!en&&host==='notes'&&summaries[route]?summaries[route]:article?excerpt(body.split('</h1>').at(-1),title,en):plain(head.match(/<meta name="description" content="([^"]*)"/)?.[1]||title)
  const imageTitle=route==='/'&&title===site?description:title
  const key=createHash('sha256').update(JSON.stringify([3,url,imageTitle])).digest('hex').slice(0,16)
  const file=(en?'en/':'')+'social/'+key+'.jpg'

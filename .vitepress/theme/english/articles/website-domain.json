@@ -100,8 +100,6 @@
   "ルートを確認する場合は空欄": "Leave blank for the root domain",
   "~ を含む全文": "The full string, including ~",
   "~ ではルートに4件のAレコードとGoogleの確認用TXTレコードを置いている。": "At the root of ~ we have four A records and Google’s verification TXT record.",
-  "WindowsのPowerShellでは ~ でレコードの種類を指定できる。以下は公開中の設定を読み取る例である。自分のサイトで試す場合は、問い合わせ先の名前を置き換える。": "In Windows PowerShell, ~ lets you specify the record type. The examples below read publicly available DNS records. Substitute your own domain names when testing your site.",
-  "今回のNSの応答は ~ と ~ であった。Aレコードは表の4件が揃うことを確認する。表示順は変わり得る。CNAMEの結果で ~ のように末尾にピリオドが表示されることがあるが、これは完全なドメイン名の表記である。": "In this example the NS query returned ~ and ~. Check that the response to the A query contains all four addresses in the table, in any order. A CNAME target may end with a period, as in ~. This is the notation for a fully qualified domain name.",
   "現象": "Symptom",
   "最初に調べる場所": "Where to look first",
   "判断の目安": "What to check",
@@ -120,5 +118,9 @@
   "サイトは開くがGoogleの確認が通らない": "The site opens, but Google verification fails",
   "ルートのTXT": "TXT record at the root",
   "発行された値が途中で切れていないか、別の名前に登録していないか": "Is the value complete and stored under the correct name?",
-  "引き継ぎの際は、ドメインの更新期限、使用中のネームサーバー、GitHub Pagesの公開元を一緒に記録する。確認用のTXTレコードには用途を控えておくと、後から別のサービスを追加するときにも残すべき行を判別できる。": "When handing over the site, document the renewal deadline, active name servers and GitHub Pages publishing source together. Record the purpose of each verification TXT record so the next maintainer knows which records to keep when adding a service."
+  "引き継ぎの際は、ドメインの更新期限、使用中のネームサーバー、GitHub Pagesの公開元を一緒に記録する。確認用のTXTレコードには用途を控えておくと、後から別のサービスを追加するときにも残すべき行を判別できる。": "When handing over the site, document the renewal deadline, active name servers and GitHub Pages publishing source together. Record the purpose of each verification TXT record so the next maintainer knows which records to keep when adding a service.",
+  "WindowsのPowerShellでは ~ でレコードの種類を指定できる。以下のコマンドではドメイン名を例示用の名前に置き換えた。自分の設定を確認する際は、ルートと ~ の両方を管理中の名前に置き換える。": "In Windows PowerShell, ~ lets you specify a DNS record type. The commands below use example domain names. Substitute the names you manage for both the apex domain and the ~ host.",
+  "今回の設定時に調べたドメインでは、NSの応答は ~ と ~ であった。この二つは当時の設定で使われていたネームサーバーであり、上の例示用ドメインに問い合わせた結果ではない。": "The NS lookup for the domain used in this setup returned ~ and ~. These were the name servers in use at the time. The example domain in the commands above will give its own results.",
+  "次に、ルートのAレコードは第6節の4件がそろっているかを調べる。応答の順序は問わない。~ のCNAMEでは参照先のホスト名を読む。~ の末尾のピリオドは完全なドメイン名を表す。": "Next, check that the apex A records include all four addresses in Section 6, in any order. For the ~ CNAME, inspect the target host name. The final dot in ~ marks a fully qualified domain name.",
+  "名前解決が正しくても、HTTPSの証明書が準備中であったり、公開先に目的のファイルがなかったりすることがある。名前解決、証明書、配信されたページの順に調べると、どこまで設定が反映されたかを判断できる。": "DNS may resolve correctly while a certificate is still pending or a file is missing from the published site. Check name resolution, the certificate and the served page in that order to locate the first point of failure."
 }

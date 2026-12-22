@@ -6,7 +6,6 @@
   "[リポジトリの作成手順]に沿って、名前を ~ とし、READMEを追加して ~ ブランチを用意する。": "[Create a repository] named ~ and add a README to initialize the ~ branch.",
   "[Node.js] と [Git] を用意する。ここではNode.js 24系と、Notes で使っているVitePress 1.6.4を用いる。Node.jsに付属するnpmで必要なパッケージを管理する。": "Install [Node.js] and [Git]. This tutorial uses Node.js 24 and VitePress 1.6.4, the version used by Notes. Use npm, which comes with Node.js, to manage the packages.",
   "記事を追加したら、トップページとサイドバーの両方から新しい手順書を開けるか確認する。記事名を一か所で管理し、分野別目次からサイドバーを生成する方法は[第7.1節]で紹介する。": "Open the new protocol from both the home page and the sidebar. [Section 7.1] shows how to generate both from a single list of titles.",
-  "第3節の例では、トップページとサイドバーに同じ題名を二度書いた。題名を変更したときに片方だけ直すと、検索結果と目次で名前が違ってしまう。Notes では、[トップページの分野別目次]からサイドバーを自動生成し、記事名を一か所で管理している。": "Section 3 specified each title twice. To prevent discrepancies when a title changes, Notes generates its sidebar from the [subject index on the home page].",
   "記事ごとに末尾の表示を変える応用例は、関連記事「[AdSenseとAmazonアソシエイトの導入]」の第8節にある。Markdownの冒頭に書誌情報がある記事だけに書籍欄を表示する。": "For an example of a page-specific footer, see Section 8 of [the guide to AdSense and Amazon Associates].",
   "VitePress [ルーティング]、[サイト設定]": "VitePress, [Routing] and [Site configuration].",
   "VitePress [サイドバー]、[検索]": "VitePress, [Sidebar] and [Search].",
@@ -107,5 +106,8 @@
   "~ に同じ名前のファイルがあるか": "Is there a file with that exact name in ~?",
   "公開したはずの変更が古いままである": "The published site still shows an older version",
   "~ に入ったコミットと、直近で公開に成功したコミットが同じか": "Does the commit on ~ match the most recent successful deployment?",
-  "引き継ぎの際は、次の担当者に ~ という列名だけを渡してみる。手順書にたどり着き、冷却開始から60秒間の温度低下を25 ℃と読み取れれば、検索、説明表、配布データが一つの教材として機能している。": "When handing over the wiki, give the next maintainer only the column name ~. If they can find the instructions and determine that the temperature fell by 25 °C in the first 60 seconds, the search index, column definitions and practice file work together as a teaching resource."
+  "引き継ぎの際は、次の担当者に ~ という列名だけを渡してみる。手順書にたどり着き、冷却開始から60秒間の温度低下を25 ℃と読み取れれば、検索、説明表、配布データが一つの教材として機能している。": "When handing over the wiki, give the next maintainer only the column name ~. If they can find the instructions and determine that the temperature fell by 25 °C in the first 60 seconds, the search index, column definitions and practice file work together as a teaching resource.",
+  "第3節では、冷却実験の手順書の題名をトップページとサイドバーの両方に書いた。片方だけ改題すると、同じURLに異なる名前で案内することになる。Notes では[トップページの分野別目次]からサイドバーを自動生成し、両方の表示に同じ記事名を使っている。": "In Section 3 we entered the title of the cooling experiment twice, on the home page and in the sidebar. Updating just one entry would give the same URL two names. Notes generates the sidebar from the [subject index on the home page] so that both use the same title.",
+  "手順書を引き継ぐ際は、練習用CSVがどの経路を通って読者に届くかをたどるとよい。第3節の構成では、原稿の ~ はHTMLに変換される。これに対して ~ 以下の ~ はファイルのまま出力先にコピーされる。": "When handing over the tutorial, trace the sample CSV from its source to the reader. In the layout in Section 3, VitePress converts ~ to HTML. It copies ~ assets such as ~ to the output directory without converting them.",
+  "例えば、手順書の本文だけが更新され、CSVの列名が古いままだったとする。まず生成先のCSVを開き、次に公開ページのリンクから同じファイルを取得する。生成先ですでに古ければ原稿側の配置を、生成先だけが新しければ配信した版とリンク先を調べる。": "Suppose the tutorial shows new column names but the downloaded CSV still uses the old ones. Open the built CSV, then retrieve it through the published link. If the built file is stale, check the source layout. If only the published copy is stale, check the deployed revision and the link target."
 }

@@ -149,7 +149,7 @@ Search Consoleでドメインを登録すると、GitHubでの確認とは別の
 
 ## 9. 設定後にどこを調べるか
 
-WindowsのPowerShellでは `Resolve-DnsName` でレコードの種類を指定できる。以下は公開中の設定を読み取る例である。自分のサイトで試す場合は、問い合わせ先の名前を置き換える。
+WindowsのPowerShellでは `Resolve-DnsName` でレコードの種類を指定できる。以下のコマンドではドメイン名を例示用の名前に置き換えた。自分の設定を確認する際は、ルートと `www` の両方を管理中の名前に置き換える。
 
 ```powershell
 Resolve-DnsName -Name example.com -Type NS
@@ -158,7 +158,11 @@ Resolve-DnsName -Name www.example.com -Type CNAME
 Resolve-DnsName -Name example.com -Type TXT
 ```
 
-今回のNSの応答は `dns01.muumuu-domain.com` と `dns02.muumuu-domain.com` であった。Aレコードは表の4件が揃うことを確認する。表示順は変わり得る。CNAMEの結果で `USERNAME.github.io.` のように末尾にピリオドが表示されることがあるが、これは完全なドメイン名の表記である。
+今回の設定時に調べたドメインでは、NSの応答は `dns01.muumuu-domain.com` と `dns02.muumuu-domain.com` であった。この二つは当時の設定で使われていたネームサーバーであり、上の例示用ドメインに問い合わせた結果ではない。
+
+次に、ルートのAレコードは第6節の4件がそろっているかを調べる。応答の順序は問わない。`www` のCNAMEでは参照先のホスト名を読む。`USERNAME.github.io.` の末尾のピリオドは完全なドメイン名を表す。
+
+名前解決が正しくても、HTTPSの証明書が準備中であったり、公開先に目的のファイルがなかったりすることがある。名前解決、証明書、配信されたページの順に調べると、どこまで設定が反映されたかを判断できる。
 
 | 現象 | 最初に調べる場所 | 判断の目安 |
 | --- | --- | --- |
