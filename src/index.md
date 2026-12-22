@@ -5,6 +5,7 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  calc/wannier: "2026-12-23"
   calc/aimd-amorphous: "2026-12-22"
   calc/aimd: "2026-12-22"
   calc/amorphous: "2026-12-22"
@@ -34,7 +35,6 @@ recent:
   data/linear-algebra-data-science: "2026-12-21"
   data/semi-learning: "2026-12-21"
   data/dr-probabilistic-bayse: "2026-12-21"
-  elem/14-si: "2026-12-21"
 
 hero:
   text: "Bussei Notes"
