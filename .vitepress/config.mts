@@ -133,11 +133,6 @@ export default defineConfig(withEnglish({
   head: [
     ['script', {}, analyticsScript(siteOrigin)],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['script', {
-      async: '',
-      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7426633673243107',
-      crossorigin: 'anonymous'
-    }],
 
     ["link", { rel: "icon", type: "image/svg+xml", href: "/bussei.svg" }],
 

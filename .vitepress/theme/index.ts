@@ -1,4 +1,6 @@
-import { h, onBeforeMount, onMounted } from 'vue'
+import { h, onBeforeMount, onMounted, watch } from 'vue'
+import { useRouter, useData } from 'vitepress'
+import { loadArticleAds } from './article-ads.mjs'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import ArticleFavorite from './components/ArticleFavorite.vue'
@@ -16,6 +18,10 @@ export default {
   extends: DefaultTheme,
   setup() {
     if (typeof window === 'undefined') return
+    const { page } = useData()
+    const router = useRouter()
+    onMounted(() => watch(page, current => loadArticleAds(current, router, document, window.location),
+      { immediate: true, flush: 'post' }))
     const locale = (window as any).__BUSSEI_EN__
     if (!locale) return
     onBeforeMount(() => locale.prepare())
