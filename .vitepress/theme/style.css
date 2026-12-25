@@ -520,3 +520,6 @@
     margin-left: var(--vp-sidebar-width);
   }
 }
+
+.reference-anchor {display:block;scroll-margin-top:140px}
+.article-meta {flex-wrap:wrap}
