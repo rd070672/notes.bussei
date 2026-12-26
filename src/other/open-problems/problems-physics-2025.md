@@ -216,5 +216,5 @@ $$
   https://www.claymath.org/millennium/navier-stokes-equation/
 - （日本語）KEKニュース：階層性問題に関する解説を含む記事  
   https://www2.kek.jp/ipns/ipns_renovation/ja/news/1578/
-- （日本語）谷村省吾「量子力学の未解決問題：観測問題，量子古典対応，量子重力」（講演資料）  
+- （日本語）谷村省吾「量子力学の未解決問題：観測問題、量子古典対応、量子重力」（講演資料）\
   https://nagoya.repo.nii.ac.jp/record/2011887/files/Tanimura_20250106_Unsolved_Problems_in_Quantum_Mechanics-1.pdf

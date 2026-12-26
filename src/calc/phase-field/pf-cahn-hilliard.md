@@ -140,7 +140,7 @@ $$
 $$
 \frac{\partial c}{\partial t} = \nabla\cdot(M\nabla\mu) + \nabla\cdot \boldsymbol{\xi}
 $$
-ここで $\boldsymbol{\xi}$ はゆらぎを表す確率過程であり、離散化においては相関構造や保存則との整合が注意点となる。
+ここで $\boldsymbol{\xi}$ はゆらぎを表す確率過程であり、離散化では相関構造や保存則との整合が注意点となる。
 
 ## 5. モデルパラメータの設計：$f_{\mathrm{chem}}$・$\kappa$・$M$
 ### 5.1 化学自由エネルギー $f_{\mathrm{chem}}$

@@ -171,7 +171,7 @@ $$
 
 である。$\operatorname{Tr}$ は行列の対角成分の和である。純粋状態では平均が $\langle\psi|\hat A|\psi\rangle$ になる。$|+x\rangle$ で $S_{z}$ を測ると平均はゼロ、標準偏差は $\hbar/2$ である。一回ごとの測定値は常に $+\hbar/2$ か $-\hbar/2$ のどちらかになる。
 
-検出漏れを含む測定では、結果 $b$ に正半定値演算子 $\hat F_{b}$ を対応させ、$P(b)=\operatorname{Tr}(\hat\rho\hat F_{b})$ と表すことができる。検出されなかった場合も結果の一つに含めて $\sum_{b}\hat F_{b}=\hat I$ とする。これが[正作用素値測度（POVM）](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/formulations-of-measurements)である。これだけでは測定後の状態は一意に決まらない。
+検出漏れを含む測定では、結果 $b$ に正半定値演算子 $\hat F_{b}$ を対応させ、$P(b)=\operatorname{Tr}(\hat\rho\hat F_{b})$ と表せる。検出されなかった場合も結果の一つに含めて $\sum_{b}\hat F_{b}=\hat I$ とする。これが[正作用素値測度（POVM）](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/formulations-of-measurements)である。これだけでは測定後の状態は一意に決まらない。
 
 ## 4. 位置と運動量を測る
 
@@ -482,7 +482,7 @@ $$
 {I_{\mathrm{max}}+I_{\mathrm{min}}}
 $$
 
-で比較できる。著者らは直径約 $8\ \mathrm{nm}$、質量 $143$～$197\ \mathrm{kDa}$ の粒子を使って独立に2回測定した。光格子の位置を変えながら記録した信号を正弦関数で近似すると、可視度はそれぞれ $0.10\pm0.01$ と $0.08\pm0.01$ であった。信号の周期的な変化には、ナノ粒子全体の重心位置の分布が反映されている。可視度には光格子の効率も影響するため、値の低下をすべて環境との相互作用によるものと解釈することはできない。
+で比較できる。著者らは直径約 $8\ \mathrm{nm}$、質量 $143$～$197\ \mathrm{kDa}$ の粒子を使って独立に2回測定した。光格子の位置を変えながら記録した信号を正弦関数で近似すると、可視度はそれぞれ $0.10\pm0.01$ と $0.08\pm0.01$ であった。信号の周期的な変化には、ナノ粒子全体の重心位置の分布が反映されている。可視度には光格子の効率も影響するため、値の低下をすべて環境との相互作用によるものと解釈できない。
 
 ## まとめと展望
 

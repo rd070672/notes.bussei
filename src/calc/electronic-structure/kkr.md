@@ -7,7 +7,7 @@
   https://ui.adsabs.harvard.edu/abs/2011RPPh...74i6501E/abstract
 - P. Mavropoulos, N. Papanikolaou, The Korringa-Kohn-Rostoker (KKR) Green Function Method I: Electronic Structure of Periodic Systems (Forschungszentrum Jülich lecture notes, 2014)
   https://juser.fz-juelich.de/record/50027/files/FZJ-2014-02214.pdf
-- KKR-Green関数法によるバンド計算（AkaiKKR関連資料，日本語）
+- KKR-Green関数法によるバンド計算（AkaiKKR関連資料、日本語）
   https://kkr.issp.u-tokyo.ac.jp/jp/document/akaikkr_j.pdf
 
 ## 1. グリーン関数

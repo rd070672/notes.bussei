@@ -1,6 +1,6 @@
 # 大強度陽子加速器施設J-PARC
 
-J-PARC（Japan Proton Accelerator Research Complex）は、段階的に加速した陽子を複数の実験施設へ送り、標的との反応で生じる中性子、ミュオン、ハドロン、ニュートリノを研究に用いる施設である。材料科学や物性物理では、物質・生命科学実験施設のパルス中性子とミュオンを使い、原子配列、格子やスピンの励起、試料内部の局所磁場を、それぞれ異なる観測量から調べることができる。
+J-PARC（Japan Proton Accelerator Research Complex）は、段階的に加速した陽子を複数の実験施設へ送り、標的との反応で生じる中性子、ミュオン、ハドロン、ニュートリノを研究に用いる施設である。材料科学や物性物理では、物質・生命科学実験施設のパルス中性子とミュオンを使い、原子配列、格子やスピンの励起、試料内部の局所磁場を、それぞれ異なる観測量から調べられる。
 
 [測定目的からビームラインを選ぶ](#beamlines)
 
@@ -20,7 +20,7 @@ J-PARC（Japan Proton Accelerator Research Complex）は、段階的に加速し
 
 ## 陽子の加速と分配
 
-J-PARCの主な加速段は線形加速器、速い繰り返しで運転するシンクロトロン（Rapid Cycling Synchrotron、RCS）、主リング（Main Ring、MR）である。線形加速器では負水素イオン $\mathrm{H}^{-}$ を加速する。RCSへの入射部で電子を二つ取り除くと陽子 $\mathrm{H}^{+}$ になり、周回軌道に入る。荷電変換を利用することで、既にリングを周回している陽子ビームに、新たな入射分を重ねられる。[J-PARCの加速器群](https://www.j-parc.jp/c/facilities/accelerators/index.html) [J-PARC 加速器の解説](https://j-parc.jp/public/Acc/ja/about.html)
+J-PARCの主な加速段は線形加速器、速い繰り返しで運転するシンクロトロン（Rapid Cycling Synchrotron、RCS）、主リング（Main Ring、MR）である。線形加速器では負水素イオン $\mathrm{H}^{-}$ を加速する。RCSへの入射部で電子を二つ取り除くと陽子 $\mathrm{H}^{+}$ になり、周回軌道に入る。荷電変換を利用すると、既にリングを周回している陽子ビームに、新たな入射分を重ねられる。[J-PARCの加速器群](https://www.j-parc.jp/c/facilities/accelerators/index.html) [J-PARC 加速器の解説](https://j-parc.jp/public/Acc/ja/about.html)
 
 | 加速段 | 取り出し時の運動エネルギー | 主な供給先 |
 | --- | --- | --- |

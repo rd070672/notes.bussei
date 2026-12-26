@@ -54,7 +54,7 @@ $$\mathbf{F}_I = -\frac{\partial V}{\partial \mathbf{R}_I}$$
 
 $$V_{\text{ML}}(\mathbf{R}) \approx V^{\text{DFT}}(\mathbf{R})$$
 
-未学習の配置にも，訓練データが覆う範囲内の内挿と，その範囲を外れる外挿がある。平衡付近の配置を無作為に分割して得た小さな誤差から，高温の液体や欠陥構造での精度を推定することはできない。
+未学習の配置にも，訓練データが覆う範囲内の内挿と，その範囲を外れる外挿がある。平衡付近の配置を無作為に分割して得た小さな誤差から，高温の液体や欠陥構造での精度を推定できない。
 
 ---
 
@@ -168,7 +168,7 @@ $$k(\mathbf{G}_i, \mathbf{G}_{i'}) = \left(\frac{\mathbf{G}_i \cdot \mathbf{G}_{
 
 $\zeta$ は正整数の指数である。規格化した内積を累乗すると類似度の重みが変わる。指数をそのまま相互作用の体数と読み替えることはできない。
 
-訓練データ $\{(s, E_s^{\text{DFT}}, \{\mathbf{F}_{Is}^{\text{DFT}}\})\}$（$s$ は参照配置のインデックス）に対して，GPRの予測平均が推定局所エネルギーを与える。疎なGPR（Sparse GPR，代表点 $\mathbf{u}_k$（$k=1,\ldots,M_{\text{sparse}}$）を選ぶ変分近似）を用いることで，$N_{\text{train}}^3$ の計算コストを $O(N_{\text{train}} M_{\text{sparse}}^2)$ に削減する：
+訓練データ $\{(s, E_s^{\text{DFT}}, \{\mathbf{F}_{Is}^{\text{DFT}}\})\}$（$s$ は参照配置のインデックス）に対して，GPRの予測平均が推定局所エネルギーを与える。疎なGPR（Sparse GPR，代表点 $\mathbf{u}_k$（$k=1,\ldots,M_{\text{sparse}}$）を選ぶ変分近似）を用いれば，$N_{\text{train}}^3$ の計算コストを $O(N_{\text{train}} M_{\text{sparse}}^2)$ に削減する：
 
 $$\varepsilon(\mathbf{G}) \approx \sum_{k=1}^{M_{\text{sparse}}} \alpha_k\, k(\mathbf{G}, \mathbf{u}_k)$$
 
@@ -190,7 +190,7 @@ $\mathbf{K}_{MM}$ は代表点間のカーネル行列，$\mathbf{K}_{MN}$ は�
 
 NequIP（Batzner et al. 2022，Nature Communications）は，SO(3) またはより一般の O(3) 群に関して厳密に等変な（equivariant）グラフニューラルネットワークを原子間ポテンシャルに適用した先駆的研究である。
 
-等変性の意味：スカラー量（エネルギー，局所エネルギー）は O(3) 変換に対して不変（invariant），ベクトル量（力）は O(3) 変換に対して等変（equivariant：入力の回転に対して出力も同じ回転を受ける）でなければならない。NequIPは，隠れ状態としてスカラー（$l=0$），ベクトル（$l=1$），テンソル（$l=2$）など複数の角運動量を持つ不可約表現（irreducible representations, irreps）の直和を用いることで，この等変性を構造的に保証する。
+等変性の意味：スカラー量（エネルギー，局所エネルギー）は O(3) 変換に対して不変（invariant），ベクトル量（力）は O(3) 変換に対して等変（equivariant：入力の回転に対して出力も同じ回転を受ける）でなければならない。NequIPは，隠れ状態としてスカラー（$l=0$），ベクトル（$l=1$），テンソル（$l=2$）など複数の角運動量を持つ不可約表現（irreducible representations, irreps）の直和を用いれば，この等変性を構造的に保証する。
 
 NequIP では，近傍原子 $j$ の特徴 $\mathbf h_j$ と，結合方向を表す球面調和関数 $Y_\ell$ のテンソル積を使う。結合できる角運動量チャンネルを選び，動径関数 $R$ で重み付けする。メッセージの一成分を模式的に書くと，
 

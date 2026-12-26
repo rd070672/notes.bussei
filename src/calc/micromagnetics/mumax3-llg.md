@@ -77,15 +77,15 @@ w_\mathrm{d} = -\frac{1}{2}\mu_0 M_s\, \mathbf{H}_\mathrm{d}\cdot \mathbf{m}
 $$
 
 - DMI（Dzyaloshinskii–Moriya 相互作用）
-  - バルク型（Bloch 型ねじれを好む，立方晶 B20 などの近似）
+  - バルク型（Bloch 型ねじれを好む、立方晶 B20 などの近似）
   $$
   w_\mathrm{DMI}^{\mathrm{bulk}} = D\,\mathbf{m}\cdot(\nabla\times\mathbf{m})
   $$
-  - 界面型（Néel 型ねじれを好む，薄膜界面の対称性破れ）
+  - 界面型（Néel 型ねじれを好む、薄膜界面の対称性破れ）
   $$
   w_\mathrm{DMI}^{\mathrm{int}} = D\left[m_z(\nabla\cdot\mathbf{m})-(\mathbf{m}\cdot\nabla)m_z\right]
   $$
-  ここで $D$ は DMI 定数である（単位は J/m$^2$ など，定義と次元はモデルに依存する）。実装ではエネルギーから有効場 $\mathbf{H}_\mathrm{DMI}=-(\mu_0 M_s)^{-1}\delta E_\mathrm{DMI}/\delta\mathbf{m}$ を作り $\mathbf{H}_\mathrm{eff}$ に加える。
+  ここで $D$ は DMI 定数である（単位は J/m$^2$ など、定義と次元はモデルに依存する）。実装ではエネルギーから有効場 $\mathbf{H}_\mathrm{DMI}=-(\mu_0 M_s)^{-1}\delta E_\mathrm{DMI}/\delta\mathbf{m}$ を作り $\mathbf{H}_\mathrm{eff}$ に加える。
 
 - STT（Spin-Transfer Torque：電流によるトルク，導電強磁性体）
   - 移流（adiabatic）項と非移流（non-adiabatic）項の代表形（LLG の右辺にトルクとして加える）
@@ -131,7 +131,7 @@ $$
   =-\frac{3}{2}\lambda_{100}\left(\sigma_{xx}m_x^2+\sigma_{yy}m_y^2+\sigma_{zz}m_z^2-\frac{1}{3}\mathrm{tr}(\boldsymbol{\sigma})\right)
   -3\lambda_{111}\left(\sigma_{xy}m_xm_y+\sigma_{yz}m_ym_z+\sigma_{zx}m_zm_x\right)
   $$
-  磁気弾性は $\mathbf{H}_\mathrm{me}=-(\mu_0 M_s)^{-1}\partial w_\mathrm{me}/\partial\mathbf{m}$ を通じて $\mathbf{H}_\mathrm{eff}$ に加える。ひずみ場を外部から与える（準静的）場合と，弾性方程式と同時に解く（動的連成）場合で実装が分かれる。
+  磁気弾性は $\mathbf{H}_\mathrm{me}=-(\mu_0 M_s)^{-1}\partial w_\mathrm{me}/\partial\mathbf{m}$ を通じて $\mathbf{H}_\mathrm{eff}$ に加える。ひずみ場を外部から与える（準静的）場合と、弾性方程式と同時に解く（動的連成）場合で実装が分かれる。
 
 ## 3. MuMax3：特徴と計算の骨格
 

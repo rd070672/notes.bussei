@@ -211,4 +211,4 @@ LSTMとGRUは、消失勾配問題を構造的に緩和するゲート機構を�
 - PyTorch documentation, torch.nn.LSTM. https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html
 - Apple Developer Documentation, Using Long Short-Term Memory Layers (LSTM). https://developer.apple.com/documentation/accelerate/using-long-short-term-memory-layers-lstm
 - H. Sak et al., Long Short-Term Memory Recurrent Neural Network Architectures for Large Scale Acoustic Modeling (2014). https://arxiv.org/abs/1402.1128
-- 神戸大学（修士論文）藤田倫弘，高効率な深層学習を目指すRNNの構造設計と性能評価（2021, PDF）https://da.lib.kobe-u.ac.jp/da/kernel/D1008175/D1008175.pdf
+- 神戸大学（修士論文）藤田倫弘、高効率な深層学習を目指すRNNの構造設計と性能評価（2021, PDF）https://da.lib.kobe-u.ac.jp/da/kernel/D1008175/D1008175.pdf

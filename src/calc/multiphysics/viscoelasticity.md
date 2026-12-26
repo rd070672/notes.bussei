@@ -7,7 +7,7 @@
    https://www.jsme.or.jp/jsme-medwiki/doku.php?id=07%3A1012281
 
 2. 小野測器  
-   制振材料とその性能測定について（WLF 方程式の説明を含む，日本語）  
+   制振材料とその性能測定について（WLF 方程式の説明を含む、日本語）\
    https://www.onosokki.co.jp/HP-WK/c_support/newreport/damp/damp_9.htm
 
 3. コロナ社 公開資料  
