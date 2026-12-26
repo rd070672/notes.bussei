@@ -44,3 +44,7 @@ Amazonのアソシエイトとして、Notes | Bussei.jp は適格販売によ�
 ## Cookie の管理
 
 ブラウザの設定で、Cookie の保存を制限したり、保存済みの Cookie を削除したりできます。複数の端末やブラウザを使用している場合は、それぞれの設定をご確認ください。
+
+## 質問の取り扱い
+
+[Bussei LLM](https://llm.bussei.jp/) の質問処理とモデルの保存については、[Bussei LLM のプライバシー](https://bussei.jp/privacy#llm)をご覧ください。
