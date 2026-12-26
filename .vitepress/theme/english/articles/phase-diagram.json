@@ -30,7 +30,7 @@
   "合計": "Total",
   "液体は全質量の 3 分の 1 しか残っていないが、B の約 3 分の 2 はまだ液体中にある。凝固の途中で液相が溶質に富む様子を、量と濃度の両方から確認できる。": "Only a third of the mass remains liquid, yet it holds about two thirds of the B. The phase masses and concentrations together account for all the solute.",
   "横軸が wt.% なら質量分率、at.% なら各相に含まれる原子数の分率が得られる。体積分率を求めるには、さらに同じ温度での各相の密度 $ が必要である。質量分率 $ から体積分率 $ への換算は次式による。": "A wt.% axis gives mass fractions. An at.% axis gives fractions of the total number of atoms. To obtain volume fractions we need the density $ of each phase at the same temperature. Convert mass fraction $ to volume fraction $ as follows.",
-  "顕微鏡像で測った面積率を、てこ則から求めた質量分率と直接比較することはできない。観察断面が組織を代表しているかも確認したうえで、比較する量をそろえる。組成の換算には [at.% と wt.% の変換]を利用できる。": "Before comparing a micrograph with the lever-rule prediction, check that the section is representative and convert the measured area fraction and calculated mass fraction to a common basis. For composition units, use the [at.% and wt.% converter].",
+  "顕微鏡像で測った面積率を、てこ則から求めた質量分率と直接比較できない。観察断面が組織を代表しているかも確認したうえで、比較する量をそろえる。組成の換算には [at.% と wt.% の変換]を利用できる。": "Before comparing a micrograph with the lever-rule prediction, check that the section is representative and convert the measured area fraction and calculated mass fraction to a common basis. For composition units, use the [at.% and wt.% converter].",
   "閉じた系で B 濃度を 20 wt.% に保つと、図上の経路は縦線になる。各温度で平衡が成立するほどゆっくり冷却した場合を考える。": "A closed alloy at 20 wt.% B follows a vertical path. Assume cooling is slow enough for equilibrium at each temperature.",
   "温度": "Temperature",
   "図上での変化": "Location on the diagram",
