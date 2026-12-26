@@ -47,4 +47,4 @@ Amazonのアソシエイトとして、Notes | Bussei.jp は適格販売によ�
 
 ## 質問の取り扱い
 
-[Bussei LLM](https://llm.bussei.jp/) の質問処理とモデルの保存については、[Bussei LLM のプライバシー](https://bussei.jp/privacy#llm)をご覧ください。
+[Bussei LLM](https://llm.bussei.jp/) では質問文をブラウザ内で処理します。[質問内容とモデルの保存について](https://bussei.jp/privacy#llm)
