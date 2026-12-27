@@ -110,8 +110,11 @@ try {
     }
     $paths = @('src', '.vitepress/digest.mjs', '.vitepress/config.mts', '.vitepress/math-cache.mjs', '.vitepress/references.mjs', '.vitepress/theme', 'README.md',
                'package.json', 'package-lock.json', '.github/workflows/deploy.yml') + $publicTools
-    Invoke-WikiGit fetch --quiet --no-tags origin main
-    $remote = Invoke-WikiGit rev-parse FETCH_HEAD
+    $remote = $env:BUSSEI_FETCHED_MAIN
+    if (!$remote) {
+        Invoke-WikiGit fetch --quiet --no-tags origin main
+        $remote = Invoke-WikiGit rev-parse FETCH_HEAD
+    }
     if ((Invoke-WikiGit merge-base HEAD $remote) -ne $remote) { throw 'GitHub 側の更新を先に取り込んでください。' }
     if (Invoke-WikiGit ls-files '--' arch AGENTS.md) { throw '退避ファイルや執筆指示が Git に登録されています。' }
 
