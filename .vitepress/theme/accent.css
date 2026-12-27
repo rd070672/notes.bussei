@@ -1,1 +1,6 @@
-:root { --accent: #0D9488; }
+:root {
+  --accent: #0D9488;
+  --bussei-action-bg: var(--notes-teal);
+  --bussei-action-hover: var(--notes-teal-hover);
+  --bussei-action-text: var(--notes-ink);
+}
