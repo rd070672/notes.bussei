@@ -53,7 +53,10 @@ export default defineConfig(withEnglish({
 
   base: '/',
   lang: 'ja-JP',
-  sitemap: { hostname: siteOrigin },
+  sitemap: {
+    hostname: siteOrigin,
+    transformItems: items => items.filter(item => !/^\/?favorites(?:\.html|\/)?$/.test(item.url))
+  },
   srcDir: 'src',
   // 小分類を移動しても記事 ID と公開 URL は「分野/ファイル名」のままにする。
   rewrites: path => catalog.rewrites(path),
