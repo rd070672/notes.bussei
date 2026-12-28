@@ -346,11 +346,6 @@
  * Hero Area
  * -------------------------------------------------------------------------- */
 
-/* 見出しの文字サイズに合わせて上に1行分の余白をとる。 */
-.VPHero.VPHomeHero .heading .text {
-  padding-top: 1lh;
-}
-
 /* Review と同じボタン幅と行間にそろえる。 */
 .home-hero-background .actions {
   display: grid;
@@ -408,27 +403,10 @@
 }
 
 .home-hero-background {
-  background-position: left 80%;
-  /* Review の VPHome.vue と同じ高さ。ボタン下の余白を 70% にする。 */
-  --space-scale: 0.7;
-  --base-height: clamp(740px, 100svh, 848px);
-  --top-gap: clamp(44px, 6vw, 80px);
-  --buttons-end: calc(348px + var(--top-gap));
-  min-height: calc(var(--buttons-end) + (var(--base-height) - var(--buttons-end)) * var(--space-scale));
-}
-.home-hero-background .VPHomeHero {
-  padding-bottom: clamp(32px, 4vw, 52px);
-}
-@media (max-width: 959px) {
-  .home-hero-background {
-    --base-height: clamp(520px, 72svh, 740px);
-    --buttons-end: calc(324px + var(--top-gap));
-  }
+  background-position: var(--home-position);
 }
 @media (max-width: 767px) {
   .home-hero-background {
-    --buttons-end: 316px;
-    background-position:86% center;
     background-image:linear-gradient(90deg,#010a20d9,#010a209e 63%,transparent 95%),url("./images/home-mobile.webp");
   }
 }
