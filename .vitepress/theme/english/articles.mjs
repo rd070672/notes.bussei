@@ -86,6 +86,13 @@ export default {
     "/exp/softmag-rf-measurement",
     "/exp/softmag-rf",
     "/data/ml-potential",
-    "/calc/mlmd"
+    "/calc/mlmd",
+    "/calc/bader-charge-analysis",
+    "/calc/ab-calc",
+    "/data/materials-informatics",
+    "/calc/mc",
+    "/calc/fem-solver",
+    "/calc/discontinuous-galerkin",
+    "/calc/fem"
   ]
 }

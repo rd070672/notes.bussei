@@ -48,7 +48,7 @@ function activate(){
    if(!node.isConnected)return
    if(node.nodeType===3){
      const text=node.data
-     if(!japanese.test(text)&&!['Favorite','DOI：'].includes(text.trim()))return
+     if(!needsEnglish(text))return
      if(node.parentElement?.closest(exclude))return
      const value=localText(node)
      if(value!==text)node.data=value
@@ -58,7 +58,7 @@ function activate(){
      while(iter.nextNode()){
        const el=iter.currentNode
        if(el.nodeType===1)change(el)
-       else if(japanese.test(el.data)||['Favorite','DOI：'].includes(el.data.trim())){
+       else if(needsEnglish(el.data)){
          const value=localText(el)
          if(value!==el.data)el.data=value
        }
@@ -166,10 +166,9 @@ function activate(){
    show()
  }
  function show(){
-   const q=dialog.querySelector('input').value.trim().toLowerCase().split(/\s+/)
    const area=dialog.lastChild
    area.replaceChildren()
-   for(const [href,title,detail] of (index||[]).filter(row=>q.every(w=>row.join(' ').toLowerCase().includes(w))).sort((a,b)=>Number(b[1].toLowerCase().includes(q[0]))-Number(a[1].toLowerCase().includes(q[0]))).slice(0,40)){
+   for(const [href,title] of searchNotes(index||[],dialog.querySelector('input').value)){
      const a=document.createElement('a')
      a.target='_self';a.href=href;a.textContent=title;a.setAttribute('role','listitem')
      area.append(a)

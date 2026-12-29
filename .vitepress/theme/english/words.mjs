@@ -1,5 +1,8 @@
 // Used both by the static build and by interactive labels on the English pages.
 const japanese=/[\u3041-\u30fa\u3400-\u9fff]/
+function needsEnglish(s){
+ return japanese.test(s)||/[（）、]/.test(s)||['Favorite','DOI：'].includes(s.trim())
+}
 function normalize(s){return s.trim().replace(/\s+/g,' ').replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>')}
 function pieces(s){
  return normalize(s).split(/(?<=[。！？])\s*/u).flatMap(x=>x.length>360?x.split(/(?<=、)/):[x])
@@ -71,7 +74,10 @@ function makeEnglish(dict,missing=()=>{},found=()=>{}){
    return key
  }
  function translate(s){
-   if(!japanese.test(s)&&!['Favorite','DOI：'].includes(s.trim()))return s
+   // Latin-only headings and table cells may still use Japanese punctuation.
+   if(!japanese.test(s)&&!['Favorite','DOI：'].includes(s.trim())){
+     return s.replace(/(\S)（/g,'$1 (').replaceAll('（','(').replaceAll('）',')').replace(/、\s*/g,', ')
+   }
    let key=normalize(s)
    let value=Object.hasOwn(dict,key)||key.startsWith('/ ')?phrase(key):pieces(key).map(phrase).join(' ')
    value=value.replace(/\s+([.,;])/g,'$1')
@@ -115,5 +121,28 @@ function localizeLink(href,page){
  return (href.startsWith('/')?'':url.origin)+'/en'+url.pathname+url.search+url.hash
 }
 
+function searchNotes(index,query){
+ const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—−-]+/g,' ').replace(/\s+/g,' ').trim()
+ const phrase=fold(query)
+ if(!phrase)return index.slice(0,40)
+ const words=phrase.split(' ')
+ // Prefer a technical term as a phrase. Keep an all-words fallback for
+ // queries such as "Windows supercell" that span separate sections.
+ const exact=new RegExp('(?:^|[^\\p{L}\\p{N}])'+phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'s?(?=$|[^\\p{L}\\p{N}])','u')
+ const matches=[],fallback=[]
+ for(const row of index){
+   const title=fold(row[1])
+   const body=fold(row[2]||'')
+   const text=title+' '+body
+   if(!words.every(word=>text.includes(word)))continue
+   const heading=(row[3]||[]).some(h=>exact.test(fold(h)))
+   const score=title===phrase?6:exact.test(title)?5:heading?4:exact.test(body)?3:
+     words.every(w=>title.includes(w))?2:words.some(w=>title.includes(w))?1:0
+   const bucket=score>=3?matches:fallback
+   bucket.push({row,score})
+ }
+ return (matches.length?matches:fallback).sort((a,b)=>b.score-a.score).slice(0,40).map(hit=>hit.row)
+}
+
 // exports
-export {configureArticles,hasEnglish,makeEnglish,localizeLink,japanese,normalize}
+export {needsEnglish,searchNotes,configureArticles,hasEnglish,makeEnglish,localizeLink,japanese,normalize}

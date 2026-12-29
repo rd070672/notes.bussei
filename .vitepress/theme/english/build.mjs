@@ -4,7 +4,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 import {Parser} from 'htmlparser2'
-import {configureArticles,hasEnglish,makeEnglish,localizeLink,japanese,normalize} from './words.mjs'
+import {configureArticles,hasEnglish,makeEnglish,localizeLink,japanese,needsEnglish,normalize} from './words.mjs'
 const read=file=>fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')
 const write=(file,text)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -21,7 +21,7 @@ function walk(html,visit,open=()=>{}){
     if(!skip||a.hreflang||tag==='textarea') open(tag,a,parser.startIndex,parser.endIndex)
   },
   ontext(t){
-    if(!skip&&(japanese.test(t)||['Favorite','DOI：'].includes(t.trim())))visit(t,parser.startIndex,parser.endIndex,sample)
+    if(!skip&&needsEnglish(t))visit(t,parser.startIndex,parser.endIndex,sample)
   },
   onclosetag(){[skip,sample]=stack.pop()||[0,false]}
  },{decodeEntities:false})
@@ -167,10 +167,21 @@ export function checkEnglish(html,route) {
  if(desc&&bad.test(desc))error('Check description',desc)
  if(/<th[^>]*>Molecular<\/th>\s*<th[^>]*>Denominator<\/th>/i.test(body))error('Numerator expected',route)
 }
-export function searchText(page) {
+function articleContent(page) {
  const main=page.split('<main')[1]?.split('</main>')[0]?.replace(/^[^>]*>/,'')||''
- return normalize(main.replace(/<(script|style|svg|mjx-container|pre|nav|footer|aside)\b[^>]*>.*?<\/\1>/gs,' ')
-  .replace(/<[^>]*>|\u200b|&ZeroWidthSpace;|&nbsp;/g,' ').replace(/\s+([、。])/g,'$1'))
+ return main.replace(/<(script|style|svg|mjx-container|pre|nav|footer|aside)\b[^>]*>.*?<\/\1>/gs,' ')
+}
+export function searchText(page) {
+ return normalize(articleContent(page).replace(/<[^>]*>|\u200b|&ZeroWidthSpace;|&nbsp;/g,' ').replace(/\s+([、。])/g,'$1'))
+}
+// The homepage is a directory. Its links and the site navigation would
+// otherwise match almost every query, ahead of the articles themselves.
+export function englishSearchEntry(url,title,page) {
+ if(url==='/en/')return [url,title,'',[]]
+ const content=page.replace(/<div class="article-(?:date article-meta|favorite)"[^>]*>.*?<\/div>/gs,' ')
+ const headings=[...articleContent(content).matchAll(/<(h[2-6]|summary)\b[^>]*>(.*?)<\/\1>/gs)]
+   .map(m=>normalize(m[2].replace(/<[^>]*>|\u200b|&ZeroWidthSpace;/g,'')))
+ return [url,title,searchText(content),headings]
 }
 export function withEnglish(config){
  const dir=path.resolve('.vitepress/theme/english')
@@ -262,8 +273,7 @@ export function withEnglish(config){
        handoff['en_'+name.toLowerCase()]=v
        for(const k of Object.keys(pageEntries))ui.add(k)
      }
-     const headings=[...out.matchAll(/<h[123][^>]*>(.*?)<\/h[123]>/gs)].map(m=>m[1].replace(/<[^>]*>/g,'').replace(/&ZeroWidthSpace;|​/g,'')).join(' ')
-     index.push([en,title,[description,headings].join(' ').slice(0,1600)])
+     index.push(englishSearchEntry(en,title,out))
      const init='window.__VP_HASH_MAP__['+json('en_'+name.toLowerCase())+']='+json(v)+';window.__VP_SITE_DATA__.lang="en";window.__VP_SITE_DATA__.router={...window.__VP_SITE_DATA__.router,prefetchLinks:false};window.__BUSSEI_EN__={entries:'+json(pageEntries)+',blocks:'+json(blocks)+',originals:'+json(originals)+',search:"/en/search.json"};'
      out=out.replace(/(<time datetime="(\d{4}-\d\d-\d\d)">)\d{4}\/\d{1,2}\/\d{1,2}/g,'$1$2')
        .replace(/(<meta property="og:locale" content=")ja_JP"/g,'$1en_US"')

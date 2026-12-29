@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
-import {editBlocks} from '../.vitepress/theme/english/build.mjs'
+import {editBlocks, englishSearchEntry} from '../.vitepress/theme/english/build.mjs'
 import articles from '../.vitepress/theme/english/articles.mjs'
-import {configureArticles, hasEnglish, localizeLink, makeEnglish} from '../.vitepress/theme/english/words.mjs'
+import {configureArticles, hasEnglish, localizeLink, makeEnglish, searchNotes} from '../.vitepress/theme/english/words.mjs'
 
 const origin = 'https://notes.bussei.jp'
 configureArticles(articles, origin)
@@ -78,4 +78,34 @@ test('Latest Notes uses one label and preserves counts when filtering by topic',
   assert.equal(translate('研究室運営の目次を見る'), 'Browse Lab Management')
   assert.equal(localizeLink('/calc/feff10', '/en/'), '/en/calc/feff10')
   assert.equal(localizeLink('/calc/md', '/en/'), '/en/calc/md')
+})
+
+test('Search indexes the whole article, excluding menus, related links and the homepage directory', () => {
+  const page = '<nav><h2>Monte Carlo</h2></nav><main><h1>FEFF10</h1><aside>Finite element</aside>'
+    + '<p>' + 'Theory '.repeat(300) + '</p><h2>Windows</h2><p>Choose a supercell.</p></main>'
+  const index = [
+    englishSearchEntry('/en/', 'Bussei Notes', page),
+    englishSearchEntry('/en/calc/feff10', 'FEFF10', page),
+    englishSearchEntry('/en/calc/bader-charge-analysis', 'Bader Charge Analysis', '<main>Windows and core electrons</main>'),
+    englishSearchEntry('/en/calc/mc', 'Monte Carlo Methods', '<main>Markov chains</main>')
+  ]
+  const find = q => searchNotes(index, q).map(row => row[1])
+  assert.deepEqual(find('MONTE CARLO'), ['Monte Carlo Methods'])
+  assert.deepEqual(find('finite element'), [])
+  assert.deepEqual(find('Windows supercell'), ['FEFF10'])
+  assert.deepEqual(find('Bader'), ['Bader Charge Analysis'])
+  assert.deepEqual(find('Monte–Carlo'), ['Monte Carlo Methods'])
+  assert.equal(searchNotes([['/a','Other','Finite element'],['/b','Finite Element Methods','']], 'finite element')[0][0], '/b')
+})
+
+test('Technical phrases outrank scattered terms and section headings outrank body matches', () => {
+  const rows = [
+    englishSearchEntry('/a', 'Metals', '<main>Finite temperature effects in each element</main>'),
+    englishSearchEntry('/b', 'Meshes', '<main>Finite elements and supercells</main>'),
+    englishSearchEntry('/c', 'Elasticity', '<main><summary>Finite element model</summary></main>')
+  ]
+  assert.deepEqual(searchNotes(rows, 'finite element').map(row => row[0]), ['/c', '/b'])
+  assert.deepEqual(searchNotes(rows, 'supercell').map(row => row[0]), ['/b'])
+  assert.deepEqual(searchNotes(rows, 'effects element').map(row => row[0]), ['/a'])
+  assert.deepEqual(searchNotes(rows, '(FEM)').map(row => row[0]), [])
 })
