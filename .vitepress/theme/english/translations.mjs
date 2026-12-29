@@ -3383,5 +3383,9 @@ export default {
  "AI for Science（AI4S）": "AI for Science（AI4S）",
  "直積とアダマール積（Hadamard 積）の基礎": "Direct and Hadamard products",
  "半教師あり学習（Semi-supervised Learning, SSL）": "Semi-supervised learning",
- "スペクトル解析入門": "Introduction to spectral analysis"
+ "スペクトル解析入門": "Introduction to spectral analysis",
+ "ページ操作": "Page controls",
+ "その他で絞り込む": "Filter by Other",
+ "Bussei.jpに質問する": "Ask Bussei.jp",
+ "質問ページを開く": "Open the question page"
 }
