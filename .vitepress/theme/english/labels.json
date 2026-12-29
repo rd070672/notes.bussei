@@ -1498,5 +1498,11 @@
   "古典ハイゼンベルク模型 {#continuous}": "Classical Heisenberg model",
   "統合先がありません": "Missing destination article",
   "統合先の節がありません": "Missing destination section",
-  "統合先の記事を読む": "Read the merged article"
+  "統合先の記事を読む": "Read the merged article",
+  "もつれの深さ": "Entanglement depth",
+  "格子計量": "Lattice metric",
+  "自発的対称性の破れ": "Spontaneous symmetry breaking",
+  "分率座標": "Fractional coordinates",
+  "粉末X線回折": "Powder X-ray diffraction",
+  "量子フィッシャー情報": "Quantum Fisher information"
 }
