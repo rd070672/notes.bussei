@@ -5,13 +5,13 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  calc/damping-mechanism: "2026-12-30"
   calc/aimd-amorphous: "2026-12-30"
   calc/amorphous-analysis: "2026-12-30"
   calc/bader-charge-analysis: "2026-12-30"
   calc/damping-vasp: "2026-12-30"
   calc/vasp-dft: "2026-12-30"
   calc/ab-calc: "2026-12-30"
-  calc/damping-mechanism: "2026-12-30"
   calc/eddy-current: "2026-12-30"
   calc/mlmd: "2026-12-30"
   calc/md: "2026-12-30"

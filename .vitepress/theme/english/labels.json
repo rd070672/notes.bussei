@@ -1505,5 +1505,10 @@
   "自発的対称性の破れ": "Spontaneous symmetry breaking",
   "分率座標": "Fractional coordinates",
   "粉末X線回折": "Powder X-ray diffraction",
-  "量子フィッシャー情報": "Quantum Fisher information"
+  "量子フィッシャー情報": "Quantum Fisher information",
+  "ENCUT = (手動で固定)": "ENCUT = (set a fixed value)",
+  "MAGMOM = (原子数ぶん，初期値を与える)": "MAGMOM = (set an initial value for each atom)",
+  "# x: 時系列（1D numpy array）, fs: サンプリング周波数[Hz]": "# x is a 1D NumPy array and fs is the sample rate in Hz",
+  "# PSD（単位: x^2/Hz）": "# PSD in x^2/Hz",
+  "# 非定常：スペクトログラム（時間×周波数）": "# Nonstationary signal spectrogram (time × frequency)"
 }

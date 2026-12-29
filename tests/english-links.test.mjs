@@ -11,8 +11,10 @@ configureArticles(articles, origin)
 test('Relative links resolve from the article in both static HTML and the browser', () => {
   for (const page of ['/calc/aimd', '/en/calc/aimd']) {
     assert.equal(localizeLink('./aimd-amorphous#quench', page), '/en/calc/aimd-amorphous#quench')
-    const fallback = localizeLink('./md?view=1#time', page)
-    assert.equal(fallback, '/calc/md?view=1#time')
+    assert.equal(localizeLink('./md?view=1#integration', page), '/en/calc/md?view=1#integration')
+    assert.equal(localizeLink('../data/ml-potential#energy', page), '/en/data/ml-potential#energy')
+    const fallback = localizeLink('./md-potential?view=1#time', page)
+    assert.equal(fallback, '/calc/md-potential?view=1#time')
     assert.equal(hasEnglish(new URL(fallback, origin)), false)
     assert.equal(localizeLink('./../data/ml-potential-basis', page), '/data/ml-potential-basis')
     for (const href of ['#time', './sample.csv', '/en/calc/aimd', 'mailto:author@example.com']) {
@@ -75,5 +77,5 @@ test('Latest Notes uses one label and preserves counts when filtering by topic',
   assert.equal(translate('データサイエンスで絞り込む'), 'Filter by Data Science')
   assert.equal(translate('研究室運営の目次を見る'), 'Browse Lab Management')
   assert.equal(localizeLink('/calc/feff10', '/en/'), '/en/calc/feff10')
-  assert.equal(localizeLink('/calc/md', '/en/'), '/calc/md')
+  assert.equal(localizeLink('/calc/md', '/en/'), '/en/calc/md')
 })

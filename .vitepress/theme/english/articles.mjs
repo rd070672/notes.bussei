@@ -50,6 +50,26 @@ export default {
     "/calc/amorphous",
     "/calc/wien2k",
     "/calc/bloch",
-    "/data/free-energy-principle"
+    "/data/free-energy-principle",
+    "/calc/amorphous-analysis",
+    "/calc/eddy-current",
+    "/calc/vasp-dft",
+    "/data/reservoir",
+    "/exp/sampling-digital",
+    "/data/db-materials-project",
+    "/calc/mc-replica",
+    "/calc/pf",
+    "/calc/md",
+    "/calc/fem-jacobi",
+    "/data/decision-tree",
+    "/data/rnn",
+    "/data/nn",
+    "/exp/low-noise",
+    "/calc/damping-mechanism",
+    "/calc/damping-vasp",
+    "/exp/softmag-rf-measurement",
+    "/exp/softmag-rf",
+    "/data/ml-potential",
+    "/calc/mlmd"
   ]
 }

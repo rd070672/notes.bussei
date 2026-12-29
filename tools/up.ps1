@@ -15,7 +15,7 @@ function Invoke-WikiGit {
 # 同期する運用ファイルを限定する。下書きや個人用の設定をディレクトリ単位で追加しない。
 $publicTools = @('article.cmd', 'up.cmd', 'tools/.gitattributes', 'tools/article.ps1', 'tools/up.ps1',
     'tools/articles.md', 'tools/article.schema.json', 'tools/related.schema.json', 'tools/review.schema.json',
-    'tests/ranking.test.mjs', 'tests/related.test.mjs')
+    'tests/english-links.test.mjs', 'tests/ranking.test.mjs', 'tests/related.test.mjs')
 
 function Assert-SitePath([string]$path) {
     if (($path -cnotin $publicTools -and $path -notmatch '^(src/|\.vitepress/(theme/|config\.mts$|digest\.mjs$|references\.mjs$|math-cache\.mjs$)|README\.md$|package(?:-lock)?\.json$|\.github/workflows/deploy\.yml$)') -or
