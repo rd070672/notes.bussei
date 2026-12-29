@@ -1,17 +1,15 @@
 # X線回折装置（XRD）の基礎
 
-X線回折装置（XRD）は、物質中の原子配列が作る周期性（あるいはその乱れ）を、回折角と強度として読み出す計測系である。回折パターンから、相同定、格子定数、配向、歪み、結晶子サイズ、残留応力などに到達できる計測である。
+粉末のX線回折（XRD）では、ピークの位置から格子面の間隔を、強度から単位胞内の原子の並びを調べる。同じ試料でも線源や光学系、試料の置き方によって回折図は変わるため、粉末と薄膜を例に、測定条件と読み取れる情報の関係を考える。
 
 ## 参考ドキュメント
-- H. M. Rietveld, A profile refinement method for nuclear and magnetic structures, Journal of Applied Crystallography 2, 65–71 (1969)
-  https://doi.org/10.1107/S0021889869006558
-- 菅原義之, 粉末X線回折法の基礎とその解析法, 化学と教育 70(3), 134 (2022)（日本語, J-STAGE）
-  https://www.jstage.jst.go.jp/article/kakyoshi/70/3/70_134/_pdf
-- 稲葉克彦, 薄膜X線回折測定の基礎と応用, 応用物理 91(10), 635 (2022)（日本語, J-STAGE）
-  https://www.jstage.jst.go.jp/article/oubutsu/91/10/91_635/_pdf
+
+- 菅原義之，[粉末X線回折法の基礎とその解析法](https://www.jstage.jst.go.jp/article/kakyoshi/70/3/70_134/_pdf)，化学と教育 70，134（2022）。
+- 稲葉克彦，[薄膜X線回折測定の基礎と応用](https://www.jstage.jst.go.jp/article/oubutsu/91/10/91_635/_pdf)，応用物理 91，635（2022）。
+- H. M. Rietveld, [A profile refinement method for nuclear and magnetic structures](https://doi.org/10.1107/S0021889869006558), Journal of Applied Crystallography 2, 65–71 (1969).
 
 ## 1. XRDが観測している量：周期性と逆空間
-結晶は実空間で周期性を持ち、XRDはその周期性を逆空間で観測する装置である。散乱ベクトルを
+結晶の周期性は逆空間で離散的な回折点として現れる。散乱ベクトルを
 $$
 \mathbf{q}=\mathbf{k}_{\mathrm{out}}-\mathbf{k}_{\mathrm{in}},\qquad |\mathbf{k}|=\frac{2\pi}{\lambda}
 $$
@@ -150,19 +148,19 @@ $$
 ### 6.3 その場測定と多次元化：時間分解・空間分解・トモグラフィ
 2次元検出器と高速掃引により、反応・相転移・応力緩和などの時間依存を追う計測が現実的になっている。さらに、回折トモグラフィ（XRD-CT）のように、体積内の各ボクセルに回折パターンを付与して相分布を再構成する方向がある。これは「回折＋イメージング」の統合であり、複相材料や反応中サンプルの内部状態可視化に新しい自由度を与える。
 
-## 7. 残留応力測定：$sin^2ψ$法の位置づけ
-XRDは非破壊で残留応力を評価できる。最も基本の手法の一つが $sin^2ψ$ 法であり、試料を傾斜させ（ψ角を変え）特定回折面の格子間隔変化から歪みを読み、弾性定数を介して応力へ写像する。基本概念は
+## 7. 残留応力の測定
+
+試料に応力が残っていると、同じ格子面でも測定する方向によって面間隔が変わる。試料面内の方位角を $\phi$、試料法線と回折ベクトルのなす角を $\psi$ とする。応力のない状態の面間隔を $d_{0}$、測定値を $d_{\phi\psi}$ とすると、測定方向のひずみは
+
 $$
-\varepsilon_{\phi\psi}=\frac{d_{\phi\psi}-d_0}{d_0}
+\varepsilon_{\phi\psi}=\frac{d_{\phi\psi}-d_{0}}{d_{0}}
 $$
-を角度依存で測り、
-$$
-d_{\phi\psi}\ \mathrm{vs.}\ \sin^2\psi
-$$
-の傾きから応力を評価する、という流れである。材料の弾性異方性や集合組織が強い場合には、単純な直線性が崩れることがあり、測定反射や方位の選択が重要になる。
+
+となる。$\sin^{2}\psi$ 法では、同じ反射と方位角で $\psi$ を変えて測定する。試料表面近くで一様な平面応力を仮定できる場合、$\sin^{2}\psi$ に対してひずみを描き、その傾きと回折弾性定数から面内応力を求める。直線から系統的に外れる場合は深さ方向の応力分布や集合組織の影響を調べる。
 
 ## 8. 装置性能
-装置の「よい測定」とは、目的量に対して必要十分な分解能と統計精度を、理解可能な装置関数で実現している状態である。性能を概念的に整理すると以下である。
+
+接近した二つの反射を分離するには角度分解能が、微量相の弱い反射を検出するには背景に対する信号の大きさと計数統計が重要になる。
 
 - 角度分解能：ゴニオメータ精度、発散、スリット設計、波長幅（単色化）で決まる
 - 強度：X線源の輝度、光学損失、試料照射体積、検出効率で決まる
@@ -172,7 +170,7 @@ $$
 粉末標準試料（SiやLaB6など）を用いた装置関数の把握は、線幅解析や格子定数の議論の基盤になる。
 
 ## 9. 装置構成の比較
-| 目的 | 推奨されやすい幾何・光学 | 検出器 | 得られやすい情報 |
+| 目的 | 測定配置と光学系 | 検出器 | 主な情報 |
 |---|---|---|---|
 | 粉末の相同定 | Bragg–Brentano、Kβ抑制、適度な発散 | 1Dまたは0D | ピーク位置列、相候補 |
 | 格子定数の高精度化 | 高分解能光学（Kα1選択、モノクロメータ） | 0Dまたは高分解能1D | 微小シフト、対称なピーク |
@@ -181,23 +179,23 @@ $$
 | テクスチャ（配向分布） | 2D検出＋試料回転・傾斜 | 2D | デバイリング強度分布 |
 | 残留応力 | ψ傾斜ジオメトリ、特定反射選択 | 0D/1D | $d$ の方位依存、応力 |
 
-## まとめ
-XRDは、波長・角度・幾何を設計して逆空間の情報を回折パターンとして取得し、相同定から格子定数、結晶性、配向、歪み、残留応力までを一貫して扱う計測である。装置はX線源・光学系・ゴニオメータ・検出器・試料ステージの組合せで性格が決まり、粉末・薄膜・単結晶という試料形態に応じて測定ジオメトリと解析モデルを対応づけることが要点である。
+<span id="まとめ"></span>
 
-## 関連研究
-- 井田隆, 粉末回折法の使い方(1) ー 装置の選び方と使い方 ー（日本語, PDF）
-  https://www.crl.nitech.ac.jp/~ida/research/preprints/how_to_use_pxrd_1.pdf
-- 井田隆, 粉末X線回折測定のための試料の準備（日本語, PDF）
-  https://takashiida.sadist.jp/public/education/powder-xrd/520filling.pdf
-- Rigaku Journal, 粉末X線回折における多次元測定の利用（日本語, PDF）
-  https://resources.rigaku.com/hubfs/2024%20Rigaku%20Global%20Site/Resource%20Hub/Knowledge%20Library/Rigaku%20Journals/Japanese/48%E5%B7%BB2%E5%8F%B7%E9%80%9A%E5%B7%BB108%E5%8F%B7%EF%BC%882017%E5%B9%B410%E6%9C%88%EF%BC%89/rigaku-jounal_48-2_19-23.pdf
-- Bruker, D8 ADVANCE overview（装置がBragg–Brentanoと平行ビームを切替可能とする説明）
-  https://www.bruker.com/en/products-and-solutions/diffractometers-and-x-ray-microscopes/x-ray-diffractometers/d8-advance-family/d8-advance.html
-- Malvern Panalytical, Empyrean Alpha 1（GeモノクロメータでKα1のみのBragg–Brentanoを謳う製品説明）
-  https://www.malvernpanalytical.com/en/products/product-range/empyrean-range/empyrean-alpha-1
-- UCL Powder Diffraction, X-ray filters（Kβ除去フィルタの考え方）
-  https://pd.chem.ucl.ac.uk/pdnn/inst1/filters.htm
-- H. Soyama, Optimization of Residual Stress Measurement Conditions ...（sin^2ψ法の位置づけを扱うレビュー的内容, PMC）
-  https://pmc.ncbi.nlm.nih.gov/articles/PMC8197144/
-- Dectris, XRD-CT（回折トモグラフィの概念説明）
-  https://www.dectris.com/x-ray-techniques/x-ray-diffraction-computed-tomography-xrd-ct/
+## まとめと展望
+
+回折図を比較するときは、まず波長、測定配置、試料の向きをそろえる。ピーク幅の違いを試料に帰属するには、同じ条件で標準試料を測定して装置による広がりを見積もる必要がある。
+
+[LaB₆ の実測図](https://tools.bussei.jp/tools/rietveld?example=lab6)では、同じ試料でも高角側ほど二本の線を区別しやすくなる。[リートベルト解析](./xrd-rietveld#doublet)では、この間隔を波長差から求め、線源による分裂と複数の結晶面による重なりを見分ける。
+
+<span id="関連研究"></span>
+
+## その他参考文献
+
+- [井田隆, 粉末回折法の使い方(1) ー 装置の選び方と使い方 ー（日本語, PDF）](https://www.crl.nitech.ac.jp/~ida/research/preprints/how_to_use_pxrd_1.pdf)
+- [井田隆, 粉末X線回折測定のための試料の準備（日本語, PDF）](https://takashiida.sadist.jp/public/education/powder-xrd/520filling.pdf)
+- [Rigaku Journal, 粉末X線回折における多次元測定の利用（日本語, PDF）](https://resources.rigaku.com/hubfs/2024%20Rigaku%20Global%20Site/Resource%20Hub/Knowledge%20Library/Rigaku%20Journals/Japanese/48%E5%B7%BB2%E5%8F%B7%E9%80%9A%E5%B7%BB108%E5%8F%B7%EF%BC%882017%E5%B9%B410%E6%9C%88%EF%BC%89/rigaku-jounal_48-2_19-23.pdf)
+- [Bruker, D8 ADVANCE overview（装置がBragg–Brentanoと平行ビームを切替可能とする説明）](https://www.bruker.com/en/products-and-solutions/diffractometers-and-x-ray-microscopes/x-ray-diffractometers/d8-advance-family/d8-advance.html)
+- [Malvern Panalytical, Empyrean Alpha 1（GeモノクロメータでKα1のみのBragg–Brentanoを謳う製品説明）](https://www.malvernpanalytical.com/en/products/product-range/empyrean-range/empyrean-alpha-1)
+- [UCL Powder Diffraction, X-ray filters（Kβ除去フィルタの考え方）](https://pd.chem.ucl.ac.uk/pdnn/inst1/filters.htm)
+- [H. Soyama, Optimization of Residual Stress Measurement Conditions ...（sin^2ψ法の位置づけを扱うレビュー的内容, PMC）](https://pmc.ncbi.nlm.nih.gov/articles/PMC8197144/)
+- [Dectris, XRD-CT（回折トモグラフィの概念説明）](https://www.dectris.com/x-ray-techniques/x-ray-diffraction-computed-tomography-xrd-ct/)

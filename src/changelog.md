@@ -4,6 +4,7 @@
 
 - [リートベルト解析](exp/xrd-rietveld)に相同定、精密化条件、圧力標準を含む放射光測定の例を統合。実測5例を記事から開けるようにした。
 - [XAFS](exp/sr-xafs)に試料量と透過率、[FEFF10](calc/feff10)に経路の再合成、[選択則とClebsch–Gordan係数](exp/clebsch-gordan)に偏光別の計算例を集約。
+- [磁性体のモンテカルロ計算](calc/mc-mag)に磁化率と振幅の揺らぎの違い、格子サイズを変えて転移温度を求める手順を追加。
 - [マイクロ磁化計算](calc/llg)に磁壁幅と平均磁化、[異常ホール効果](calc/ahe-ane-calc)に反交差と熱電応答の演習を追加。
 
 - [材料計算ツールと手元のPython環境を連携する](sys/tools-python)を追加。OVITO、abTEM、DPA、Wannier90の実行手順と出力の確認方法を解説。
