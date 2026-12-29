@@ -2,6 +2,8 @@
 
 ### 2026-12-29
 
+- [材料計算ツールと手元のPython環境を連携する](sys/tools-python)を追加。OVITO、abTEM、DPA、Wannier90の実行手順と出力の確認方法を解説。
+- [X線回折の基礎](exp/xrd#jarvis)にJARVISの計算構造を使って2H-MoS₂の反射を確認する例を追加。
 - [FEFF10の導入とXAFSスペクトルの計算](calc/feff10)を追加。OS別の起動方法、計算ツールとの接続、構造の転送と解析手順を解説。
 
 ### 2026-12-22

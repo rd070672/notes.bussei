@@ -5,6 +5,7 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  sys/tools-python: "2026-12-29"
   calc/feff10: "2026-12-29"
   calc/simulation-surrogate: "2026-12-29"
   calc/amorphous-analysis: "2026-12-26"
@@ -34,7 +35,6 @@ recent:
   calc/rkky-calc: "2026-12-26"
   calc/landau-gl-theory: "2026-12-26"
   calc/phase-diagram: "2026-12-26"
-  calc/scaling: "2026-12-26"
 
 hero:
   text: "Bussei Notes"
@@ -620,6 +620,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="データ解析環境">データ解析環境</summary>
 
 - [研究・開発のためのデータ解析環境設計](sys/data-analysis)
+- [材料計算ツールと手元のPython環境を連携する](sys/tools-python)
 - [Web開発でMCPを活かすための基礎](sys/mcp)
 - [MCPの基礎と実装](sys/mcp-2)
 - [エッジコンピューティング](sys/edge-computing)

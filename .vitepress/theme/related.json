@@ -374,6 +374,7 @@
   "other/bishop-deep-learning": "other/bishop-prml",
   "other/bishop-prml": "other/bishop-deep-learning",
   "other/kittel-solid-state": "other/enter-solid-state-physics",
+  "sys/tools-python": "sys/data-analysis",
   "sys/data-analysis": "sys/nas",
   "sys/edge-computing": "sys/cpu-gpu-tpu",
   "sys/mcp-2": "sys/mcp",
