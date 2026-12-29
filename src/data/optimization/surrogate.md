@@ -237,4 +237,4 @@ $$
 
 - [実験計画法](/data/doe)
 - [主成分分析と線形次元削減](/data/dr-linear)
-- [機械学習ポテンシャルの基礎](/data/ml-potential-basis)
+- [機械学習ポテンシャルの基礎](/data/ml-potential#energy)

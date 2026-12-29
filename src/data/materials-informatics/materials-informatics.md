@@ -55,7 +55,7 @@ $$
 | 情報源 | 取得できる情報の例 | 比較前に確認する項目 |
 |---|---|---|
 | [Materials Project](/data/db-materials-project) | 緩和後の結晶構造、形成エネルギー、電子状態 | 計算の種類、補正、データベースの版 |
-| [OQMD](/data/db-oqmd) | 元素置換で作成した構造候補と計算エネルギー | 元の構造型、参照相、計算の収束 |
+| [OQMD](/data/db-materials-project#oqmd) | 元素置換で作成した構造候補と計算エネルギー | 元の構造型、参照相、計算の収束 |
 | [AFLOW](https://aflow.org/) | 結晶構造の原型、統一した手順で計算した物性 | 構造の表現と計算条件 |
 | [ICSD](https://icsd.fiz-karlsruhe.de/) | 文献に報告された無機結晶の構造 | 原論文の測定温度、占有率、試料の由来 |
 

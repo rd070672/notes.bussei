@@ -5,36 +5,36 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
-  calc/eddy-current-damping: "2026-12-30"
+  calc/aimd-amorphous: "2026-12-30"
+  calc/amorphous-analysis: "2026-12-30"
+  calc/bader-charge-analysis: "2026-12-30"
+  calc/damping-vasp: "2026-12-30"
+  calc/vasp-dft: "2026-12-30"
+  calc/ab-calc: "2026-12-30"
+  calc/damping-mechanism: "2026-12-30"
   calc/eddy-current: "2026-12-30"
   calc/mlmd: "2026-12-30"
+  calc/md: "2026-12-30"
   calc/mc-mag: "2026-12-30"
   calc/mc-replica: "2026-12-30"
+  calc/fem-jacobi: "2026-12-30"
+  calc/pf: "2026-12-30"
+  data/nn: "2026-12-30"
+  data/rnn: "2026-12-30"
+  data/db-materials-project: "2026-12-30"
+  data/materials-informatics: "2026-12-30"
+  data/ml-potential: "2026-12-30"
+  data/reservoir: "2026-12-30"
+  data/surrogate: "2026-12-30"
+  data/decision-tree: "2026-12-30"
+  exp/low-noise: "2026-12-30"
+  exp/sampling-digital: "2026-12-30"
+  exp/softmag-rf-measurement: "2026-12-30"
+  exp/softmag-rf: "2026-12-30"
   calc/mc: "2026-12-30"
   calc/fem-solver: "2026-12-30"
   calc/discontinuous-galerkin: "2026-12-30"
   calc/fem: "2026-12-30"
-  calc/rkky-calc: "2026-12-30"
-  calc/spin-glass-remc: "2026-12-30"
-  data/materials-informatics-frontiers: "2026-12-30"
-  data/ml-potential: "2026-12-30"
-  data/basis-optimization: "2026-12-30"
-  data/prediction-range: "2026-12-30"
-  other/lecture-computational-materials: "2026-12-30"
-  other/enter-vector: "2026-12-30"
-  calc/feff10: "2026-12-29"
-  calc/wien2k: "2026-12-29"
-  calc/ahe-ane-calc: "2026-12-29"
-  calc/bloch: "2026-12-29"
-  calc/llg: "2026-12-29"
-  exp/sr-xafs: "2026-12-29"
-  exp/xrd-rietveld: "2026-12-29"
-  exp/xrd: "2026-12-29"
-  exp/clebsch-gordan: "2026-12-29"
-  data/prediction-check: "2026-12-29"
-  data/physics-correction: "2026-12-29"
-  data/crystal-screening: "2026-12-29"
-  data/surrogate: "2026-12-29"
 
 hero:
   text: "Bussei Notes"
@@ -139,8 +139,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [RKKY相互作用と磁気秩序](calc/rkky)
 - [スピン軌道相互作用と行列要素](calc/spin-orbit-coupling)
 - [ラシュバ効果とスピン分裂](calc/rashba)
-- [磁気ダンピングの発生メカニズム](calc/damping-mechanism)
-- [磁気ダンピングの内因的起源](calc/damping-intrinsic)
+- [磁気ダンピングの起源と強磁性共鳴線幅](calc/damping-mechanism)
 - [二次摂動理論にもとづく磁気ダンピングの導出](calc/perturbation-damping)
 
 </details>
@@ -148,11 +147,9 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="スピンモデル・スピングラス">スピンモデル・スピングラス</summary>
 
-- [原子論的スピンモデル](calc/atomic-spin-model)
 - [スピングラスの物理と応用](calc/spin-glass-phys)
 - [計算科学で読み解くスピングラス](calc/spin-glass-calc)
 - [RKKY起源スピングラスの数値モデル](calc/rkky-calc)
-- [REMC 法によるスピングラス解析](calc/spin-glass-remc)
 - [アモルファス磁性におけるスピングラス](calc/spin-glass-amorphous)
 - [量子スピングラス](calc/spin-glass-quantum)
 
@@ -184,8 +181,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [反磁界（長距離相互作用）の数値解法](calc/demag-calc)
 - [有限要素法によるマイクロ磁気計算の設計](calc/fem-llg)
 - [MuMax3によるマイクロ磁化・磁気弾性シミュレーション](calc/mumax3-llg)
-- [動く磁壁が誘起する局所渦電流](calc/eddy-current)
-- [磁壁運動を起点とする電磁誘導と散逸の理論](calc/eddy-current-damping)
+- [磁壁運動と渦電流ダンピング](calc/eddy-current)
 - [磁壁移動の粘弾性モデル](calc/domain-wall-movement)
 
 </details>
@@ -211,8 +207,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="第一原理計算のソフトウェアと応用">第一原理計算のソフトウェアと応用</summary>
 
 - [第一原理計算ソフトウェアと特徴](calc/dft-software)
-- [VASPによる第一原理計算](calc/vasp-dft)
-- [VASPKITによる前処理・後処理](calc/vaspkit)
+- [VASPとVASPKITによる電子状態解析](calc/vasp-dft)
 - [Phonopy によるフォノン計算](calc/phonopy)
 - [MAELAS による磁気弾性効果の計算](calc/maelas)
 - [Bader電荷解析](calc/bader-charge-analysis)
@@ -223,8 +218,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [FEFF10の導入とXAFS計算](calc/feff10)
 - [AiiDA-KKRを活用したハイスループット計算](calc/aiida-kkr)
 - [TOMBOによる全電子混合基底法](calc/tombo)
-- [VASP計算による磁気ダンピング定数](calc/damping-vasp)
-- [KKR計算による磁気ダンピング定数](calc/damping-kkr)
+- [磁気ダンピングの第一原理計算](calc/damping-vasp)
 
 </details>
 
@@ -234,7 +228,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [第一原理分子動力学（AIMD）の基礎](calc/aimd)
 - [AIMDによるアモルファスシリコンの作製と構造評価](calc/aimd-amorphous)
 - [アモルファスの短距離秩序と中距離秩序](calc/amorphous)
-- [アモルファスの構造解析と局所物性](calc/amorphous-analysis)
+- [アモルファス材料の局所構造解析](calc/amorphous-analysis)
 - [アモルファスにおける局所磁気モーメント](calc/amorphous-moment)
 - [アモルファス固体の力学](calc/amorphous-solid)
 
@@ -243,8 +237,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="分子動力学計算">分子動力学計算</summary>
 
-- [分子動力学計算（MD）の原理](calc/md)
-- [MD の数値解法](calc/md-calc)
+- [分子動力学法の原理と数値積分](calc/md)
 - [MD 計算における原子間ポテンシャル選定](calc/md-potential)
 - [LAMMPS による MD 計算](calc/md-lammps)
 - [ASE と JAX-MD による分子動力学計算](calc/md-ase-jax)
@@ -271,13 +264,13 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 - [モンテカルロ法の基礎と数値解法](calc/mc)
 - [マルコフ連鎖モンテカルロ（MCMC）法](calc/mcmc)
-- [磁気相転移のモンテカルロ計算](calc/mc-mag)
+- [原子スピン模型と磁気相転移](calc/mc-mag)
 - [クラスター展開モデル](calc/mc-cluster)
 - [リバースモンテカルロ (RMC) 法](calc/mc-reverse)
 - [キネティックモンテカルロ（KMC）法](calc/mc-kinetic)
 - [量子モンテカルロ（QMC）法](calc/mc-quantum)
 - [グランドカノニカルモンテカルロ（GCMC）法](calc/mc-grand-canonical)
-- [レプリカ交換モンテカルロ（REMC）法](calc/mc-replica)
+- [レプリカ交換法とスピングラス解析](calc/mc-replica)
 - [Wang–Landau法と電子状態](calc/wang-landau)
 
 </details>
@@ -285,8 +278,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="フェーズフィールド計算">フェーズフィールド計算</summary>
 
-- [フェーズフィールド計算の原理](calc/pf)
-- [フェーズフィールド法の数値解法](calc/pf-calc)
+- [フェーズフィールド法の原理と数値解法](calc/pf)
 - [Allen–Cahn 法で記述する金属組織シミュレーション](calc/pf-allen-cahn)
 - [デンドライト成長のPFシミュレーション](calc/dendrite)
 - [Cahn–Hilliard 方程式で記述する金属組織シミュレーション](calc/pf-cahn-hilliard)
@@ -303,8 +295,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [FEMとフェーズフィールドのサロゲートモデルの作り方](calc/simulation-surrogate)
 - [不連続ガラーキン法と数値流束](calc/discontinuous-galerkin)
 - [離散化とスケーラブル解法](calc/scalable)
-- [ヤコビ法と並列計算](calc/fem-jacobi)
-- [ガウス・ザイデル法](calc/fem-gauss-seidel)
+- [ヤコビ法とガウス・ザイデル法](calc/fem-jacobi)
 - [ボロノイ分割法](calc/volonoi)
 - [FEniCSによる変分形式ベース有限要素解析](calc/fenics)
 
@@ -346,12 +337,10 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="計測工学">電気・電子計測</summary>
 
-- [高周波計測の基礎と測定系の設計](exp/softmag-rf-phys)
 - [ノイズの種類・原因・対策](exp/noise)
-- [低ノイズ・高感度な電圧測定技術](exp/low-noise)
-- [サンプリング理論と計測デジタル化の基本](exp/sampling-digital)
+- [低雑音電圧計測と前置増幅器](exp/low-noise)
+- [信号の標本化とスペクトル解析](exp/sampling-digital)
 - [伝達関数とシステム同定](exp/transmission)
-- [プリアンプの物理と基礎](exp/pre-amp)
 - [パワーエレクトロニクス用受動素子](exp/power-electronics-mag)
 - [パワーエレクトロニクス用半導体デバイス](exp/power-electronics-semicon)
 
@@ -372,8 +361,8 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="高周波磁気特性・損失評価">高周波磁気特性・損失評価</summary>
 
-- [軟磁性体の高周波特性評価](exp/softmag-rf)
-- [高周波磁気特性の測定原理と測定器の選択](exp/softmag-rf-measurement)
+- [軟磁性材料の複素透磁率と鉄損](exp/softmag-rf)
+- [軟磁性材料の高周波磁気計測](exp/softmag-rf-measurement)
 - [オシロスコープと電流プローブを用いた損失評価法](exp/osciloscope-measurement)
 - [B-Hアナライザによる磁性体の損失評価](exp/b-h-analyzer)
 - [LCRメータを用いた透磁率測定](exp/lcr-measurement)
@@ -402,7 +391,6 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [フェルミの黄金律](exp/fermi-golden-rule)
 - [放射光による構造解析](exp/sr-structure)
 - [放射光によるダイナミクス解析](exp/sr-dynamics)
-- [アモルファスの構造・物性解析](exp/sr-amorphous)
 - [XMCDの選択則とClebsch–Gordan係数](exp/clebsch-gordan)
 - [磁気円二色性（MCD）と磁気直線二色性（MLD）](exp/sr-mcd-mld)
 - [完全磁気多極子基底とMCD/MLD総和則](exp/mcd-mld-dipole-sum-rule)
@@ -483,7 +471,6 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 - [時系列解析](data/temporal)
 - [カルマンフィルター](data/kalman-filter)
-- [スペクトル解析](data/spectral)
 - [直積・アダマール積](data/product)
 - [パーシステントホモロジーと位相的データ解析](data/persistent)
 
@@ -505,8 +492,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [機械学習の予測精度を散布図と学習曲線で調べる](data/prediction-check)
 - [材料物性の予測範囲と不確かさを調べる](data/prediction-range)
 - [磁歪を例に物理モデルと機械学習の補正を使い分ける](data/physics-correction)
-- [決定木アンサンブル学習](data/decision-tree)
-- [勾配ブースティング決定木](data/boosting)
+- [決定木とアンサンブル学習](data/decision-tree)
 - [サポートベクターマシン](data/svm)
 - [k近傍法](data/k-nn)
 - [半教師あり学習](data/semi-learning)
@@ -516,12 +502,10 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="深層学習フレームワーク">深層学習</summary>
 
-- [パーセプトロン](data/perceptron)
-- [ニューラルネットワーク（NN）](data/nn)
+- [パーセプトロンと多層ニューラルネットワーク](data/nn)
 - [畳み込みニューラルネットワーク（CNN）](data/cnn)
 - [時間畳み込みネットワーク（TCN）](data/tcn)
-- [リカレントニューラルネットワーク（RNN）](data/rnn)
-- [ゲート付きRNNとしてのLSTMとGRU](data/rnn-lstm-gru)
+- [RNN・LSTM・GRUの記憶機構](data/rnn)
 - [グラフニューラルネットワーク（GNN）](data/gnn)
 - [Neural Entropyによる深層学習モデル評価](data/neural-entropy)
 
@@ -572,8 +556,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [計測インフォマティクス](data/info-measure)
 - [プロセスインフォマティクス](data/info-process)
 - [物理インフォマティクスとPINNs](data/info-physics)
-- [Materials Project（材料データベース）](data/db-materials-project)
-- [Open Quantum Materials Database (OQMD)](data/db-oqmd)
+- [材料データベースと相安定性評価](data/db-materials-project)
 
 </details>
 
@@ -581,8 +564,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="モデリング">モデリング</summary>
 
 - [自由エネルギー原理と情報理論](data/free-energy-principle)
-- [リザバーコンピューティング](data/reservoir)
-- [物理リザバー](data/reservoir-physical)
+- [リザバー計算の数理と物理実装](data/reservoir)
 - [入れ子学習](data/nested-learning)
 
 </details>
@@ -603,10 +585,9 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 原子配置からエネルギーや力を予測するモデルの基礎から、追加学習、分子動力学への応用までを扱います。
 
-- [機械学習ポテンシャルの基礎と汎用モデルの選び方](data/ml-potential)
-- [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
+- [機械学習ポテンシャルの数理と構築](data/ml-potential)
 - [機械学習ポテンシャルのファインチューニング](data/fine-tuning)
-- [機械学習ポテンシャルを使った分子動力学の検証](calc/mlmd)
+- [分子動力学による機械学習ポテンシャルの検証](calc/mlmd)
 
 </details>
 

@@ -40,7 +40,7 @@
 
 ### 2026-12-14
 
-- [磁気トルク測定](./exp/magnetic-torque)、[破壊力学](./data/fracture-mechanics)、[機械学習ポテンシャルの数理](./data/ml-potential-basis)の記事を公開。
+- [磁気トルク測定](./exp/magnetic-torque)、[破壊力学](./data/fracture-mechanics)、[機械学習ポテンシャルの数理](/data/ml-potential#energy)の記事を公開。
 - 第一原理計算とカルマンフィルターの解説を改訂。
 
 ### 2025-11-24

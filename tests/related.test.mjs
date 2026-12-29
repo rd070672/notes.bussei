@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { mkdtempDisposableSync, writeFileSync } from 'node:fs'
+import { mkdtempDisposableSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readCatalog } from '../.vitepress/theme/catalog.mjs'
+import { mergedArticles } from '../.vitepress/theme/merged-articles.mjs'
 import { relatedArticles } from '../.vitepress/theme/related.mjs'
 
 test('全記事に自分以外の実在する関連記事と冒頭の抜粋がある', () => {
@@ -66,4 +67,20 @@ test('資料が先にある旧稿の本文を抽出し、リンク、強調、�
     '[結晶](./a)の**弾性**を調べる。\n定数は $C_{11}$ とする。\n\n## 1. 本文\n\n次の段落。')
   const cards = relatedArticles(sources, pathToFileURL(temp.path + '/'))
   assert.equal(cards.get('x/a').note, '結晶の弾性を調べる。 定数は C₁₁ とする。')
+})
+test('統合元は目次から除き、転送先の記事と節を維持する', () => {
+  const root = new URL('../src/', import.meta.url)
+  const { sources } = readCatalog(new URL('index.md', root))
+  for (const [from, destination] of Object.entries(mergedArticles)) {
+    const [to, anchor] = destination.split('#')
+    assert.ok(!sources.has(from), from)
+    assert.ok(sources.has(to), to)
+    if (anchor) {
+      const source = readFileSync(new URL(sources.get(to), root), 'utf8')
+      assert.ok(source.includes('{#' + anchor + '}'), destination)
+    }
+  }
+  for (const id of ['data/doe', 'data/active-learning', 'data/bo']) {
+    assert.ok(sources.has(id), id)
+  }
 })

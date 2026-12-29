@@ -1,4 +1,4 @@
-import { redirectMergedArticles } from './merged-articles.mjs'
+import { redirectMergedArticles } from './theme/merged-articles.mjs'
 import { practiceLinks } from './theme/practice.mjs'
 import { moveReferences } from './references.mjs'
 import { readFileSync } from 'node:fs'
