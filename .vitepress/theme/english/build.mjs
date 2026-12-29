@@ -54,9 +54,9 @@ function controls(root) {
 export function editBlocks(html,edits,blocks=[],matched=new Set()){
  // Translate leaf blocks only. In nested lists an outer li must not consume
  // the closing tag of its first child or split a paragraph from its equation.
- return html.replace(/<(p|li|td|th)>((?:(?!<(?:li|p)>).)*?)<\/\1>/gs,(original,tag,body)=>{
+ return html.replace(/<(p|li|td|th)((?: data-v-[\da-f]+)*)>((?:(?!<(?:li|p)(?: |>)).)*?)<\/\1>/gs,(original,tag,scope,body)=>{
    const slots={a:[],code:[],'mjx-container':[]}
-   const key=body.replace(/<\/?strong>/g,'**').replace(/<(mjx-container|code|a)\b([^>]*)>(.*?)<\/\1>(<sup><a\b[^>]*>\[\d+\]<\/a><\/sup>)?/gs,(part,type,attrs,text,citation="")=>{
+   const key=body.replace(/ data-v-[\da-f]+(?=[ >])/g,'').replace(/<\/?strong>/g,'**').replace(/<(mjx-container|code|a)\b([^>]*)>(.*?)<\/\1>(<sup><a\b[^>]*>\[\d+\]<\/a><\/sup>)?/gs,(part,type,attrs,text,citation="")=>{
      slots[type].push({part,attrs,citation})
      return type==='a'?'['+text+']':type==='code'?'~':'$'
    })
@@ -79,7 +79,7 @@ export function editBlocks(html,edits,blocks=[],matched=new Set()){
    // once, without duplicating large MathJax SVGs or accepting HTML from edits.
    const id=blocks.length
    blocks.push(body.replace(/<mjx-container\b.*?<\/mjx-container>/gs,'<i data-equation></i>'))
-   return '<'+tag+' data-en-block="'+id+'">'+content+'</'+tag+'>'
+   return '<'+tag+scope+' data-en-block="'+id+'">'+content+'</'+tag+'>'
  })
 }
 // MathJax renders CJK annotations as one SVG text node per full-width
