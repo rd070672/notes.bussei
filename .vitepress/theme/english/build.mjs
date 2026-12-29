@@ -224,6 +224,14 @@ export function withEnglish(config){
       track(k)
       if(!Object.hasOwn(glossary,k))pageEntries[k]=v
    })
+   // Favorites and rankings populate their rows only after the browser loads
+   // local storage or the ranking snapshot. Include the full article catalog here.
+   if(url==='/favorites'||url==='/ranking'){
+     for(const {text,field} of ctx.pageData.frontmatter.articles){
+       translate(text)
+       translate(field)
+     }
+   }
    const originals=Object.create(null)
    const edition=path.join(dir,'articles',(url==='/'?'index':path.basename(url))+'.json')
    const blocks=[]
