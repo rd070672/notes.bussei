@@ -5,6 +5,7 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  calc/feff10: "2026-12-29"
   calc/simulation-surrogate: "2026-12-29"
   calc/amorphous-analysis: "2026-12-26"
   calc/aiida-kkr: "2026-12-26"
@@ -34,7 +35,6 @@ recent:
   calc/landau-gl-theory: "2026-12-26"
   calc/phase-diagram: "2026-12-26"
   calc/scaling: "2026-12-26"
-  data/cnn: "2026-12-26"
 
 hero:
   text: "Bussei Notes"
@@ -218,6 +218,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [AkaiKKRによる不規則系電子状態計算](calc/akaikkr)
 - [SPR-KKRによる磁性計算](calc/sprkkr)
 - [JuKKRによる局所電子状態計算](calc/jukkr)
+- [FEFF10の導入とXAFSスペクトルの計算](calc/feff10)
 - [AiiDA-KKRを活用したハイスループット計算](calc/aiida-kkr)
 - [TOMBOによる全電子混合基底法](calc/tombo)
 - [VASP計算による磁気ダンピング定数](calc/damping-vasp)

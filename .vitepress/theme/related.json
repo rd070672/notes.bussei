@@ -1,4 +1,5 @@
 {
+  "calc/feff10": "exp/sr-xafs",
   "calc/aimd-amorphous": "calc/aimd",
   "calc/aimd": "calc/aimd-amorphous",
   "calc/amorphous-analysis": "calc/amorphous-moment",
