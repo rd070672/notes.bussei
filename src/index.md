@@ -5,6 +5,10 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  elem/25-mn: "2026-12-30"
+  elem/27-co: "2026-12-30"
+  elem/28-ni: "2026-12-30"
+  elem/60-nd: "2026-12-30"
   calc/damping-mechanism: "2026-12-30"
   calc/aimd-amorphous: "2026-12-30"
   calc/amorphous-analysis: "2026-12-30"
@@ -31,10 +35,6 @@ recent:
   exp/sampling-digital: "2026-12-30"
   exp/softmag-rf-measurement: "2026-12-30"
   exp/softmag-rf: "2026-12-30"
-  calc/mc: "2026-12-30"
-  calc/fem-solver: "2026-12-30"
-  calc/discontinuous-galerkin: "2026-12-30"
-  calc/fem: "2026-12-30"
 
 hero:
   text: "Bussei Notes"
