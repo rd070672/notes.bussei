@@ -5,6 +5,10 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  data/surrogate: "2026-12-29"
+  calc/dft-surrogate: "2026-12-29"
+  calc/llg-surrogate: "2026-12-29"
+  data/experimental-surrogate: "2026-12-29"
   sys/tools-python: "2026-12-29"
   calc/feff10: "2026-12-29"
   calc/simulation-surrogate: "2026-12-29"
@@ -31,10 +35,6 @@ recent:
   calc/mc-mag: "2026-12-26"
   calc/viscoelasticity: "2026-12-26"
   calc/pf-cahn-hilliard: "2026-12-26"
-  calc/pf-calc: "2026-12-26"
-  calc/rkky-calc: "2026-12-26"
-  calc/landau-gl-theory: "2026-12-26"
-  calc/phase-diagram: "2026-12-26"
 
 hero:
   text: "Bussei Notes"
@@ -180,6 +180,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 - [LLG方程式の導出とスピンダイナミクス](calc/llg-derivation)
 - [LLG方程式にもとづくマイクロ磁化シミュレーション](calc/llg)
+- [LLGの反磁界とヒステリシス曲線のサロゲートモデル](calc/llg-surrogate)
 - [反磁界（長距離相互作用）の数値解法](calc/demag-calc)
 - [有限要素法によるマイクロ磁気計算の設計](calc/fem-llg)
 - [MuMax3によるマイクロ磁化・磁気弾性シミュレーション](calc/mumax3-llg)
@@ -194,6 +195,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 - [第一原理計算の基本原理](calc/ab-calc)
 - [密度汎関数理論（DFT）と固有値問題](calc/dft)
+- [第一原理計算のサロゲートモデルと結晶物性の予測](calc/dft-surrogate)
 - [第一原理計算を支える数値解法](calc/dft-calc)
 - [虚数時間発展法（ITE）の基礎](calc/dft-imarginary)
 - [仮想結晶近似とコヒーレントポテンシャル近似](calc/vca-cpa)
@@ -543,7 +545,8 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [強化学習の基礎と材料探索](data/reinforcement-learning)
 - [能動学習（アクティブラーニング）](data/active-learning)
 - [遺伝的アルゴリズム（GA）](data/genetic-algorithm)
-- [サロゲートモデル](data/surrogate)
+- [サロゲートモデル入門と材料研究への応用](data/surrogate)
+- [実験データのサロゲートモデルと未知試料での検証](data/experimental-surrogate)
 - [逆設計モデル](data/inverse-design)
 
 </details>
