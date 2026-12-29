@@ -1,4 +1,8 @@
 {
+  "原理を学ぶ": "Learn the theory",
+  "論文を読む": "Read the research",
+  "計算する": "Calculate",
+  "データを調べる": "Explore data",
   "モンテカルロ法の基礎と数値解法": "Monte Carlo fundamentals and numerical methods",
   "有限要素法の原理と数値解法": "Finite element fundamentals and numerical methods",
   "機械学習ポテンシャルの基礎と汎用モデルの選び方": "Machine learning potentials and how to choose a universal model",
@@ -1510,5 +1514,12 @@
   "MAGMOM = (原子数ぶん，初期値を与える)": "MAGMOM = (set an initial value for each atom)",
   "# x: 時系列（1D numpy array）, fs: サンプリング周波数[Hz]": "# x is a 1D NumPy array and fs is the sample rate in Hz",
   "# PSD（単位: x^2/Hz）": "# PSD in x^2/Hz",
-  "# 非定常：スペクトログラム（時間×周波数）": "# Nonstationary signal spectrogram (time × frequency)"
+  "# 非定常：スペクトログラム（時間×周波数）": "# Nonstationary signal spectrogram (time × frequency)",
+  "マルテンサイト変態": "Martensitic transformation",
+  "モアレ周期": "Moiré period",
+  "圧電せん断係数": "Piezoelectric shear coefficient",
+  "逆圧電効果": "Converse piezoelectric effect",
+  "強弾性": "Ferroelasticity",
+  "固有ひずみ": "Eigenstrain",
+  "負性微分抵抗": "Negative differential resistance"
 }
