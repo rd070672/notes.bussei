@@ -5,6 +5,7 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  calc/simulation-surrogate: "2026-12-29"
   calc/amorphous-analysis: "2026-12-26"
   calc/aiida-kkr: "2026-12-26"
   calc/dft-software: "2026-12-26"
@@ -34,7 +35,6 @@ recent:
   calc/phase-diagram: "2026-12-26"
   calc/scaling: "2026-12-26"
   data/cnn: "2026-12-26"
-  data/gnn: "2026-12-26"
 
 hero:
   text: "Bussei Notes"
@@ -299,6 +299,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [有限差分法の原理と数値解法](calc/fdm)
 - [有限要素法の原理](calc/fem)
 - [有限要素法の数値解法](calc/fem-calc)
+- [FEMとフェーズフィールドのサロゲートモデルの作り方](calc/simulation-surrogate)
 - [不連続ガラーキン法と数値流束](calc/discontinuous-galerkin)
 - [離散化とスケーラブル解法](calc/scalable)
 - [ヤコビ法と並列計算](calc/fem-jacobi)
