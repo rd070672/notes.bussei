@@ -442,4 +442,4 @@ MatterGen2では、生成と選別を繰り返して、複数の物性条件に�
 
 - A. Merchant et al., [Scaling deep learning for materials discovery](https://doi.org/10.1038/s41586-023-06735-9), Nature (2023)。大規模な構造探索と計算による安定性評価の背景を知るための文献である。
 - [Matbench Discoveryの評価コードとデータ](https://github.com/janosh/matbench-discovery)。モデルごとの評価条件を確認し、安定性の判定を再現する際に参照できる。
-- [汎用機械学習ポテンシャル](/data/ml-potential-all)、[ファインチューニング](/data/fine-tuning)、[材料データベースの利用](/data/db-materials-project)。対象の材料系に合わせて計算と検証を行う際の関連記事である。
+- [汎用機械学習ポテンシャル](/data/ml-potential#universal)、[ファインチューニング](/data/fine-tuning)、[材料データベースの利用](/data/db-materials-project)。対象の材料系に合わせて計算と検証を行う際の関連記事である。

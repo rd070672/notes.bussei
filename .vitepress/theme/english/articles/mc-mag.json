@@ -27,6 +27,6 @@
   "[格子スピン模型の計算科学]": "[Computational methods for lattice spin models]",
   "[正方格子イジング模型のシミュレーション]": "[Square-lattice Ising simulation]",
   "[Mermin と Wagner による二次元磁性の定理]": "[Mermin and Wagner on two-dimensional magnetism]",
-  "[モンテカルロ法の数値解法]": "[Numerical methods for Monte Carlo simulations]",
+  "[モンテカルロ法の基礎と数値解法]": "[Monte Carlo fundamentals and numerical methods]",
   "[マルコフ連鎖モンテカルロ法]": "[Markov chain Monte Carlo]"
 }

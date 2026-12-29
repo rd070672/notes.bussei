@@ -1,3 +1,4 @@
+import { redirectMergedArticles } from './merged-articles.mjs'
 import { practiceLinks } from './theme/practice.mjs'
 import { moveReferences } from './references.mjs'
 import { readFileSync } from 'node:fs'
@@ -68,6 +69,10 @@ export default defineConfig(withEnglish({
 
   cleanUrls: true,
   ...math,
+  buildEnd(site) {
+    math.buildEnd()
+    redirectMergedArticles(site.outDir)
+  },
   markdown: {
     ...math.markdown,
     // Cython のソースと表示名を維持し、Python の共通構文を色分けする。

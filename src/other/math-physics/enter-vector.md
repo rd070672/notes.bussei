@@ -2,13 +2,15 @@
 
 ベクトル解析は、スカラー場とベクトル場を微分・積分する道具立てを整え、場の「変化・湧き出し・渦」を統一的に扱う数学である。電磁気学、流体力学、弾性体、拡散、量子力学の確率流など、多くの物理法則がベクトル解析の言葉で簡潔に表現される。
 
-### 参考ドキュメント
+## 参考ドキュメント
 1. 東北大学（電磁気学向け）「電磁気学で最低限必要なベクトル解析の知識」（PDF）  
    https://www.ecei.tohoku.ac.jp/yamada/Lecture/yamada/Vector.pdf
 2. 京都大学 講義ノート「物理学基礎論B（電磁気学）」内 ベクトル解析の節（PDF）  
    https://www-cr.scphys.kyoto-u.ac.jp/member/tsuru/data/lecture/KisoronB_v2018_0.pdf
 3. David Tong, Vector Calculus（講義ノート）  
    https://www.damtp.cam.ac.uk/user/tong/vc.html
+
+勾配・発散・回転の定義から積分定理、曲線座標、物理への応用の順に述べる。機械学習での利用は[ヤコビアンとヘッセ行列](#learning)から読める。
 
 ## 1. ベクトルと場：スカラー場・ベクトル場の区別
 
@@ -374,6 +376,17 @@ $$
 これらは座標に依らない恒等式である。ただし実際の計算では、曲線座標の成分表示で誤りが出やすいので、可能なら座標非依存の形を保って変形し、最後に成分へ落とすのが整然としている。
 
 
+### 微分演算の対応表
+
+| 対象 | 演算 | 記号 | 入力 | 出力 | 直観的意味 |
+|---|---|---|---|---|---|
+| スカラー場 $f$ | 勾配 | $\nabla f$ | $\mathbb{R}$ | $\mathbb{R}^{3}$ | 最急上昇方向と大きさ |
+| ベクトル場 $\mathbf{F}$ | 発散 | $\nabla\cdot \mathbf{F}$ | $\mathbb{R}^{3}$ | $\mathbb{R}$ | 湧き出し・吸い込み |
+| ベクトル場 $\mathbf{F}$ | 回転 | $\nabla\times \mathbf{F}$ | $\mathbb{R}^{3}$ | $\mathbb{R}^{3}$ | 局所渦の軸と強さ |
+| スカラー場 $f$ | ラプラシアン | $\nabla^{2}f$ | $\mathbb{R}$ | $\mathbb{R}$ | 周囲との差・拡散 |
+| 合成 | 常にゼロ | $\nabla\times\nabla f$ | - | $\mathbf{0}$ | 勾配場は渦なし |
+| 合成 | 常にゼロ | $\nabla\cdot(\nabla\times\mathbf{F})$ | - | $0$ | 回転は湧き出しなし |
+
 ## 11. grad・div・rot と積分定理
 
 ここでは式の意味が見えるよう、短い計算例を示す。
@@ -487,6 +500,135 @@ $
 を満たす。ここでも発散が保存則の形を決める。
 
 
+## 13. ヤコビアン・ヘッセ行列とベクトル解析 {#learning}
+
+機械学習では、関数が「入力がベクトル、出力もベクトル」という形になることが多い。ここで微分はテンソル（行列や高階配列）として現れる。
+
+### 13.1 ヤコビアン（Jacobian）
+
+$\mathbf{g}:\mathbb{R}^{d}\to\mathbb{R}^{m}$ のヤコビアンは
+
+$$
+J_{\mathbf{g}}(x)
+=
+\left[\frac{\partial g_{i}}{\partial x_{j}}\right]_{i=1,\dots,m;\,j=1,\dots,d}
+\in \mathbb{R}^{m\times d}
+$$
+
+である。多層ニューラルネットの合成関数では、連鎖律によりヤコビアンが積として現れる。
+
+### 13.2 勾配（gradient）はヤコビアンの特別形
+
+スカラー関数 $f:\mathbb{R}^{d}\to\mathbb{R}$ の場合、ヤコビアンは $1\times d$ であり、その転置がベクトルとしての勾配である。
+
+$$
+\nabla f(x)=J_{f}(x)^{\top}
+$$
+
+### 13.3 ヘッセ行列（Hessian）
+
+2階微分を集めたヘッセ行列は
+
+$$
+H_{f}(x)=\left[\frac{\partial^{2} f}{\partial x_{i}\partial x_{j}}\right]_{i,j=1,\dots,d}
+$$
+
+である。最適化では曲率情報として重要であり、ニュートン法や準ニュートン法の基礎になる。
+
+## 14. ベクトル解析と確率・情報・学習との接点
+
+### 14.1 自動微分と計算グラフ
+
+深層学習では、勾配は人手で展開するよりも自動微分で得ることが多い。自動微分は連鎖律を計算グラフ上で系統的に適用する仕組みであり、ベクトル・ヤコビアンの観点が支柱になる。
+
+- 逆モード（reverse mode）は、出力がスカラー（損失）で入力が高次元（パラメータ）の場合に効率がよい。
+- 順モード（forward mode）は、入力次元が小さい場合に扱いやすい。
+
+### 14.2 保存則と拘束学習（微分形と積分形）
+
+連続の式や拡散方程式などは、微分形（発散やラプラシアンで書かれる）と、積分形（ガウスの発散定理で書かれる）を行き来できる。これは物理法則を利用する学習法（例：方程式残差を損失に入れる方法）でも重要である。
+
+### 14.3 グラフ上の勾配・発散・回転
+
+データ科学では、連続空間ではなくグラフ上でデータが与えられることがある。このとき、勾配・発散・回転に相当する離散作用素が定義され、最小二乗や正則化、拡散過程の設計に使われる。連続のベクトル解析と同型の構造が現れる点が要点である。
+
+## 15. 数値微分と場の可視化
+
+以下は、スカラー場から勾配を数値近似し、その大きさと方向を確認する例である。連続の定義を離散格子で近似するだけでも、勾配の意味が視覚的に理解しやすい。
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 2Dで可視化（3Dの勾配に対応する直観を作る目的）
+nx, ny = 120, 120
+x = np.linspace(-2.0, 2.0, nx)
+y = np.linspace(-2.0, 2.0, ny)
+X, Y = np.meshgrid(x, y, indexing="xy")
+
+# スカラー場 f(x,y)（例：複数の谷を持つ形）
+f = 0.5*(X**2 + 0.5*Y**2) + 0.2*np.sin(3*X)*np.cos(2*Y)
+
+dx = x[1] - x[0]
+dy = y[1] - y[0]
+
+# 中心差分で勾配を近似
+dfdx = (np.roll(f, -1, axis=1) - np.roll(f, 1, axis=1)) / (2.0*dx)
+dfdy = (np.roll(f, -1, axis=0) - np.roll(f, 1, axis=0)) / (2.0*dy)
+
+grad_norm = np.sqrt(dfdx**2 + dfdy**2)
+
+plt.figure(figsize=(6, 5))
+plt.contourf(X, Y, f, levels=40)
+plt.colorbar(label="f(x,y)")
+skip = 6
+plt.quiver(X[::skip, ::skip], Y[::skip, ::skip],
+           dfdx[::skip, ::skip], dfdy[::skip, ::skip],
+           angles="xy", scale_units="xy", scale=12)
+plt.title("Scalar field and its gradient (numerical)")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.tight_layout()
+plt.show()
+```
+
+この図では、矢印が $\nabla f$ の方向を示す。最適化で用いる降下方向は $-\nabla f$ であり、矢印の反対向きに進むと $f$ が下がる局所挙動が理解できる。
+
+次に、ベクトル場の発散を数値確認する例である。湧き出しがある点で発散が正になる。
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+nx, ny = 160, 160
+x = np.linspace(-2.0, 2.0, nx)
+y = np.linspace(-2.0, 2.0, ny)
+X, Y = np.meshgrid(x, y, indexing="xy")
+
+# ベクトル場 F = (Fx, Fy)
+# 中心から外へ湧き出す場（発散が正）
+Fx = X
+Fy = Y
+
+dx = x[1] - x[0]
+dy = y[1] - y[0]
+
+dFxdx = (np.roll(Fx, -1, axis=1) - np.roll(Fx, 1, axis=1)) / (2.0*dx)
+dFydy = (np.roll(Fy, -1, axis=0) - np.roll(Fy, 1, axis=0)) / (2.0*dy)
+divF = dFxdx + dFydy
+
+plt.figure(figsize=(6, 5))
+plt.contourf(X, Y, divF, levels=40)
+plt.colorbar(label="div F")
+plt.title("Divergence of a source-like vector field")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.tight_layout()
+plt.show()
+```
+
+2次元のこの例では $\nabla\cdot \mathbf{F}\approx 2$ に近い値が広く出る。これは $\partial X/\partial x=1$ と $\partial Y/\partial y=1$ の和が 2 になることと整合する。
+
 ## まとめと展望
 
 ベクトル解析の初歩は、スカラー場とベクトル場を定義し、勾配 $\nabla f$、発散 $\nabla\cdot\mathbf{F}$、回転 $\nabla\times\mathbf{F}$ の意味を「局所的な変化・源・渦」として捉えることに尽きるのである。さらに、ストークスの定理と発散定理が、微分の情報と積分の情報を同一視し、場の方程式を局所形と大域形の双方で扱えるようにしている。
@@ -494,7 +636,7 @@ $
 展望として、曲線座標とスケール因子の見通しが身につくと、対称性に応じた座標選択（球対称、円柱対称）で解析が大きく簡約される。加えて、ベリー曲率やゲージ場の議論、連続体の幾何学的表現、数値計算における離散微分形式などへ、ベクトル解析の考え方が自然に拡張されていくのである。
 
 
-### 参考文献・資料
+## その他参考文献
 - MIT OpenCourseWare, 18.022 Calculus of Several Variables, Lecture: Div, grad, curl and all that（PDF）  
   https://ocw.mit.edu/courses/18-022-calculus-of-several-variables-fall-2010/2811ddbe75dcb771e8ff4b7d4e62dcac_MIT18_022F10_l_18.pdf
 
@@ -503,3 +645,18 @@ $
 
 - 東京大学 理学部 物理学科（関連）講義ノート例：物理数学III（PDF）  
   https://cat.phys.s.u-tokyo.ac.jp/lecture/MP3_16/maph3.pdf
+
+- MIT OpenCourseWare, Stokes' Theorem Notes（PDF）
+https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/9b8d5f9febf584d850891f631393a87c_MIT18_02SC_MNotes_v13.1to2.pdf
+- 徳島大学, ベクトル解析（ストークスの定理）（PDF）
+https://math0.pm.tokushima-u.ac.jp/~ohyama/lecture/vector_analysis/Vec10_u.pdf
+- 東京大学, 物理数学III 講義ノート（一般座標系での勾配・回転・発散など）（PDF）
+https://cat.phys.s.u-tokyo.ac.jp/lecture/MP3_14/mp3_note.pdf
+- 明治大学, 解析概論II 第2部（ベクトル解析）（PDF）
+https://nalab.mind.meiji.ac.jp/~mk/lecture/kaisekigairon-2/kaisekigairon2-part2.pdf
+- J-STAGE, 有向完全グラフ上の勾配・発散・回転作用素を用いた最小二乗問題（PDF）
+https://www.jstage.jst.go.jp/article/bjsiam/27/2/27_27/_pdf
+- PyTorch, Autograd documentation
+https://pytorch.org/docs/stable/autograd.html
+- JAX, Automatic differentiation（grad, jacfwd/jacrev）
+https://jax.readthedocs.io/en/latest/automatic-differentiation.html

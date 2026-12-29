@@ -1,4 +1,10 @@
 {
+  "モンテカルロ法の基礎と数値解法": "Monte Carlo fundamentals and numerical methods",
+  "有限要素法の原理と数値解法": "Finite element fundamentals and numerical methods",
+  "機械学習ポテンシャルの基礎と汎用モデルの選び方": "Machine learning potentials and how to choose a universal model",
+  "物理と機械学習のためのベクトル解析入門": "Vector calculus for physics and machine learning",
+  "層状材料の散布図とCSVを読む {#layered}": "Reading plots and CSV files for layered materials {#layered}",
+  "層状材料の散布図とCSVを読む": "Reading plots and CSV files for layered materials",
   "質問する": "Ask a question",
   "Bussei LLM の使い方 {#llm}": "Using Bussei LLM {#llm}",
   "Bussei LLM と質問内容 {#llm}": "Bussei LLM and your questions {#llm}",

@@ -187,4 +187,4 @@ Maxwell–熱–弾性、流体–構造、拡散–反応など、連成では�
 ## その他参考文献
 
 - FEniCS、[不連続要素の変分形式の例](https://docs.fenicsproject.org/ufl/2022.1.0/manual/examples.html)。
-- [有限要素法の数値解法](./fem-calc)
+- [有限要素法の原理と数値解法](./fem)

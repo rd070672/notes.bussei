@@ -1,4 +1,4 @@
-# モンテカルロ法の基礎
+# モンテカルロ法の基礎と数値解法
 
 モンテカルロ法は、乱数サンプリングによって期待値や分布を推定し、解析的に扱いにくい多自由度系でも統計量を評価する方法である。相互作用エネルギー（ハミルトニアン）さえ定義できれば、平衡物性・相転移・自由エネルギー差・希少事象・反応/拡散過程まで同一の枠組みで扱えるのが特徴である。
 
@@ -82,12 +82,31 @@ x <- x'
 record observables after burn-in
 ```
 
-## 4. サンプルの相関と誤差評価：有効サンプル数を意識する
-MCMC の標本は相関を持つ。自己相関時間 $\tau_{\mathrm{int}}$ が大きいほど「独立に近い標本」は減る。
+## 4. サンプルの相関と誤差評価 {#sampling-error}
 
-- 有効サンプル数（目安） $N_{\mathrm{eff}}\approx N/(2\tau_{\mathrm{int}})$
-- 誤差棒はブロック平均、ジャックナイフ、ブートストラップなどで推定する
-- 初期状態依存を避けるため、burn-in（捨てステップ）を設ける
+初期状態の影響が大きい熱化期間を除き、エネルギーや秩序変数の時系列に系統的な変化が残っていないかを調べる。初期条件を変えた複数の系列で、平均値が誤差の範囲で一致するかも調べる。
+
+定常状態の観測量 $O$ の標準偏差を $\sigma_O$、遅れ $t$ の規格化自己相関を $\rho_O(t)$ とする。積分自己相関時間を $\tau_{\mathrm{int}}=1/2+\sum_{t=1}^{\infty}\rho_O(t)$ と定義すると、相関が十分速く減衰し、標本数 $N$ が十分に大きいとき、
+
+$$
+N_{\mathrm{eff}}\simeq\frac{N}{2\tau_{\mathrm{int}}},\qquad
+\mathrm{SE}(\bar O)\simeq \frac{\sigma_O}{\sqrt{N_{\mathrm{eff}}}}
+$$
+
+となる。例えば1万点を保存しても、保存間隔を単位として $\tau_{\mathrm{int}}=5$ なら有効標本数は約1000である。連続した標本をブロックにまとめ、ブロック長を増やしたときに標準誤差の推定値が安定するかを調べる。比やフィッティング結果にはブロック単位でジャックナイフ法やブートストラップ法を適用する。
+
+### ゆらぎから求める熱力学量
+
+正準集団でエネルギーを $E$、外場 $h$ に対して $-hM$ の形で結合するスカラー量を $M$ とする。熱容量と外場への応答は
+
+$$
+C_V=\frac{\langle E^2\rangle-\langle E\rangle^2}{k_B T^2},
+\qquad
+\frac{\partial \langle M\rangle}{\partial h}
+=\frac{\langle M^2\rangle-\langle M\rangle^2}{k_B T}
+$$
+
+で求められる。全系の量を使う場合、粒子当たりの値には粒子数で割って換算する。有限サイズの相転移解析では、スカラー秩序変数の Binder 比 $U_4=1-\langle M^4\rangle/(3\langle M^2\rangle^2)$ も用いられる。
 
 ## 5. アンサンブルと代表的ムーブ（状態更新の設計）
 相互作用モデルが同じでも、アンサンブルにより受理率の形が変わる。
@@ -114,6 +133,8 @@ A_{\mathrm{ins}}=\min\left(1,\frac{V}{N+1}\exp[\beta\mu-\beta\Delta E]\right)
 $$
 
 の形を取る（提案確率の取り方で前因子は変わる）。
+
+局所変位や回転の提案幅を小さくすると受理率は上がりやすいが、似た配置が長く続く。提案幅を決めるときは、予備計算で単位時間当たりの有効標本数を比較する。
 
 ## 6. モンテカルロ法の主要な種類（何をサンプルするかで分類する）
 以下は代表ファミリーであり、目的に応じて組み合わせて用いられる。
@@ -156,28 +177,29 @@ $$
 
 で進める（Gillespie/BKL系の考え方）。原子拡散、析出・成長、表面反応、欠陥反応などに用いられる。
 
-## 8. よくある落とし穴とチェック項目
+### 7.5 レプリカ交換
+
+欠陥配置やスピングラスのように多くの準安定状態がある系では、温度の異なる複数の系で配置を交換する。[交換の受理確率と温度列の設計](./mc-replica#exchange)を参照されたい。
+
+## 8. 計算条件と再現性
 - エルゴード性不足：ムーブが限定的で状態空間を回れない
 - 臨界近傍の停滞：クラスター法、レプリカ交換、一般化アンサンブルを検討する
 - 多峰性・メタ安定：初期条件依存やヒステリシスの検証が必要である
 - 有限サイズ：サイズ依存と有限サイズスケーリングで判断する
-- 乱数と再現性：乱数生成器、seed、並列化時の独立性に注意する
+- 乱数と再現性：乱数生成器、シード、熱化期間、標本数、保存間隔とブロック長を記録する。並列計算では系列ごとに独立な乱数列を割り当てる。
 - 誤差評価：自己相関を考慮し、ブロック化や再サンプリングで誤差を付ける
 
-## まとめ
+## まとめと展望
 - モンテカルロ法は、確率分布に従う標本を生成して期待値を標本平均で推定する計算法である。重要度サンプリングと MCMC により、多自由度系の平衡統計量や自由エネルギー、希少事象、さらに遷移率に基づく時間発展まで統一的に扱える。  
 - 手法選択の要点は、(i) どの分布をサンプルするか（アンサンブル、バイアス、交換）と (ii) 相関・停滞をどう抑えるか（クラスター、一般化アンサンブル、kMC）であり、収束診断と誤差評価が信頼性を支える。
 
-## 参考文献
+## その他参考文献
+
 - N. Metropolis et al., Equation of State Calculations by Fast Computing Machines, J. Chem. Phys. 21, 1087 (1953). 
 　https://pubs.aip.org/aip/jcp/article/21/6/1087/202680/Equation-of-State-Calculations-by-Fast-Computing
-- W. K. Hastings, Monte Carlo Sampling Methods Using Markov Chains and Their Applications, Biometrika 57, 97 (1970). 
-　https://academic.oup.com/biomet/article-abstract/57/1/97/284580
-- 伊庭 幸人, モンテカルロ法入門（講義資料） 
-　https://www.ism.ac.jp/~iba/kougi_2006_ism/c20061.pdf
-- KEK 計算科学センター, IsingモデルのMonte Carloシミュレーション（資料） 
-　https://research.kek.jp/group/practice/SummerSchool08/TEXT/text2.pdf
+
 - F. Wang and D. P. Landau, Determining the density of states for classical statistical models, Phys. Rev. E 64, 056101 (2001). 
 　https://link.aps.org/doi/10.1103/PhysRevE.64.056101
 - A. F. Voter, Introduction to the Kinetic Monte Carlo Method（解説） 
 　https://helper.ipam.ucla.edu/publications/matut/matut_5898_preprint.pdf
+- A. D. Sokal, [Monte Carlo Methods in Statistical Mechanics](https://www.physics.ntua.gr/ph47/doc/sokal.ps)

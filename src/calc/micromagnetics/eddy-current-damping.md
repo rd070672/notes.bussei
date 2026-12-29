@@ -40,24 +40,9 @@ $$
 
 ## 2. 磁気準静近似における Maxwell–Ohm 系と磁気拡散
 
-### 2.1 磁気準静近似（変位電流無視）の基本式
+### 2.1 磁気準静近似
 
-多くの金属磁性体の低〜中周波域では、変位電流を無視して
-
-$$
-\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t},\quad
-\nabla\times\mathbf{H}=\mathbf{J},\quad
-\nabla\cdot \mathbf{B}=0,\quad
-\mathbf{J}=\sigma\mathbf{E}
-$$
-
-を用いる。構成則は
-
-$$
-\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})
-$$
-
-である。
+[動く磁壁が誘起する局所渦電流](./eddy-current)の Maxwell 方程式とオームの法則を用いる。以下では変位電流を無視し、導電率 $\sigma$ を空間的に一定とする。
 
 ### 2.2 磁気拡散方程式の導出（概略）
 
@@ -94,33 +79,9 @@ $$
 
 ## 3. 磁壁運動が誘起する局所渦電流：ソース項としての $\partial\mathbf{M}/\partial t$
 
-### 3.1 「磁壁は移動する磁束変化源」である
+壁の移動に伴う磁化の変化が集中する範囲は磁壁幅で決まる。一方、誘導電流が閉じる経路は板厚や試料幅、絶縁層の配置にも依存する。磁気拡散の時間を見積もるときは、どの経路に対応する長さを使うかを先に決める。
 
-磁壁が速度 $v$ で移動すると、概念的に
-
-$$
-\mathbf{M}(\mathbf{r},t)\simeq \mathbf{M}(\mathbf{r}-\mathbf{v}t)
-$$
-
-であり、局所的に大きな $\partial\mathbf{M}/\partial t$ を生む。磁壁幅を $\Delta$ とすると 1 次元近似では
-
-$$
-\left|\frac{\partial \mathbf{M}}{\partial t}\right|\sim v\,\frac{\Delta M}{\Delta}
-$$
-
-となり、時間変化が壁近傍に局在しやすい。この局在性が「局所渦電流」を生む直接の理由である。
-
-### 3.2 電流ループのスケールは $\Delta$ ではなく幾何で決まる
-
-誘導電場の見積りとして Faraday 則から
-
-$$
-E\sim \ell\,\left|\frac{\partial B}{\partial t}\right|
-$$
-
-を置くと、$\ell$ は磁壁幅ではなく「電流が回り込める経路の大きさ」（板厚、幅、積層ピッチ、スリット間隔など）に支配される。ゆえに渦電流散逸の強さは、磁壁幅よりも試料形状・電気抵抗率・絶縁の有無に敏感である。
-
-## 4. 磁壁に働く渦電流反作用：メモリカーネルとしての「速度履歴依存」
+## 4. 磁壁に働く渦電流反作用と速度履歴 {#memory}
 
 ### 4.1 準静近似を超えた基本構造
 
@@ -228,37 +189,7 @@ $\sigma$ と $\mu$ は同時に表皮深さ $\delta$ を通じて電流分布を
 
 渦電流は一様な高周波応答にも影響し、共鳴線幅（見かけの $\alpha$）や透磁率スペクトルを変形しうる。薄膜多層での渦電流制御が FMR 応答を調整し得るという観点の報告もある。
 
-## 8. 数式の要約：磁壁ダンピングとしての「局所渦電流」の最小構造
-
-### 8.1 Maxwell–Ohm
-
-$$
-\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t},\quad
-\nabla\times\mathbf{H}=\mathbf{J},\quad
-\mathbf{J}=\sigma\mathbf{E},\quad
-\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})
-$$
-
-### 8.2 磁気拡散（単純化形）
-
-$$
-\nabla^2 \mathbf{H}=\sigma\mu\,\frac{\partial \mathbf{H}}{\partial t},
-\qquad
-\tau_{\mathrm{ec}}\sim \mu\sigma L^2,
-\qquad
-\delta=\sqrt{\frac{2}{\omega\mu\sigma}}
-$$
-
-（境界条件や $\nabla\cdot\mathbf{H}$ の扱いにより厳密形は変わりうる。）
-
-### 8.3 磁壁への反作用（履歴カーネル）
-
-$$
-P_{\mathrm{ec}}(t)=-\int_0^{\infty}K(s)\,v(t-s)\,ds
-\approx -\eta v(t)-m_{\mathrm{eff}}\frac{dv}{dt}+\cdots
-$$
-
-（係数と $K(s)$ の具体形は形状と拡散モードで決まる。）
+磁気拡散の時定数がパルスの持続時間に近い場合には、瞬間の速度だけから減衰を推定すると履歴の影響が混入する。試料厚さを変えた系列で緩和時定数と波形の非対称性を比較すると、この近似の妥当性を検討できる。
 
 ## まとめと展望
 

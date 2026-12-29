@@ -6,7 +6,7 @@
 
 - [三次元弾性問題と有限要素法（J-STAGE）](https://www.jstage.jst.go.jp/article/tribologist/60/7/60_60.07_455/_article/-char/ja/)
 - [Abaqus の六面体要素と数値積分](https://docs.software.vt.edu/abaqusv2026/English/SIMACAETHERefMap/simathe-c-solidisoquadhex.htm)
-- [有限要素法の原理](./fem)
+- [有限要素法の原理と数値解法](./fem)
 
 ## 1. 何を計算したいのか
 
@@ -315,5 +315,4 @@ $$
 
 ## その他参考文献
 
-- [有限要素法の数値解法](./fem-calc)
 - [ヤコビ法と並列計算](./fem-jacobi)

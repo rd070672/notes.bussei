@@ -5,36 +5,36 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  calc/eddy-current-damping: "2026-12-30"
+  calc/eddy-current: "2026-12-30"
+  calc/mlmd: "2026-12-30"
+  calc/mc-mag: "2026-12-30"
+  calc/mc-replica: "2026-12-30"
+  calc/mc: "2026-12-30"
+  calc/fem-solver: "2026-12-30"
+  calc/discontinuous-galerkin: "2026-12-30"
+  calc/fem: "2026-12-30"
+  calc/rkky-calc: "2026-12-30"
+  calc/spin-glass-remc: "2026-12-30"
+  data/materials-informatics-frontiers: "2026-12-30"
+  data/ml-potential: "2026-12-30"
+  data/basis-optimization: "2026-12-30"
+  data/prediction-range: "2026-12-30"
+  other/lecture-computational-materials: "2026-12-30"
+  other/enter-vector: "2026-12-30"
   calc/feff10: "2026-12-29"
   calc/wien2k: "2026-12-29"
   calc/ahe-ane-calc: "2026-12-29"
   calc/bloch: "2026-12-29"
   calc/llg: "2026-12-29"
-  calc/mc-mag: "2026-12-29"
   exp/sr-xafs: "2026-12-29"
   exp/xrd-rietveld: "2026-12-29"
   exp/xrd: "2026-12-29"
   exp/clebsch-gordan: "2026-12-29"
   data/prediction-check: "2026-12-29"
-  data/prediction-range: "2026-12-29"
   data/physics-correction: "2026-12-29"
   data/crystal-screening: "2026-12-29"
   data/surrogate: "2026-12-29"
-  calc/dft-surrogate: "2026-12-29"
-  calc/llg-surrogate: "2026-12-29"
-  data/experimental-surrogate: "2026-12-29"
-  sys/tools-python: "2026-12-29"
-  calc/simulation-surrogate: "2026-12-29"
-  calc/amorphous-analysis: "2026-12-26"
-  calc/aiida-kkr: "2026-12-26"
-  calc/dft-software: "2026-12-26"
-  calc/phonopy: "2026-12-26"
-  calc/vasp-dft: "2026-12-26"
-  calc/vaspkit: "2026-12-26"
-  calc/kkr-kubo: "2026-12-26"
-  calc/kkr: "2026-12-26"
-  calc/dft-td: "2026-12-26"
-  calc/dft: "2026-12-26"
 
 hero:
   text: "Bussei Notes"
@@ -269,8 +269,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="モンテカルロ計算">モンテカルロ計算</summary>
 
-- [モンテカルロ法の基礎](calc/mc)
-- [モンテカルロ法の数値解法](calc/mc-calc)
+- [モンテカルロ法の基礎と数値解法](calc/mc)
 - [マルコフ連鎖モンテカルロ（MCMC）法](calc/mcmc)
 - [磁気相転移のモンテカルロ計算](calc/mc-mag)
 - [クラスター展開モデル](calc/mc-cluster)
@@ -300,8 +299,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="数値解法・有限要素法">数値解法・有限要素法</summary>
 
 - [有限差分法の原理と数値解法](calc/fdm)
-- [有限要素法の原理](calc/fem)
-- [有限要素法の数値解法](calc/fem-calc)
+- [有限要素法の原理と数値解法](calc/fem)
 - [FEMとフェーズフィールドのサロゲートモデルの作り方](calc/simulation-surrogate)
 - [不連続ガラーキン法と数値流束](calc/discontinuous-galerkin)
 - [離散化とスケーラブル解法](calc/scalable)
@@ -470,7 +468,6 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [機械学習のための線形代数](data/basis-linear-algebra)
 - [線形代数とデータサイエンス](data/linear-algebra-data-science)
 - [機械学習のための微積分](data/basis-calculus)
-- [機械学習のためのベクトル解析](data/basis-vector-analysis)
 - [複素解析入門](data/basis-complex-analysis)
 - [多変量解析入門](data/basis-multivariate-analysis)
 - [確率・統計入門](data/basis-propability)
@@ -606,11 +603,9 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 原子配置からエネルギーや力を予測するモデルの基礎から、追加学習、分子動力学への応用までを扱います。
 
-- [機械学習ポテンシャルの基礎](data/ml-potential)
+- [機械学習ポテンシャルの基礎と汎用モデルの選び方](data/ml-potential)
 - [機械学習ポテンシャルの数理と汎用モデル](data/ml-potential-basis)
-- [汎用機械学習ポテンシャル](data/ml-potential-all)
 - [機械学習ポテンシャルのファインチューニング](data/fine-tuning)
-- [MD 計算と機械学習](calc/md-machine-learning)
 - [機械学習ポテンシャルを使った分子動力学の検証](calc/mlmd)
 
 </details>
@@ -696,7 +691,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 - [線形代数の初歩](other/enter-algebra)
 - [微積分の初歩](other/enter-calculus)
-- [物理のためのベクトル解析入門](other/enter-vector)
+- [物理と機械学習のためのベクトル解析入門](other/enter-vector)
 - [物理数学の初歩](other/enter-physics-math)
 - [電磁気学の初歩](other/enter-electrodynamics)
 - [量子力学の初歩](other/enter-quantum)
