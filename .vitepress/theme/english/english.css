@@ -88,3 +88,20 @@ html[lang=en] .VPDoc .vp-doc .en-figure::after {display:none}
 html[lang=en] .lever svg {font-size:12px}
 html[lang=en] .VPDoc .vp-doc :is(p,li,td) {overflow-wrap:anywhere}
 html[lang=en] .VPDoc .vp-doc :is(h1,h2,h3,h4) {overflow-wrap:break-word}
+
+/* Keep the three computed fields and their scales intact. The heading strip
+   follows the panel widths of the original 1472 x 676 figure. */
+html[lang=en] .vp-doc p:has(> img[src="/images/surrogate-spinodal.png"]) {
+  position:relative;
+  width:fit-content;
+  max-width:100%;
+  margin-inline:auto;
+}
+html[lang=en] .vp-doc p:has(> img[src="/images/surrogate-spinodal.png"])::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  aspect-ratio:1472 / 90;
+  pointer-events:none;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1472 90'%3E%3Cg text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='52' fill='%23122133'%3E%3Ctext x='246' y='64'%3ESimulation%3C/text%3E%3Ctext x='736' y='64'%3EPrediction%3C/text%3E%3Ctext x='1226' y='64'%3EAbsolute error%3C/text%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}

@@ -92,6 +92,7 @@ function sourceLink(href,page){
  // Only switch documentation sites with known English equivalents.
  if(/^https:\/\/(?:docs\.github\.com|nodejs\.org)\/ja(?:\/|$)/.test(href))return href.replace('/ja','/en')
  if(href.startsWith('https://developer.mozilla.org/ja/'))return href.replace('/ja/','/en-US/')
+ if(href.startsWith('https://docs.python.org/ja/'))return href.replace('/ja/','/')
  if(href.startsWith('https://vitepress.dev/ja/'))return href.replace('/ja/','/')
  if(/^https:\/\/(?:support|developers)\.google\.com\//.test(href))return href.replace(/([?&])hl=ja(?=&|#|$)/,'$1hl=en')
  if(href.startsWith('https://www.jstage.jst.go.jp/article/'))return href.replace('/-char/ja/','/-char/en/')

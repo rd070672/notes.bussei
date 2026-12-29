@@ -56,10 +56,11 @@ export function editBlocks(html,edits,blocks=[],matched=new Set()){
  // the closing tag of its first child or split a paragraph from its equation.
  return html.replace(/<(p|li|td|th)((?: data-v-[\da-f]+)*)>((?:(?!<(?:li|p)(?: |>)).)*?)<\/\1>/gs,(original,tag,scope,body)=>{
    const slots={a:[],code:[],'mjx-container':[]}
-   const key=body.replace(/ data-v-[\da-f]+(?=[ >])/g,'').replace(/<\/?strong>/g,'**').replace(/<(mjx-container|code|a)\b([^>]*)>(.*?)<\/\1>(<sup><a\b[^>]*>\[\d+\]<\/a><\/sup>)?/gs,(part,type,attrs,text,citation="")=>{
+   // Ignore Vue scope IDs only in dictionary keys. Keep the original inline attributes.
+   const key=body.replace(/<(mjx-container|code|a)\b([^>]*)>(.*?)<\/\1>(<sup><a\b[^>]*>\[\d+\]<\/a><\/sup>)?/gs,(part,type,attrs,text,citation="")=>{
      slots[type].push({part,attrs,citation})
      return type==='a'?'['+text+']':type==='code'?'~':'$'
-   })
+   }).replace(/ data-v-[\da-f]+(?=[ >])/g,'').replace(/<\/?strong>/g,'**')
    if(!Object.hasOwn(edits,key))return original
    if(!edits[key]?.trim()||japanese.test(edits[key]))throw Error('Invalid English paragraph: '+key.slice(0,60))
    matched.add(key)
