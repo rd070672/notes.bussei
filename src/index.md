@@ -5,6 +5,10 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  data/prediction-check: "2026-12-29"
+  data/prediction-range: "2026-12-29"
+  data/physics-correction: "2026-12-29"
+  data/crystal-screening: "2026-12-29"
   calc/feff10: "2026-12-29"
   calc/ahe-ane-calc: "2026-12-29"
   calc/llg: "2026-12-29"
@@ -31,10 +35,6 @@ recent:
   calc/dft: "2026-12-26"
   calc/calc-history: "2026-12-26"
   calc/rkky: "2026-12-26"
-  calc/spin: "2026-12-26"
-  calc/magnon-phonon: "2026-12-26"
-  calc/quadrupole-maelas: "2026-12-26"
-  calc/quadrupole: "2026-12-26"
 
 hero:
   text: "Bussei Notes"
@@ -505,6 +505,9 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="教師あり学習-予測・分類">機械学習・予測と分類</summary>
 
+- [機械学習の予測精度を散布図と学習曲線で調べる](data/prediction-check)
+- [材料物性の予測範囲と不確かさを調べる](data/prediction-range)
+- [磁歪を例に物理モデルと機械学習の補正を使い分ける](data/physics-correction)
 - [決定木アンサンブル学習](data/decision-tree)
 - [勾配ブースティング決定木](data/boosting)
 - [サポートベクターマシン](data/svm)
@@ -592,6 +595,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 
 組成や目標とする物性から結晶構造を生成するための基礎を扱います。
 
+- [結晶構造生成AIの比較と材料候補の検証](data/crystal-screening)
 - [GANと拡散モデル](data/gan-diffusion)
 - [変分オートエンコーダー（VAE）](data/vae)
 
