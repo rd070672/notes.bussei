@@ -5,6 +5,7 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  exp/xrd-rietveld: "2026-12-29"
   data/surrogate: "2026-12-29"
   calc/dft-surrogate: "2026-12-29"
   calc/llg-surrogate: "2026-12-29"
@@ -34,7 +35,6 @@ recent:
   calc/mc-kinetic: "2026-12-26"
   calc/mc-mag: "2026-12-26"
   calc/viscoelasticity: "2026-12-26"
-  calc/pf-cahn-hilliard: "2026-12-26"
 
 hero:
   text: "Bussei Notes"
