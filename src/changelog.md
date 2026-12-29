@@ -2,6 +2,10 @@
 
 ### 2026-12-29
 
+- [リートベルト解析](exp/xrd-rietveld)に相同定、精密化条件、圧力標準を含む放射光測定の例を統合。実測5例を記事から開けるようにした。
+- [XAFS](exp/sr-xafs)に試料量と透過率、[FEFF10](calc/feff10)に経路の再合成、[選択則とClebsch–Gordan係数](exp/clebsch-gordan)に偏光別の計算例を集約。
+- [マイクロ磁化計算](calc/llg)に磁壁幅と平均磁化、[異常ホール効果](calc/ahe-ane-calc)に反交差と熱電応答の演習を追加。
+
 - [材料計算ツールと手元のPython環境を連携する](sys/tools-python)を追加。OVITO、abTEM、DPA、Wannier90の実行手順と出力の確認方法を解説。
 - [X線回折の基礎](exp/xrd#jarvis)にJARVISの計算構造を使って2H-MoS₂の反射を確認する例を追加。
 - [FEFF10の導入とXAFSスペクトルの計算](calc/feff10)を追加。OS別の起動方法、計算ツールとの接続、構造の転送と解析手順を解説。

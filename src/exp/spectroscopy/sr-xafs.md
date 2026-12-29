@@ -1,14 +1,14 @@
 # X線吸収微細構造（XAFS）の原理
 
-XAFS（X-ray Absorption Fine Structure）は、特定元素の吸収端近傍に現れる吸収係数の微細構造から、局所構造と電子状態を同時に読み解く分光である。回折が与える平均構造と補完関係にあり、非晶質・ナノ材料・溶液・薄膜・界面などにも適用できることが大きな特徴である。
+結晶構造が分からない試料でも、鉄原子の周囲に酸素が何個あり、どれだけ離れているかを調べることができる。X線吸収微細構造（XAFS）では、測定する元素の吸収端を選び、吸収端付近の形とその先の振動から電子状態と局所構造を調べる。
 
 ## 参考ドキュメント
-1. XAFS実験の基礎（KEK PFの講習資料、日本語PDF）
-   https://pfxafs.kek.jp/wp-content/uploads/document/exp.pdf
-2. 汎用XAFS､自動XAFS（SPring-8 Users Information、日本語PDF）
-   https://user.spring8.or.jp/ui/wp-content/uploads/Methods_all_4.pdf
-3. J. J. Rehr and R. C. Albers, Theoretical approaches to x-ray absorption fine structure, Rev. Mod. Phys. 72, 621 (2000)
-   https://link.aps.org/doi/10.1103/RevModPhys.72.621
+
+- KEK 放射光科学研究施設，[XAFS実験の基礎](https://pfxafs.kek.jp/wp-content/uploads/document/exp.pdf)。
+- SPring-8，[汎用XAFS・自動XAFS](https://user.spring8.or.jp/ui/wp-content/uploads/Methods_all_4.pdf)。
+- J. J. Rehr and R. C. Albers, [Theoretical approaches to x-ray absorption fine structure](https://doi.org/10.1103/RevModPhys.72.621), Reviews of Modern Physics 72, 621–654 (2000).
+
+測定を準備する場合は[透過法の試料量](#transmission)または[蛍光法の厚さ](#fluorescence)から読める。スペクトルの解釈を試すには、[金属鉄](https://tools.bussei.jp/tools/feff?example=fe)と[酸化鉄](https://tools.bussei.jp/tools/feff?example=hematite)を別々に開き、同じFe K端で最近接の原子種と距離が変わったときの振動を比較する。
 
 ## 1. XAFSとは何か：吸収端と微細構造
 X線のエネルギー $E=\hbar\omega$ を掃引し、試料の吸収係数 $\mu(E)$ を測定すると、内殻準位の結合エネルギーに対応して吸収端（K端、L端など）が現れる。吸収端以降のスペクトルには、吸収原子から放出された光電子（フォトエレクトロン）が周囲原子で散乱されて干渉することで生じる振動構造が重畳し、これがXAFSである。
@@ -32,21 +32,23 @@ $$
 また、X線吸収は局所量であるため、吸収原子近傍の散乱ポテンシャルと多重散乱が主要な役割を担う。XAFS理論では、実空間グリーン関数（多重散乱）に基づく統一的な記述が標準となっている。
 
 ## 3. 背景と振動成分
-測定された $\mu(E)$ は、滑らかな原子様背景 $\mu_0(E)$ と、微細構造 $\chi(E)$ を用いて
+実測の吸収係数を $\mu(E)$、吸収端の前後を通じてバックグラウンドを含む滑らかな基準曲線を $\mu_{0}(E)$、吸収端でのステップを $\Delta\mu_{0}$ とする。ステップで規格化する場合、振動成分を
 
 $$
-\mu(E)=\mu_0(E)\left[1+\chi(E)\right]
+\chi(E)=\frac{\mu(E)-\mu_{0}(E)}{\Delta\mu_{0}}
 $$
 
-と表すことが多い。解析の要点は、(i) 背景を適切に除去して $\chi$ を抽出し、(ii) $\chi$ を光電子波数 $k$ の関数として表し直し、(iii) 散乱経路の物理モデルにより局所構造パラメータへ落とし込むことにある。
+と定める。試料の厚さによって吸収の大きさが変わっても、同じ手順で規格化すると振動の形を比較できる。背景の取り方が異なると、特に低波数側の振幅やフーリエ変換の短距離側に差が出やすい。
 
-吸収端エネルギー $E_0$ は、実務上は微分最大などで定義されるが、理論式では光電子の運動エネルギーの基準として働く。光電子波数は
+光電子の波数 $k$ は、基準エネルギー $E_{0}$ より高エネルギー側で、電子質量を $m_{e}$、換算プランク定数を $\hbar$ として
 
 $$
-k=\sqrt{\frac{2m_e}{\hbar^2}(E-E_0)}
+k=\sqrt{\frac{2m_{e}}{\hbar^{2}}(E-E_{0})}
 $$
 
-で定義され、以後のEXAFS式は $\chi(k)$ として記述される。
+と定める。実測の微分が最大となる位置を $E_{0}$ に選ぶ場合は、標準試料によるエネルギー校正と区別する。試料ごとに微分最大を合わせてしまうと、調べたい吸収端の化学シフトも消える。
+
+<span id="shells"></span>
 
 ## 4. EXAFSの物理：単一散乱式と各因子の意味
 EXAFSの最も基本の形は、散乱原子殻 $j$ の寄与の和として
@@ -60,27 +62,27 @@ $$
 
 と書かれる。
 
-ここで各記号は以下の物理量である。
-- $N_j$：吸収原子から距離 $R_j$ にある散乱原子数（配位数）
-- $R_j$：平均原子間距離
-- $F_j(k)$：有効散乱振幅（原子種・エネルギー・散乱角に依存）
-- $\delta_j(k)$：位相シフト（散乱と中心ポテンシャルに由来）
-- $S_0^2$：振幅縮退因子（多電子効果・シェイクアップ等を平均化した量として扱う）
-- $\lambda(k)$：光電子平均自由行程（非弾性散乱による減衰）
-- $\sigma_j^2$：平均二乗相対変位（MSRD; 熱振動・静的無秩序を含む）
+| 量 | 意味 | 他の量を固定して変えた場合 |
+| --- | --- | --- |
+| $N_{j}$、$R_{j}$ | 殻の配位数と平均距離 | 配位数を増すと振幅が増し、距離を増すと振動の周期が短くなる |
+| $F_{j}(k)$、$\delta_{j}(k)$ | 有効散乱振幅と位相シフト | 隣接元素が変わると振幅と位相の波数依存性が変わる |
+| $S_{0}^{2}$ | 多電子効果による振幅減衰因子 | 配位数と同じく全体の振幅に効く |
+| $\lambda(k)$ | 光電子の平均自由行程 | 短いほど遠方の経路が弱くなる |
+| $\sigma_{j}^{2}$ | 原子対の平均二乗相対変位 | 熱振動や静的な距離分布が広いほど高波数で振幅が減る |
 
-この式は、XAFSが「振動の位相から距離」「振動の振幅から配位と無秩序」「$k$依存性から散乱原子種の識別」を同時に担うことを明確に示す。特に $\exp(-2\sigma^2 k^2)$ は高$k$側の減衰を支配し、温度上昇や構造乱れがEXAFS振幅を弱める主因となる。
-
-多重散乱の寄与は、より一般には「散乱経路 $p$ の総和」として表され、直線的な原子配列や共有結合性の強い系ではXANESだけでなくEXAFS領域にも有意に現れる。
+例えば振幅が一様に小さくなった場合、$N_{j}$ と $S_{0}^{2}$ の積だけから両者を別々には求められない。配位数が分かっている標準試料で振幅を校正する。高波数側だけで振動が弱くなるときは、$\sigma_{j}^{2}$ の変化や統計精度も調べる。複数の原子を経由する経路の具体的な足し合わせは[FEFF10の経路合成](/calc/feff10#exafs)で扱う。
 
 ## 5. フーリエ変換$\chi(k)$ と実空間像$\chi(R)$ 
-EXAFSでは、$k$重み付けを施した $\chi(k)$ に窓関数 $w(k)$ を掛け、フーリエ変換によって距離空間に写像することが多い。
+波数の重みを $n$、窓関数を $w(k)$ とし、ここでは[FEFF10の表示](/calc/feff10#ft)と同じ符号と規格化を使う。
 
 $$
-\tilde{\chi}(R)=\int_{k_{\min}}^{k_{\max}} k^n \chi(k)\, w(k)\, e^{2ikR}\, dk
+\tilde{\chi}(R)=\frac{1}{\sqrt{\pi}}
+\int_{k_{\min}}^{k_{\max}}k^{n}\chi(k)\,w(k)\,e^{-2\mathrm{i}kR}\,dk
 $$
 
-ここで $n=1,2,3$ などが用いられ、低$k$側を強調するか高$k$側を強調するかの選択になる。得られる $|\tilde{\chi}(R)|$ のピークは局所構造の「殻構造」を直観的に示すが、位相シフトによりピーク位置は実距離より短距離側へずれるため、距離を定量するには位相補正（理論計算との同時フィット）が必要である。
+$n$ を1、2、3と増すほど高波数側の寄与が強調される。実数の入力で指数の符号を逆にした場合、絶対値は同じで虚部の符号が変わる。異なる解析ソフトを比較する際には波数範囲、重み、窓、規格化をそろえる。
+
+[金属鉄の計算例](https://tools.bussei.jp/tools/feff?example=fe)で重み2、3～15 Å⁻¹、Hann窓を選ぶ。最近接距離は約2.48 Åだが、変換の絶対値が最大になるのは約2.24 Åである。位相シフトが波数に依存するためである。他の物質に同じ距離の差を加える補正は使えない。
 
 距離分解能は概ね
 
@@ -110,23 +112,49 @@ $$
 を議論でき、配位多面体の歪みや軌道分極に敏感となる。磁性体では磁気円二色性（XMCD）が加わるが、ここではXAFSとして吸収の構造・電子状態部分に焦点を当てる。
 
 ## 8. 測定モード
-XAFSの測定は、吸収そのものを直接測るのではなく、吸収に比例する信号（透過強度、蛍光、電子収量など）を測って $\mu(E)$ を復元する構造になっている。
+
+[試料厚さの計算](https://tools.bussei.jp/tools/xafs)でZrO₂のZr K端かHfO₂のHf L₃端を選ぶ。透過法では吸収端での変化と透過光の残量を、蛍光法では入射光と検出器へ向かう蛍光X線の減衰を調べる。
+
+<span id="transmission"></span>
 
 ### 8.1 透過法
-入射強度 $I_0$ と透過強度 $I$ を測り、ビール–ランバート則
+
+入射強度を $I_{0}$、透過強度を $I$、線減弱係数を $\mu$、試料厚さを $t$ とする。ビール・ランバートの法則から透過率は $T=I/I_{0}=\exp(-\mu t)$、したがって $\mu t=-\ln T$ となる。吸収端の直前と直後を添字 $-,+$ で表すと、吸収端のステップ $J$ は
 
 $$
-I(E)=I_0(E)\exp\!\left[-\mu(E)t\right]
+J=(\mu_{+}-\mu_{-})t=\ln\frac{T_{-}}{T_{+}}
 $$
 
-から
+である。$J=1$ としたとき、端直後の透過率は端直前の約36.8%になる。端直前の透過率が20%なら、端直後は入射光の約7.36%である。一方、総吸収が $\mu_{+}t=2.5$ なら端直後の透過率は約8.21%である。前者は透過率の比、後者は入射光に対する残量を示す。
+
+粉末と希釈材の窒化ホウ素（BN）を均一に混合する。両者の面密度をそれぞれ $m,b$（g/cm²）、試料の質量減弱係数を $a_{-},a_{+}$（cm²/g）とする。狭いエネルギー区間でBNの係数 $a_{\mathrm{BN}}$ の変化を無視すると、
+
 $$
-\mu(E)=\frac{1}{t}\ln\!\left[\frac{I_0(E)}{I(E)}\right]
+m=\frac{J}{a_{+}-a_{-}},\qquad
+\mu_{+}t=a_{+}m+a_{\mathrm{BN}}b
 $$
-を得る。信号の線形性が高く、定量性に優れるが、適切な厚さ・濃度が必要である。
+
+となる。ペレットの断面積を掛ければ各粉末の質量が得られる。直径と目標ステップが同じなら、BNを増やしても必要な試料質量は変わらず、透過光は減る。[試料調製の例](https://titan.nusr.nagoya-u.ac.jp/dokuwiki/lib/exe/fetch.php/tabuchi/xafs-school-20210907-1-001.pdf#page=18)と比較するときは、直径と入射位置での厚さのばらつきも確認する。
+
+試料とBNの真密度を $\rho,\rho_{\mathrm{BN}}$（g/cm³）、充填率を $\eta$ とすれば、厚さは $t=(m/\rho+b/\rho_{\mathrm{BN}})/\eta$（cm）となる。充填率を100%から50%に変えると、面密度が同じなら厚さは2倍になる。この近似では透過率は変わらない。
+
+<span id="fluorescence"></span>
 
 ### 8.2 蛍光法
-希薄元素や厚い基板上の薄膜では蛍光法が有効である。吸収による内殻空孔の緩和で放出される蛍光X線を測り、吸収端元素の選択性を利用する。ただし蛍光は再吸収（自己吸収）により歪む場合があり、幾何配置や濃度条件の影響が大きい。
+
+試料の入射側に検出器を置く。試料面から測った入射角と出射角を $\alpha,\beta$、混合物の入射エネルギーと蛍光エネルギーでの質量減弱係数を $a_{\mathrm{in}},a_{\mathrm{out}}$ とする。表面から面密度 $u$ の深さで発生して検出器に届く蛍光への寄与は、均一な試料では $\exp(-Ku)\,du$ に比例する。面密度 $m+b$ まで積分し、同じ組成で無限に厚い極限の強度で割った比を $f$ とすると、
+
+$$
+K=\frac{a_{\mathrm{in}}}{\sin\alpha}
+ +\frac{a_{\mathrm{out}}}{\sin\beta},\qquad
+f=1-\exp[-K(m+b)]
+$$
+
+である。したがって指定した強度比に必要な総面密度は $-\ln(1-f)/K$ となる。試料面に近い浅い角度では光路が長くなり、同じ強度比に達する面密度は小さくなる。
+
+初期値 $f=0.10$ は厚い極限の10%である。一方、同じ面密度で減衰を無視した薄膜近似との比は $f/[-\ln(1-f)]\simeq0.949$ となる。この二つの割合は分母が異なる。吸収端を横切ると $a_{\mathrm{in}}$ が変わるため、[自己吸収](https://docs.xrayabsorption.org/tutorials/XAFS_Fundamentals.pdf#page=24)によるスペクトルの変形を一定の倍率だけで補正することはできない。
+
+Toolsでは[XrayDBのElam表](https://xraypy.github.io/XrayDB/dbschema.html)を質量分率で加重する。吸収端近傍の白線や化学状態による違い、粒径、厚さのむらを含まない。計算値を出発点として少量を試作し、実測の透過率や蛍光の計数率を確認する。
 
 ### 8.3 電子収量法（TEY）
 吸収に伴い放出される二次電子やオージェ電子の収量を測る。電子の脱出深さが短いため表面感度が高く、薄膜・表面反応に適する。一方で導電性、表面状態の影響を受けやすい。
@@ -145,11 +173,11 @@ XAFSでは、単色化されたX線のエネルギーを掃引して吸収端を
 
 SPring-8ではXAFS専用ビームラインが整備され、広いエネルギー領域、希薄・薄膜試料、時分割測定、自動測定などの方向へ発展している。
 
-## 10. データ処理：
+## 10. データ処理
 測定信号から $\chi(k)$ に至る各操作は、数値処理であると同時に物理的仮定を含む。
 
 ### 10.1 エネルギー較正と整列
-吸収端位置の比較や差スペクトルでは、エネルギー軸のずれが致命的になる。標準箔の同時測定などにより、$E_0$ の基準を統一する。
+標準箔を同時に測定して各走査のエネルギー軸をそろえる。繰り返し測定では端の位置、強度の飛び、測定範囲を走査ごとに確かめ、解析区間を覆う走査を同じエネルギー格子にそろえて平均する。途中で切れた走査を外挿して高波数側に足すと、振動の振幅を変えてしまう。
 
 ### 10.2 正規化と背景除去
 プレエッジ領域でのベースライン補正、ポストエッジでの正規化により、試料厚さや濃度の影響を除いた形に整える。その後、滑らかな $\mu_0(E)$ を推定して $\chi(E)$ を抽出する。ここでの背景推定は、低周波成分は構造情報ではないという仮定に対応する。
@@ -194,19 +222,14 @@ XAFSが得意とする問いは、局所構造と電子状態の「元素選択�
 | 定量の手段 | 多重散乱/DFT系計算との比較、線形結合、ピーク解析 | FEFF等に基づくフィット、$k$–$R$空間解析 |
 | 強み | 化学状態変化に鋭敏、局所幾何と電子構造の結び付け | 距離・配位の量的推定、温度依存による振動情報 |
 
-## まとめ
+## まとめと展望
 XAFSは、内殻励起で生成したフォトエレクトロン波の散乱干渉を利用し、特定元素の局所構造と電子状態を同時に読む分光である。EXAFSでは干渉の位相と振幅を通じて $R,N,\sigma^2$ を定量し、XANESでは多重散乱と空状態の性質から価数・対称性・結合性を議論できるため、回折や光電子分光と組み合わせることで、材料の機能発現に直結する局所像へ到達しやすくなるのである。
 
-## 関連研究
-- The FEFF Project（FEFF9 documentation）
-  https://feff.phys.washington.edu/feff/wiki/static/f/e/f/FEFF_Documentation_b0ae.html
-- Demeter: XAS Data Processing and Analysis（Athena/Artemisを含む）
-  https://bruceravel.github.io/demeter/
-- M. Newville, IFEFFIT: interactive XAFS analysis and FEFF fitting, J. Synchrotron Rad. 8, 322 (2001)
-  https://onlinelibrary.wiley.com/doi/abs/10.1107/S0909049500016964
-- B. Ravel, A Practical Introduction to Multiple Scattering Theory（講義資料PDF）
-  https://docs.xrayabsorption.org/Workshops/NSLS2004/Ravel.pdf
-- クイックXAFS（QXAFS）（SPring-8 BL01B1, 日本語）
-  https://www.spring8.or.jp/wkg/BL01B1/solution/lang/SOL-0000001257
-- Materials Project: X-ray Absorption Spectra (XAS) methodology（FEFF利用の説明）
-  https://docs.materialsproject.org/methodology/materials-methodology/x-ray-absorption-spectra
+## その他参考文献
+
+- [FEFF10の導入とXAFSスペクトルの計算](/calc/feff10)。
+- [Demeter，AthenaとArtemisによるXAFSデータ処理](https://bruceravel.github.io/demeter/)。
+- M. Newville, [IFEFFIT: interactive XAFS analysis and FEFF fitting](https://doi.org/10.1107/S0909049500016964), Journal of Synchrotron Radiation 8, 322–324 (2001)。
+- B. Ravel, [A Practical Introduction to Multiple Scattering Theory](https://docs.xrayabsorption.org/Workshops/NSLS2004/Ravel.pdf)。
+- [SPring-8 BL01B1，クイックXAFS](https://www.spring8.or.jp/wkg/BL01B1/solution/lang/SOL-0000001257)。
+- [Materials Project，X線吸収スペクトルの計算法](https://docs.materialsproject.org/methodology/materials-methodology/x-ray-absorption-spectra)。
