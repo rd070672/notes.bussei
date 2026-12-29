@@ -1,4 +1,12 @@
 export default {
+ "実測データで学ぶリートベルト解析": "Rietveld refinement with experimental data",
+ "X線回折（XRD）のピークは何を示すか": "What X-ray diffraction peaks reveal",
+ "XAFSで探る局所構造と電子状態": "Local and electronic structure from XAFS",
+ "FEFF10の導入からXAFS計算まで": "From FEFF10 setup to XAFS calculations",
+ "Clebsch–Gordan係数で読み解くXMCD": "Interpreting XMCD with Clebsch–Gordan coefficients",
+ "LLG方程式で追う薄膜の磁化反転": "Tracking magnetization reversal in thin films with the LLG equation",
+ "ベリー曲率から求める異常ホール・ネルンスト応答": "Anomalous Hall and Nernst responses from Berry curvature",
+ "モンテカルロ法で求める磁気転移温度": "Estimating magnetic transition temperatures with Monte Carlo simulations",
  ", Ab Initio Molecular Dynamics, 第1章。": "Ab Initio Molecular Dynamics, Chapter 1.",
  "/ AIMDによるアモルファスシリコンの作製と構造評価": "/ Modeling Amorphous Silicon with AIMD",
  "/ AdSenseとAmazonアソシエイトの導入": "/ Setting Up AdSense and Amazon Associates",
