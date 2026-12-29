@@ -5,18 +5,20 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
-  data/prediction-check: "2026-12-29"
-  data/prediction-range: "2026-12-29"
-  data/physics-correction: "2026-12-29"
-  data/crystal-screening: "2026-12-29"
   calc/feff10: "2026-12-29"
+  calc/wien2k: "2026-12-29"
   calc/ahe-ane-calc: "2026-12-29"
+  calc/bloch: "2026-12-29"
   calc/llg: "2026-12-29"
   calc/mc-mag: "2026-12-29"
   exp/sr-xafs: "2026-12-29"
   exp/xrd-rietveld: "2026-12-29"
   exp/xrd: "2026-12-29"
   exp/clebsch-gordan: "2026-12-29"
+  data/prediction-check: "2026-12-29"
+  data/prediction-range: "2026-12-29"
+  data/physics-correction: "2026-12-29"
+  data/crystal-screening: "2026-12-29"
   data/surrogate: "2026-12-29"
   calc/dft-surrogate: "2026-12-29"
   calc/llg-surrogate: "2026-12-29"
@@ -33,8 +35,6 @@ recent:
   calc/kkr: "2026-12-26"
   calc/dft-td: "2026-12-26"
   calc/dft: "2026-12-26"
-  calc/calc-history: "2026-12-26"
-  calc/rkky: "2026-12-26"
 
 hero:
   text: "Bussei Notes"
@@ -105,7 +105,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [ブリルアンゾーン積分のテトラヘドロン法](calc/tetrahedron)
 - [ワニエ関数と局在軌道からの電子物性計算](calc/wannier)
 - [ベリー位相とトポロジカル応答](calc/berry)
-- [ベリー曲率から求める異常ホール・ネルンスト応答](calc/ahe-ane-calc)
+- [ベリー曲率と異常ホール・異常ネルンスト効果](calc/ahe-ane-calc)
 - [線形応答理論とKubo–Greenwood法](calc/kkr-kubo)
 - [グリーン関数とKKR法](calc/kkr)
 - [非平衡グリーン関数（NEGF）と量子輸送](calc/negf)
@@ -179,7 +179,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <summary id="マイクロ磁気学">マイクロ磁気学</summary>
 
 - [LLG方程式の導出とスピンダイナミクス](calc/llg-derivation)
-- [LLG方程式で追う薄膜の磁化反転](calc/llg)
+- [LLG方程式と磁性薄膜の磁化反転](calc/llg)
 - [LLGの反磁界とヒステリシス曲線のサロゲートモデル](calc/llg-surrogate)
 - [反磁界（長距離相互作用）の数値解法](calc/demag-calc)
 - [有限要素法によるマイクロ磁気計算の設計](calc/fem-llg)
@@ -220,7 +220,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [AkaiKKRによる不規則系電子状態計算](calc/akaikkr)
 - [SPR-KKRによる磁性計算](calc/sprkkr)
 - [JuKKRによる局所電子状態計算](calc/jukkr)
-- [FEFF10の導入からXAFS計算まで](calc/feff10)
+- [FEFF10の導入とXAFS計算](calc/feff10)
 - [AiiDA-KKRを活用したハイスループット計算](calc/aiida-kkr)
 - [TOMBOによる全電子混合基底法](calc/tombo)
 - [VASP計算による磁気ダンピング定数](calc/damping-vasp)
@@ -272,7 +272,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [モンテカルロ法の基礎](calc/mc)
 - [モンテカルロ法の数値解法](calc/mc-calc)
 - [マルコフ連鎖モンテカルロ（MCMC）法](calc/mcmc)
-- [モンテカルロ法で求める磁気転移温度](calc/mc-mag)
+- [磁気相転移のモンテカルロ計算](calc/mc-mag)
 - [クラスター展開モデル](calc/mc-cluster)
 - [リバースモンテカルロ (RMC) 法](calc/mc-reverse)
 - [キネティックモンテカルロ（KMC）法](calc/mc-kinetic)
@@ -386,8 +386,8 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="構造・化学状態解析">構造・化学状態解析</summary>
 
-- [X線回折（XRD）のピークは何を示すか](exp/xrd)
-- [実測データで学ぶリートベルト解析](exp/xrd-rietveld)
+- [X線回折（XRD）の原理と測定法](exp/xrd)
+- [粉末回折データのリートベルト解析](exp/xrd-rietveld)
 - [X線光電子分光法（XPS）](exp/xps)
 - [電子後方散乱回折法（EBSD）](exp/ebsd)
 - [透過型電子顕微鏡（TEM）](exp/tem)
@@ -405,7 +405,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 - [放射光による構造解析](exp/sr-structure)
 - [放射光によるダイナミクス解析](exp/sr-dynamics)
 - [アモルファスの構造・物性解析](exp/sr-amorphous)
-- [Clebsch–Gordan係数で読み解くXMCD](exp/clebsch-gordan)
+- [XMCDの選択則とClebsch–Gordan係数](exp/clebsch-gordan)
 - [磁気円二色性（MCD）と磁気直線二色性（MLD）](exp/sr-mcd-mld)
 - [完全磁気多極子基底とMCD/MLD総和則](exp/mcd-mld-dipole-sum-rule)
 
@@ -414,7 +414,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="各手法の原理">放射光分光・散乱・イメージング</summary>
 
-- [XAFSで探る局所構造と電子状態](exp/sr-xafs)
+- [XAFSの原理と局所構造解析](exp/sr-xafs)
 - [X線発光分光（XES）](exp/sr-xes)
 - [X線異常散乱（AXS）](exp/sr-axs)
 - [光電子ホログラフィー（PEH）](exp/sr-peh)

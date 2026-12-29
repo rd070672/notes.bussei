@@ -244,7 +244,6 @@ $$
   https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv_press0929_04web_photonic.pdf
 - （プレスリリース例）KDDI総合研究所：フォトニック結晶レーザーと周期構造の説明（ニュースリリース）  
   https://www.kddi-research.jp/newsrelease/2025/112602.html
-- Magnetic translation group と一般化ブロッホ条件に関する例（Hofstadter 模型・磁気ブリルアンゾーンの入門）（PDF, Universität Stuttgart）  
-  https://www.itp3.uni-stuttgart.de/teaching/archive/ss21/tpm21/exercises/tpm_ss21_problemset_03.pdf
+- [HofstadterTools, The Hofstadter model](https://hofstadter.tools/theory/model.html)。磁束と磁気単位胞の関係、磁気ブリルアンゾーンの取り方。
 - APPENDIX: Magnetic translation group and generalized Bloch theorem（Phys. Rev. B 87, 235429 (2013)）  
   https://link.aps.org/doi/10.1103/PhysRevB.87.235429

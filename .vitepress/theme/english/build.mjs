@@ -116,9 +116,9 @@ function englishHTML(html,translate,originals,url,canonical,glossary) {
    if(a.id==='app')s=s.replace('id="app"','id="app" data-allow-mismatch')
    if(tag==='img'&&/^\/assets\/[^/]+\.svg$/.test(a.src))s=s.replace('src="'+a.src+'"','src="/en'+a.src+'"')
    if(tag==='a'&&a.href&&!a.hreflang&&!('download' in a)){
-     const link=localizeLink(a.href)
-     if(link===a.href&&/^(?:\/|https:\/\/)/.test(link)&&!hasEnglish(new URL(link,canonical)))s=s.replace('<a ','<a data-japanese="true" ')
-     if(link!==a.href)s=s.replace('href="'+a.href+'"','href="'+link+'"')
+     const link=localizeLink(a.href,url)
+     if(/^(?:\/(?!\/)|https:\/\/)/.test(link)&&!hasEnglish(new URL(link,canonical)))s=s.replace('<a ','<a data-japanese="true" ')
+     if(link!==a.href)s=s.replace('href="'+a.href+'"',()=> 'href="'+link+'"')
    }
    if(tag==='a'&&a.hreflang==='en')s=s.replace('href="'+a.href+'"','href="'+url+'"').replace('hreflang="en"','hreflang="ja"').replace('aria-label="English"','aria-label="日本語"')
    if(tag==='meta'&&a.property==='og:url')s=s.replace('content="'+a.content+'"','content="'+canonical+'"')

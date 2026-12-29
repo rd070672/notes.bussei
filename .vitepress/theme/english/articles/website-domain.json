@@ -1,5 +1,5 @@
 {
-  "ムームードメインで取得した独自ドメインをGitHub Pagesに接続し、HTTPSで記事を公開する。DNSの設定からGoogle Search Consoleの所有権確認まで、入力例を示す。": "Connect a domain registered through Muumuu Domain to GitHub Pages, enable HTTPS and verify ownership in Google Search Console. The examples show what to enter in each DNS record.",
+  "ムームードメインで取得した独自ドメインをGitHub Pagesに接続し、HTTPSで記事を公開する。DNSの設定からGoogle Search Consoleの所有権確認まで、入力例を示す。": "A custom domain lets readers reach a GitHub Pages site at an address you choose. This guide uses Muumuu Domain to show which DNS records to add, how to enable HTTPS and how to verify ownership in Google Search Console.",
   "ムームードメイン [ドメインのお申し込み手順]": "Muumuu Domain, [Registering a domain].",
   "ムームードメイン [ムームーDNSカスタム設定]": "Muumuu Domain, [Custom DNS settings].",
   "GitHub Docs [GitHub Pagesサイトのカスタムドメインの管理]": "GitHub Docs, [Custom domains and GitHub Pages].",
@@ -83,7 +83,7 @@
   "最終URL": "Final URL",
   "最終HTTPステータス": "Final HTTP status",
   "DNSが決めるのは接続先であり、ブラウザのアドレス欄を ~ なしのURLに変えるのはウェブサーバーからの転送である。したがって、DNSの値とブラウザの最終URLは別々に調べる。": "DNS tells the browser where to connect. A redirect from the web server changes the address in the browser to the URL without ~. Check the DNS response and the final URL separately.",
-  "HTTPSでトップページを開けても、画像やCSSだけが読み込めないことがある。ブラウザの開発者ツールで、取得に失敗したファイルのURLに移行前のリポジトリ名が残っていないかを調べる。": "Even when the home page opens over HTTPS, images or stylesheets may fail to load. In the browser’s developer tools, check whether any failed requests still include the old repository name in the URL.",
+  "HTTPSでトップページを開けても、画像やCSSだけが読み込めないことがある。ブラウザの開発者ツールで、取得に失敗したファイルのURLに移行前のリポジトリ名が残っていないかを調べる。": "An HTTPS page can load even when some images or stylesheets are missing. Open the network panel in your browser’s developer tools and check whether failed requests still point to the old repository path.",
   "この例では独自ドメインの直下に公開するため、~ で ~、サイトマップには ~ を指定した。": "This site lives at the root of its custom domain. In ~, we set ~ and configured the sitemap with ~.",
   "変更後は、トップページから記事に移動し、その記事を再読み込みする。画像も表示されれば、記事のURLを直接開いた読者にも同じ内容が届く。": "After the change, follow a link from the home page to an article, then reload the article. Check that the images still appear. This tests what readers will see when they open the article URL directly.",
   "Search Consoleでドメインを登録すると、GitHubでの確認とは別のTXTレコードが発行される。先に設定した行を残し、Google用の行を追加する。": "Adding a domain to Search Console generates a separate TXT record for Google. Keep the GitHub record and add a new row for Google.",
@@ -120,7 +120,7 @@
   "発行された値が途中で切れていないか、別の名前に登録していないか": "Is the value complete and stored under the correct name?",
   "引き継ぎの際は、ドメインの更新期限、使用中のネームサーバー、GitHub Pagesの公開元を一緒に記録する。確認用のTXTレコードには用途を控えておくと、後から別のサービスを追加するときにも残すべき行を判別できる。": "When handing over the site, document the renewal deadline, active name servers and GitHub Pages publishing source together. Record the purpose of each verification TXT record so the next maintainer knows which records to keep when adding a service.",
   "WindowsのPowerShellでは ~ でレコードの種類を指定できる。以下のコマンドではドメイン名を例示用の名前に置き換えた。自分の設定を確認する際は、ルートと ~ の両方を管理中の名前に置き換える。": "In Windows PowerShell, ~ lets you specify a DNS record type. The commands below use example domain names. Substitute the names you manage for both the apex domain and the ~ host.",
-  "今回の設定時に調べたドメインでは、NSの応答は ~ と ~ であった。この二つは当時の設定で使われていたネームサーバーであり、上の例示用ドメインに問い合わせた結果ではない。": "The NS lookup for the domain used in this setup returned ~ and ~. These were the name servers in use at the time. The example domain in the commands above will give its own results.",
+  "今回の設定時に調べたドメインでは、NSの応答は ~ と ~ であった。この二つは当時の設定で使われていたネームサーバーであり、上の例示用ドメインに問い合わせた結果ではない。": "When we queried the NS records for our domain, the name servers were ~ and ~. Your results will depend on the domain you query and its current DNS configuration.",
   "次に、ルートのAレコードは第6節の4件がそろっているかを調べる。応答の順序は問わない。~ のCNAMEでは参照先のホスト名を読む。~ の末尾のピリオドは完全なドメイン名を表す。": "Next, check that the apex A records include all four addresses in Section 6, in any order. For the ~ CNAME, inspect the target host name. The final dot in ~ marks a fully qualified domain name.",
   "名前解決が正しくても、HTTPSの証明書が準備中であったり、公開先に目的のファイルがなかったりすることがある。名前解決、証明書、配信されたページの順に調べると、どこまで設定が反映されたかを判断できる。": "DNS may resolve correctly while a certificate is still pending or a file is missing from the published site. Check name resolution, the certificate and the served page in that order to locate the first point of failure."
 }

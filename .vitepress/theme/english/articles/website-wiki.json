@@ -1,5 +1,5 @@
 {
-  "前任者から冷却実験のCSVを受け取ったとき、列名が ~ だけでは、試料の表面温度と室温のどちらを記録したのか、単位は何かが分からない。ここでは測定条件と列の意味を記した手順書を一つ作り、VitePressで目次と検索を付け、GitHub Pagesで公開して次の担当者が更新できるところまでを扱う。": "A CSV column labeled ~ tells the next researcher neither which temperature was recorded nor which units were used. We will document a cooling experiment, add navigation and search in VitePress, and publish a lab wiki on GitHub Pages that the next researcher can maintain.",
+  "前任者から冷却実験のCSVを受け取ったとき、列名が ~ だけでは、試料の表面温度と室温のどちらを記録したのか、単位は何かが分からない。ここでは測定条件と列の意味を記した手順書を一つ作り、VitePressで目次と検索を付け、GitHub Pagesで公開して次の担当者が更新できるところまでを扱う。": "A column labeled ~ in a CSV file leaves two questions unanswered. Which temperature did the experiment record, and in what units? We use a cooling experiment to illustrate how to document a dataset, add navigation and search in VitePress, and publish a lab wiki on GitHub Pages.",
   "VitePress [はじめに]": "VitePress, [Getting started].",
   "VitePress [VitePressサイトをデプロイする]": "VitePress, [Deploying a site].",
   "GitHub Docs [GitHub Pagesでのカスタムワークフローの使用]": "GitHub Docs, [GitHub Pages].",
@@ -12,7 +12,7 @@
   "VitePress [アセットの取り扱い]": "VitePress, [Asset handling].",
   "GitHub Docs [GitHub Pagesサイトの公開元の設定]": "GitHub Docs, [GitHub Pages].",
   "冷却曲線を初めて描く学生が知りたいのは、どの列を横軸と縦軸に使うか、単位は何か、どの条件で測定したかである。この情報が装置の取扱説明書、先輩の解析ノート、引き継ぎのメールに分かれていると、同じ形式のファイルを受け取るたびに調べ直すことになる。": "Students plotting their first cooling curve need to know which columns to use for each axis, what units the data use and how the measurements were made. If those details are scattered across an instrument manual, a former student’s analysis notebook and a handover email, every new reader has to piece them together again.",
-  "そこで、次に同じデータを受け取った人が、検索から一つのページにたどり着き、グラフの軸を決められるようにする。本稿で作るのは、次の三つを備えた小さなWikiである。": "The goal is for the next person who receives a similar file to find one page in a search and identify both axes. We will build a small wiki with three features.",
+  "そこで、次に同じデータを受け取った人が、検索から一つのページにたどり着き、グラフの軸を決められるようにする。本稿で作るのは、次の三つを備えた小さなWikiである。": "A researcher working with a similar file should be able to identify both axes from a single search result. The wiki needs three features to make this possible.",
   "読者がしたいこと": "Reader’s task",
   "用意するもの": "Feature",
   "動作の確かめ方": "How to test it",
@@ -108,6 +108,6 @@
   "~ に入ったコミットと、直近で公開に成功したコミットが同じか": "Does the commit on ~ match the most recent successful deployment?",
   "引き継ぎの際は、次の担当者に ~ という列名だけを渡してみる。手順書にたどり着き、冷却開始から60秒間の温度低下を25 ℃と読み取れれば、検索、説明表、配布データが一つの教材として機能している。": "When handing over the wiki, give the next maintainer only the column name ~. If they can find the instructions and determine that the temperature fell by 25 °C in the first 60 seconds, the search index, column definitions and practice file work together as a teaching resource.",
   "第3節では、冷却実験の手順書の題名をトップページとサイドバーの両方に書いた。片方だけ改題すると、同じURLに異なる名前で案内することになる。Notes では[トップページの分野別目次]からサイドバーを自動生成し、両方の表示に同じ記事名を使っている。": "In Section 3 we entered the title of the cooling experiment twice, on the home page and in the sidebar. Updating just one entry would give the same URL two names. Notes generates the sidebar from the [subject index on the home page] so that both use the same title.",
-  "手順書を引き継ぐ際は、練習用CSVがどの経路を通って読者に届くかをたどるとよい。第3節の構成では、原稿の ~ はHTMLに変換される。これに対して ~ 以下の ~ はファイルのまま出力先にコピーされる。": "When handing over the tutorial, trace the sample CSV from its source to the reader. In the layout in Section 3, VitePress converts ~ to HTML. It copies ~ assets such as ~ to the output directory without converting them.",
+  "手順書を引き継ぐ際は、練習用CSVがどの経路を通って読者に届くかをたどるとよい。第3節の構成では、原稿の ~ はHTMLに変換される。これに対して ~ 以下の ~ はファイルのまま出力先にコピーされる。": "Before handing the wiki over to a new maintainer, check how the sample CSV reaches the reader. In the project layout in Section 3, VitePress converts ~ to HTML. It copies the contents of ~, including ~, to the output directory unchanged.",
   "例えば、手順書の本文だけが更新され、CSVの列名が古いままだったとする。まず生成先のCSVを開き、次に公開ページのリンクから同じファイルを取得する。生成先ですでに古ければ原稿側の配置を、生成先だけが新しければ配信した版とリンク先を調べる。": "Suppose the tutorial shows new column names but the downloaded CSV still uses the old ones. Open the built CSV, then retrieve it through the published link. If the built file is stale, check the source layout. If only the published copy is stale, check the deployed revision and the link target."
 }

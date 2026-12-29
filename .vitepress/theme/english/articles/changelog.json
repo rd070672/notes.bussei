@@ -1,4 +1,11 @@
 {
+  "[リートベルト解析]に相同定、精密化条件、圧力標準を含む放射光測定の例を統合。実測5例を記事から開けるようにした。": "The [Rietveld refinement guide] now covers phase identification, refinement settings and synchrotron measurements with a pressure standard. Open any of the five experimental datasets directly from the article.",
+  "[XAFS]に試料量と透過率、[FEFF10]に経路の再合成、[選択則とClebsch–Gordan係数]に偏光別の計算例を集約。": "The [XAFS guide] covers sample mass and transmission. The [FEFF10 guide] explains how to combine scattering paths, and the [article on selection rules and Clebsch–Gordan coefficients] compares absorption for different polarizations.",
+  "[磁性体のモンテカルロ計算]に磁化率と振幅の揺らぎの違い、格子サイズを変えて転移温度を求める手順を追加。": "The [Monte Carlo guide to magnetic phase transitions] distinguishes magnetic susceptibility from fluctuations in the magnitude of the magnetization. It also shows how to estimate the transition temperature by varying the lattice size.",
+  "[マイクロ磁化計算]に磁壁幅と平均磁化、[異常ホール効果]に反交差と熱電応答の演習を追加。": "New exercises cover domain wall width and average magnetization in [micromagnetics], and avoided crossings and thermoelectric transport in the [anomalous Hall effect] article.",
+  "[材料計算ツールと手元のPython環境を連携する]を追加。OVITO、abTEM、DPA、Wannier90の実行手順と出力の確認方法を解説。": "A new [guide to using the simulation tools with a local Python environment] explains how to run OVITO, abTEM, DPA and Wannier90 and check their output.",
+  "[X線回折の基礎]にJARVISの計算構造を使って2H-MoS₂の反射を確認する例を追加。": "The [X-ray diffraction guide] now uses a crystal structure from JARVIS to identify reflections from 2H-MoS₂.",
+  "[FEFF10の導入とXAFSスペクトルの計算]を追加。OS別の起動方法、計算ツールとの接続、構造の転送と解析手順を解説。": "The new [FEFF10 guide] covers setup on Windows, macOS and Linux, connection to the browser, structure import and XAFS analysis.",
   "[リートベルト解析]を改訂。粉末X線回折の実測データを例に、結晶構造から回折図を計算する方法と差曲線の読み方を解説。": "Revised [Rietveld Refinement]. Measured powder X-ray diffraction data illustrate how to calculate a pattern from a crystal structure and interpret the difference curve.",
   "解説記事を [Notes]、計算ツールを [Tools] で公開しています。": "Find the articles in [Notes] and the calculators in [Tools].",
   "[MASAMUNE-弐の使い方]を改訂。体積とエネルギーの集計を例に、PBSへの投入から検算までの手順と、CPU・GPUの選び方、ノード時間の見積もりを追加。": "Updated the [MASAMUNE-II guide]. A worked example shows how to submit a PBS job, check the volume and energy totals, choose between CPUs and GPUs and estimate node hours.",

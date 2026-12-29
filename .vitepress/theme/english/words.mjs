@@ -79,7 +79,27 @@ function hasEnglish(url){
  const list=articleLists[url.origin]
  return !list||!/^\/(?:focus|topic|calc|sys|data|elem|lab|exp|other)\//.test(url.pathname)||list.includes(url.pathname.replace(/\/$/,''))
 }
-function localizeLink(href){
+// Resolve links against the original article before selecting a language.
+// Otherwise e.g. ./md on /en/calc/aimd would point to a missing English page.
+function sourceLink(href,page){
+ if(!href)return href
+ if(/^\.\.?\//.test(href)&&currentOrigin&&page){
+   const base=page.replace(/^\/en\//,'/')
+   const url=new URL(href,new URL(base,currentOrigin))
+   if(url.origin===currentOrigin&&/^\/(?:calc|data|exp|sys|lab|elem|other)\//.test(url.pathname)&&!/\.[^/]+$/.test(url.pathname))
+     return url.pathname+url.search+url.hash
+ }
+ // Only switch documentation sites with known English equivalents.
+ if(/^https:\/\/(?:docs\.github\.com|nodejs\.org)\/ja(?:\/|$)/.test(href))return href.replace('/ja','/en')
+ if(href.startsWith('https://developer.mozilla.org/ja/'))return href.replace('/ja/','/en-US/')
+ if(href.startsWith('https://vitepress.dev/ja/'))return href.replace('/ja/','/')
+ if(/^https:\/\/(?:support|developers)\.google\.com\//.test(href))return href.replace(/([?&])hl=ja(?=&|#|$)/,'$1hl=en')
+ if(href.startsWith('https://www.jstage.jst.go.jp/article/'))return href.replace('/-char/ja/','/-char/en/')
+ return href
+}
+
+function localizeLink(href,page){
+ href=sourceLink(href,page)
  if(!href||!/^\/(?!\/)|^https:\/\/(?:(?:notes|review|tools|ai|llm|jobs|statics)\.)?bussei\.jp(?:\/|$)/i.test(href))return href
  const url=new URL(href,currentOrigin||'https://bussei.jp')
  if(!hasEnglish(url))return href
