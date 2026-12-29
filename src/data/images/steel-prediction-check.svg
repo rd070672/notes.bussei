@@ -69,7 +69,7 @@ circle{fill:var(--dot);opacity:.74}
 <circle cx="112.77" cy="348.67" r="4.6"/>
 <circle cx="124.34" cy="371.61" r="4.6"/>
 <path d="M117.74 302.84l8 0 -8 -8 -8 8 8 8 8 -8Z" fill="var(--highlight)"/>
-<path d="M118 289V351" stroke="var(--highlight)" stroke-width="2"/>
+<path d="M117.74 302.84V386.26" stroke="var(--highlight)" stroke-dasharray="4 3" stroke-width="2"/>
 <text x="92" y="271" text-anchor="start" class="mark">行128</text>
 <circle cx="226.22" cy="262.74" r="4.6"/>
 <circle cx="308.06" cy="208.9" r="4.6"/>
