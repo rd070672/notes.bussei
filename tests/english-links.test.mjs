@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import {readFileSync} from 'node:fs'
 import {editBlocks} from '../.vitepress/theme/english/build.mjs'
 import articles from '../.vitepress/theme/english/articles.mjs'
 import {configureArticles, hasEnglish, localizeLink, makeEnglish} from '../.vitepress/theme/english/words.mjs'
@@ -62,4 +63,17 @@ test('Saved articles use the English title for both the link and the remove acti
   assert.equal(translate('1件　登録が新しい順'), '1 favorite · Most recently saved first')
   assert.equal(translate('2件　登録が新しい順'), '2 favorites · Most recently saved first')
   assert.equal(translate('2位'), '#2')
+})
+
+test('Latest Notes uses one label and preserves counts when filtering by topic', () => {
+  const labels = JSON.parse(readFileSync(new URL('../.vitepress/theme/english/labels.json', import.meta.url), 'utf8'))
+  const translate = makeEnglish(labels)
+  assert.equal(translate('新着記事'), 'Latest Notes')
+  assert.equal(translate('最新記事'), 'Latest Notes')
+  assert.equal(translate('最新記事をカテゴリで絞り込む'), 'Filter latest notes by topic')
+  assert.equal(translate('理論・計算　18 / 30 件を表示'), 'Theory and Computation · Showing 18 of 30 notes')
+  assert.equal(translate('データサイエンスで絞り込む'), 'Filter by Data Science')
+  assert.equal(translate('研究室運営の目次を見る'), 'Browse Lab Management')
+  assert.equal(localizeLink('/calc/feff10', '/en/'), '/en/calc/feff10')
+  assert.equal(localizeLink('/calc/md', '/en/'), '/calc/md')
 })

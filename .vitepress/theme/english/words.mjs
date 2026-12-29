@@ -12,6 +12,9 @@ function makeEnglish(dict,missing=()=>{},found=()=>{}){
    if(!japanese.test(key))return key==='Favorite'?'Favorites':key
    if(key.startsWith('/ '))return '/ '+translate(key.slice(2))
    let m
+   if(m=key.match(/^(.+?)\s+(\d+)\s*\/\s*(\d+)\s*件を表示$/))return translate(m[1])+' · Showing '+m[2]+' of '+m[3]+' notes'
+   if((m=key.match(/^(.+)で絞り込む$/))&&Object.hasOwn(dict,m[1]))return 'Filter by '+translate(m[1])
+   if(m=key.match(/^(.+)の目次を見る$/))return 'Browse '+translate(m[1])
    if(m=key.match(/^([\d,]+)件\s*登録が新しい順$/))return m[1]+(m[1]==='1'?' favorite':' favorites')+' · Most recently saved first'
    if(m=key.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})\s*登録$/))return 'Saved '+translate(m[1]+'年'+m[2]+'月'+m[3]+'日')
    if(m=key.match(/^(.+)をお気に入りから外す$/))return 'Remove “'+translate(m[1])+'” from favorites'
