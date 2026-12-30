@@ -5,6 +5,11 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  calc/feff10: "2026-12-31"
+  calc/bloch: "2026-12-31"
+  data/nn: "2026-12-31"
+  data/bayes: "2026-12-31"
+  exp/sr-xafs: "2026-12-31"
   elem/1-h: "2026-12-30"
   elem/2-he: "2026-12-30"
   elem/3-li: "2026-12-30"
@@ -30,11 +35,6 @@ recent:
   elem/34-se: "2026-12-30"
   elem/40-zr: "2026-12-30"
   elem/41-nb: "2026-12-30"
-  elem/42-mo: "2026-12-30"
-  elem/46-pd: "2026-12-30"
-  elem/47-ag: "2026-12-30"
-  elem/51-sb: "2026-12-30"
-  elem/52-te: "2026-12-30"
 
 hero:
   text: "Bussei Notes"

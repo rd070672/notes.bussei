@@ -6,6 +6,7 @@ import DefaultTheme from 'vitepress/theme'
 import ArticleFavorite from './components/ArticleFavorite.vue'
 import PageScroll from './components/PageScroll.vue'
 import ArticleFooter from './components/ArticleFooter.vue'
+import BookTip from './components/BookTip.vue'
 import RelatedReading from './components/RelatedReading.vue'
 import './style.css'
 
@@ -29,6 +30,7 @@ export default {
   },
   enhanceApp({ app }) {
     app.component('ArticleFavorite', ArticleFavorite)
+    app.component('BookTip', BookTip)
     app.component('RelatedReading', RelatedReading)
   },
   Layout: () => h(DefaultTheme.Layout, null, {

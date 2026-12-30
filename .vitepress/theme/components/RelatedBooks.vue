@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
+import { bookUrl, disclosure } from '../books'
 
 type Book = {
   asin: string
@@ -9,18 +10,18 @@ type Book = {
   cover?: string
   credit?: string
 }
-const { frontmatter } = useData()
+const { frontmatter, page } = useData()
 const books = computed<Book[]>(() => frontmatter.value.relatedBooks ?? [])
-const trackingId = 'bussei-22'
 </script>
 
 <template>
-  <section v-if="books.length" class="related-books" aria-labelledby="related-books-title">
+  <section v-if="books.length && !page.relativePath.startsWith('en/')" class="related-books" aria-labelledby="related-books-title">
     <h2 id="related-books-title">関連書籍 <span>広告</span></h2>
+    <p class="credit">{{ disclosure }}</p>
     <ul>
       <li v-for="book in books" :key="book.asin">
         <a
-          :href="`https://www.amazon.co.jp/dp/${book.asin}/ref=nosim?tag=${trackingId}`"
+          :href="bookUrl(book.asin)"
           :aria-label="`${book.title}${book.edition ?? ''}をAmazonで見る`"
           target="_blank" rel="sponsored noopener"
         >

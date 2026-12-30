@@ -246,6 +246,8 @@ FEFF10では吸収原子の周囲にクラスターを作り、電荷密度と�
 
 </details>
 
+<BookTip asin="406540486X" title="日本XAFS研究会 編『XAFSの基礎と応用』第2版" />
+
 <details id="exafs">
 <summary>経路の長さ、散乱振幅、熱振動</summary>
 

@@ -223,6 +223,9 @@ export function withEnglish(config){
    }
  }
  function render(html,file,ctx){
+   // English pages reuse Japanese SSR output. Match the two book components' v-if placeholders.
+   html=html.replace(/<aside class="book-tip"[^>]*>[\s\S]*?<\/aside>/g,'<!---->')
+            .replace(/<section class="related-books"[^>]*>[\s\S]*?<\/section>/g,'<!---->')
    const output=ctx.siteConfig.outDir
    const url='/'+ctx.page.replace(/(^|\/)index\.md$/,'$1').replace(/\.md$/,'')
    const en='/en'+url,canonical=origin+en

@@ -35,7 +35,7 @@ Google 以外の配信事業者については、[Google が認定する広告�
 
 ## Amazon アソシエイト
 
-Amazonのアソシエイトとして、Notes | Bussei.jp は適格販売により収入を得ています。記事末尾の「関連書籍」で広告と表示したリンクには、紹介元を識別するための ID が含まれます。リンクを開いた後の情報の取り扱いについては、[Amazon.co.jp のプライバシー規約](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010)をご覧ください。
+Amazonのアソシエイトとして、Bussei.jpは適格販売により収入を得ています。記事内や末尾の書籍紹介で「広告」と表示したAmazonへのリンクには、紹介元を識別するための ID が含まれます。リンクを開いた後の情報の取り扱いについては、[Amazon.co.jp のプライバシー規約](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010)をご覧ください。
 
 ## お気に入りといいね数の集計
 
