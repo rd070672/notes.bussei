@@ -6,6 +6,7 @@ import DefaultTheme from 'vitepress/theme'
 import ArticleFavorite from './components/ArticleFavorite.vue'
 import PageScroll from './components/PageScroll.vue'
 import ArticleFooter from './components/ArticleFooter.vue'
+import AssociateDisclosure from './components/AssociateDisclosure.vue'
 import BookTip from './components/BookTip.vue'
 import RelatedReading from './components/RelatedReading.vue'
 import './style.css'
@@ -39,7 +40,7 @@ export default {
       'doc-before': () => h(Bussei, {area:'trail'}),
       'doc-after': () => h(Bussei, {area:'related'}),
       'page-bottom': () => h(Bussei, {area:'related'}),
-    'layout-bottom': () => [h(Bussei, {area:'footer'}), h(PageScroll)],
+    'layout-bottom': () => [h(AssociateDisclosure), h(Bussei, {area:'footer'}), h(PageScroll)],
     'doc-footer-before': () => h(ArticleFooter)
   })
 } satisfies Theme

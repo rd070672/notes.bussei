@@ -82,6 +82,10 @@ export default defineConfig(withEnglish({
       md.core.ruler.after('block', 'article-favorite', state => {
         const article = articleForPath(state.env.relativePath ?? '')
         if (!article) return
+        // Record only live book components, never examples in fenced code.
+        if (state.tokens.some(t => t.type !== 'fence' && t.type !== 'code_block' && /^<BookTip\s/m.test(t.content))) {
+          state.env.frontmatter.hasBookTip = true
+        }
         moveReferences(state)
         const heading = state.tokens.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')
         const button = new state.Token('html_block', '', 0)

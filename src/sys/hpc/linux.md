@@ -218,6 +218,9 @@ command > out.txt 2>&1 # stderrをstdoutへ合流
 ```
 A | B | C
 ```
+
+<BookTip asin="4815624313" title="三宅英明・大角祐介『新しいLinuxの教科書』第2版" />
+
 ## 7. プロセスとジョブ制御：実行の単位を理解する
 
 ### 7.1 プロセス・PID・親子関係
