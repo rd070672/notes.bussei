@@ -114,7 +114,7 @@ function sourceLink(href,page){
 
 function localizeLink(href,page){
  href=sourceLink(href,page)
- if(!href||!/^\/(?!\/)|^https:\/\/(?:(?:notes|review|tools|ai|llm|jobs|statics)\.)?bussei\.jp(?:\/|$)/i.test(href))return href
+ if(!href||!/^\/(?!\/)|^https:\/\/(?:(?:notes|review|tools|ai|llm|jobs|statics|features)\.)?bussei\.jp(?:\/|$)/i.test(href))return href
  const url=new URL(href,currentOrigin||'https://bussei.jp')
  if(!hasEnglish(url))return href
  if(/^\/(?:en|images|assets|thermo|downloads|figures)(\/|$)|\.[a-z0-9]{1,8}$/i.test(url.pathname))return href
