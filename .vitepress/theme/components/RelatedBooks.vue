@@ -29,7 +29,7 @@ function checkCover(image: unknown) {
        class="volume" target="_blank" rel="sponsored noopener"
        :aria-label="`Amazonで見る（広告） ${label(book)}`">
       <img :ref="checkCover" :src="book.cover ? withBase(book.cover) : bookCoverUrl(book.asin)"
-           width="62" height="88" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           width="93" height="132" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
            @load="checkCover($event.target)" @error="checkCover($event.target)">
       <div class="details">
         <div v-if="books.length === 1" class="heading">関連書籍</div>
@@ -69,8 +69,8 @@ function checkCover(image: unknown) {
 .volume + .volume { margin-top: 14px; }
 .volume img {
   flex: none;
-  width: 62px;
-  height: 88px;
+  width: 93px;
+  height: 132px;
   object-fit: contain;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 16%));
 }
@@ -81,7 +81,7 @@ function checkCover(image: unknown) {
 @media (max-width: 480px) {
   .book-tip { padding-left: 10px; }
   .book-tip a.volume { gap: 10px; }
-  .volume img { width: 50px; height: 71px; }
+  .volume img { width: 75px; height: 107px; }
 }
 .ad {
   padding: 1px 6px;
