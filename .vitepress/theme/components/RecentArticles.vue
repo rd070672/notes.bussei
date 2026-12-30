@@ -30,7 +30,18 @@ function openRecent(event: MouseEvent) {
     if (recent.value) recent.value.open = true
   }
 }
-onMounted(() => document.addEventListener('click', openRecent, true))
+onMounted(() => {
+  document.addEventListener('click', openRecent, true)
+  // 記事のパンくずから戻ったときは、該当する小分類を開いておく。
+  if (location.hash) {
+    for (const summary of document.querySelectorAll('.topic-grid summary[id]')) {
+      if ('#' + encodeURIComponent(summary.id) !== location.hash) continue
+      const details = summary.closest('details')
+      if (details) details.open = true
+      break
+    }
+  }
+})
 onUnmounted(() => document.removeEventListener('click', openRecent, true))
 </script>
 

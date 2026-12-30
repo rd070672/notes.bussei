@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData } from 'vitepress'
-import { bookUrl } from '../books'
+import { useData, withBase } from 'vitepress'
+import { bookCoverUrl, bookUrl } from '../books'
 
-type Book = { asin: string, title: string, edition?: string, credit?: string }
+type Book = { asin: string, title: string, edition?: string, credit?: string, cover?: string }
 const props = defineProps<{ item?: Book }>()
 const { frontmatter, page } = useData()
 const books = computed<Book[]>(() => props.item ? [props.item] : frontmatter.value.relatedBooks ?? [])
@@ -13,19 +13,33 @@ function label(book: Book) {
   const title = author ? `${author}『${book.title}』` : book.title
   return title + (book.edition ?? '')
 }
+
+// Also check images that finished loading before hydration.
+function checkCover(image: unknown) {
+  if (image instanceof HTMLImageElement && image.complete) {
+    image.hidden = image.naturalWidth <= 1 || image.naturalHeight <= 1
+  }
+}
 </script>
 
 <template>
   <aside v-if="books.length && !page.relativePath.startsWith('en/')" class="book-tip">
-    <div class="heading">関連書籍</div>
-    <div v-for="book in books" :key="book.asin" class="volume">
-      <div>{{ label(book) }}</div>
-      <div class="book-action">
-        <a :href="bookUrl(book.asin)" target="_blank" rel="sponsored noopener"
-           :aria-label="`Amazonで見る（広告） ${label(book)}`">Amazonで見る <span aria-hidden="true">↗</span></a>
-        <span class="ad">広告</span>
+    <div v-if="books.length > 1" class="heading">関連書籍</div>
+    <a v-for="book in books" :key="book.asin" :href="bookUrl(book.asin)"
+       class="volume" target="_blank" rel="sponsored noopener"
+       :aria-label="`Amazonで見る（広告） ${label(book)}`">
+      <img :ref="checkCover" :src="book.cover ? withBase(book.cover) : bookCoverUrl(book.asin)"
+           width="62" height="88" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           @load="checkCover($event.target)" @error="checkCover($event.target)">
+      <div class="details">
+        <div v-if="books.length === 1" class="heading">関連書籍</div>
+        <div>{{ label(book) }}</div>
+        <div class="book-action">
+          <span class="amazon">Amazonで見る <span aria-hidden="true">↗</span></span>
+          <span class="ad">広告</span>
+        </div>
       </div>
-    </div>
+    </a>
   </aside>
 </template>
 
@@ -40,15 +54,35 @@ function label(book: Book) {
   overflow-wrap: anywhere;
 }
 .heading { font-weight: 600; }
-.volume + .volume { margin-top: 10px; }
-.book-action { display: flex; align-items: center; gap: 8px; }
-.book-action a {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
+.book-tip > .heading { margin-bottom: 8px; }
+.book-tip a.volume {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+  font-weight: 400;
   text-decoration: none;
 }
-.book-action a:hover, .book-action a:focus-visible { text-decoration: underline; }
-.book-action a::after { display: none; }
+.book-tip a.volume::after, .volume img[hidden] { display: none; }
+.volume + .volume { margin-top: 14px; }
+.volume img {
+  flex: none;
+  width: 62px;
+  height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 16%));
+}
+.details { min-width: 0; }
+.book-action { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; }
+.amazon { color: var(--vp-c-brand-1); font-weight: 500; white-space: nowrap; }
+.volume:hover .amazon, .volume:focus-visible .amazon { text-decoration: underline; }
+@media (max-width: 480px) {
+  .book-tip { padding-left: 10px; }
+  .book-tip a.volume { gap: 10px; }
+  .volume img { width: 50px; height: 71px; }
+}
 .ad {
   padding: 1px 6px;
   border-radius: 4px;

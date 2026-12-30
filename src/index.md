@@ -5,6 +5,8 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  sys/linux: "2026-12-31"
+  sys/good-code: "2026-12-31"
   calc/berry: "2026-12-31"
   calc/fem: "2026-12-31"
   calc/thermodynamics-calc: "2026-12-31"
@@ -15,8 +17,6 @@ recent:
   exp/sampling-digital: "2026-12-31"
   exp/pvd: "2026-12-31"
   exp/xps: "2026-12-31"
-  sys/linux: "2026-12-31"
-  sys/good-code: "2026-12-31"
   calc/ab-calc: "2026-12-31"
   calc/localized-electron-magnetism: "2026-12-31"
   calc/md: "2026-12-31"
@@ -621,7 +621,7 @@ import RecentArticles from '../.vitepress/theme/components/RecentArticles.vue'
 <details>
 <summary id="サーバー・hpc管理">計算サーバー・HPC</summary>
 
-- [Linux基礎体系](sys/linux)
+- [Linuxの基礎](sys/linux)
 - [数値計算のためのCPU・GPU・TPU入門](sys/cpu-gpu-tpu)
 - [NASによるデータ管理設計](sys/nas)
 - [用途別に見るワークステーションの構成例](sys/workstations)

@@ -642,7 +642,7 @@ export default {
  "LLG方程式の導出": "Derived of the LLG equation",
  "LLG方程式の導出とスピンダイナミクス": "Deriving the Landau–Lifshitz–Gilbert equation for spin dynamics",
  "Langevin法では速度に比例する摩擦と、熱揺らぎを表すランダムな力を加える。": "The Langevin method applies friction proportional to speed and random force representing thermal fluctuations.",
- "Linux基礎体系": "Linux fundamentals",
+ "Linuxの基礎": "Linux fundamentals",
  "MAELAS による磁気弾性効果の計算": "Calculating magnetoelastic properties with MAELAS",
  "MASAMUNE-弐の使い方": "How to use MASAMUNE-II",
  "MCPの基礎と実装": "Implementing the Model Context Protocol (MCP)",

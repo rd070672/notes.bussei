@@ -29,6 +29,7 @@ export function readCatalog(file) {
   const source = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '')
   const sections = []
   const labels = new Map()
+  const parents = new Map()
   let section, category
 
   for (const line of source.split(/\r?\n/)) {
@@ -41,9 +42,9 @@ export function readCatalog(file) {
       continue
     }
     if (!section) continue
-    const summary = line.match(/^<summary(?: id="[^"]+")?>([^<]+)<\/summary>$/)
+    const summary = line.match(/^<summary(?: id="([^"]+)")?>([^<]+)<\/summary>$/)
     if (summary) {
-      category = { text: summary[1], collapsed: true, items: [] }
+      category = { text: summary[2], anchor: summary[1], collapsed: true, items: [] }
       section.items.push(category)
     }
     if (line === '</details>') category = undefined
@@ -54,6 +55,8 @@ export function readCatalog(file) {
       const parent = category ?? section
       const item = { text: label, link: '/' + id }
       labels.set(id, { ...item, field: section.text })
+      parents.set(item.link, [section, category].filter(s => s?.anchor)
+        .map(({ text, anchor }) => ({ text, link: '/#' + anchor })))
       parent.items.push(item)
     }
   }
@@ -78,6 +81,7 @@ export function readCatalog(file) {
   return {
     recent,
     articles: labels,
+    parents,
     rewrites: path => routes.get(path) ?? path,
     sources: new Map(Array.from(routes, ([path, page]) => [page.slice(0, -3), path])),
     nav: sections.map(({ text, anchor }) => ({ text, link: '/#' + anchor })),

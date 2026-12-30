@@ -115,6 +115,7 @@ export default defineConfig(withEnglish({
     } else if (article) {
       frontmatter.pageClass = 'article-page'
       frontmatter.articleLink = article.link
+      frontmatter.parents = catalog.parents.get(article.link)
       frontmatter.practice = practiceLinks(article.link)
       frontmatter.recentUpdate = recentDates.get(article.link)
       frontmatter.relatedReading = related.get(article.link.slice(1))
