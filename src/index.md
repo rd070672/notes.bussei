@@ -5,6 +5,16 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  calc/ab-calc: "2026-12-31"
+  calc/localized-electron-magnetism: "2026-12-31"
+  calc/md: "2026-12-31"
+  calc/pf: "2026-12-31"
+  calc/phase-diagram: "2026-12-31"
+  data/materials-informatics: "2026-12-31"
+  data/bo: "2026-12-31"
+  exp/vsm: "2026-12-31"
+  exp/tem: "2026-12-31"
+  exp/xrd-rietveld: "2026-12-31"
   calc/feff10: "2026-12-31"
   calc/bloch: "2026-12-31"
   data/nn: "2026-12-31"
@@ -25,16 +35,6 @@ recent:
   elem/24-cr: "2026-12-30"
   elem/25-mn: "2026-12-30"
   elem/26-fe: "2026-12-30"
-  elem/27-co: "2026-12-30"
-  elem/28-ni: "2026-12-30"
-  elem/29-cu: "2026-12-30"
-  elem/30-zn: "2026-12-30"
-  elem/31-ga: "2026-12-30"
-  elem/32-ge: "2026-12-30"
-  elem/33-as: "2026-12-30"
-  elem/34-se: "2026-12-30"
-  elem/40-zr: "2026-12-30"
-  elem/41-nb: "2026-12-30"
 
 hero:
   text: "Bussei Notes"
