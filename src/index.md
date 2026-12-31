@@ -5,12 +5,12 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  data/cnn: "2027-01-01"
   calc/berry: "2027-01-01"
   calc/thermodynamics-calc: "2027-01-01"
   sys/linux: "2027-01-01"
   sys/good-code: "2027-01-01"
   calc/fem: "2026-12-31"
-  data/cnn: "2026-12-31"
   data/importance: "2026-12-31"
   data/persistent: "2026-12-31"
   data/doe: "2026-12-31"

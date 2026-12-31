@@ -2199,5 +2199,11 @@
   "21. 流体系の状態方程式とヘルムホルツ形式": "21. Fluid equations of state and the Helmholtz formulation",
   "22. 参照状態と単位系": "22. Reference states and units",
   "23. 研究に近い形の計算手順の例": "23. Calculating phase equilibria in practice",
-  "24. まとめと展望": "24. Summary and outlook"
+  "24. まとめと展望": "24. Summary and outlook",
+  "5. ヘルムホルツ自由エネルギーとギブズ自由エネルギーの全微分 {#_5-と-の微分形}": "5. Differentials of the Helmholtz and Gibbs free energies",
+  "11. 熱容量からギブズエネルギーを求める方法 {#_11-から-を作る計算}": "11. Calculating Gibbs energy from heat capacity",
+  "その他参考文献 {#参考文献}": "Further reading",
+  "ベリー位相は、周期系の波動関数が持つゲージ構造を通じて、分極・ホール応答・軌道磁化・表面状態といった観測量を統一的に記述する概念である。": "The Berry phase links polarization, Hall transport, orbital magnetization and surface states through the gauge freedom of periodic wave functions.",
+  "一方で、熱や仕事は経路に依存する量である。": "Heat and work depend on the path taken.",
+  "したがって、計算では「経路依存の量を直接追う」よりも、状態関数を用いて終状態を決め、そこから駆動力を議論する形を取ることが多い。": "State functions therefore let us determine the final state and evaluate the driving force without tracking each step along the path."
 }
