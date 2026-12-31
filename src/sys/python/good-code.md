@@ -1,14 +1,20 @@
 # 良いコードを書くために
 
-同じ測定記録から、ある人は毎秒9カウント、別の人は毎秒10カウントという値を得た。どこで答えが分かれたのかを、式、変数名、テストの三つからたどれるように解析コードを書き直す。
+## この記事からわかること
 
-### 参考ドキュメント
+- 各回の計数率の平均と全測定時間の計数率は異なり得る。
+- 変数名に測定量と単位を記して取り違えを防ぐ。
+- 測定時間が異なるデータを使うと計算式の誤りを検出できる。
+
+## 参考ドキュメント
 
 1. [Python ドキュメント　CSV ファイルの読み書き](https://docs.python.org/ja/3/library/csv.html)
 2. [Python ドキュメント　単体テストの書き方](https://docs.python.org/ja/3/library/unittest.html)
 3. [G. Wilson ほか, Good enough practices in scientific computing, PLOS Computational Biology 13, e1005510 (2017)](https://doi.org/10.1371/journal.pcbi.1005510)
 
 ## 1. 何を平均したのか
+
+同じ測定記録から、ある人は毎秒9カウント、別の人は毎秒10カウントという値を得た。どこで答えが分かれたのかを、式、変数名、テストの三つからたどれるように解析コードを書き直す。
 
 試料Aについて、検出器が信号を記録した回数を2回に分けて測ったとする。途中で測定を止めた時間は含めず、検出器が信号を数えていた時間だけを使う。説明のために作ったデータである。
 
@@ -120,7 +126,7 @@ def read_runs(path, sample):
 
         for row in reader:
             if None in row or None in row.values() or not row["sample"].strip():
-                raise ValueError(f"{path} の {reader.line_num} 行目の列を確認してください")
+                raise ValueError(f"{path} の行番号 {reader.line_num} で列を確認してください")
             if row["sample"] != sample:
                 continue
             try:
@@ -128,7 +134,7 @@ def read_runs(path, sample):
                 counts = int(row["counts"])
             except ValueError as error:
                 raise ValueError(
-                    f"{path} の {reader.line_num} 行目を数値に変換できません"
+                    f"{path} の行番号 {reader.line_num} で数値に変換できません"
                 ) from error
             runs.append((time_s, counts))
     return runs
