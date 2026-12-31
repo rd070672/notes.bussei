@@ -109,6 +109,10 @@ export default {
     "/sys/linux",
     "/sys/good-code",
     "/calc/berry",
-    "/calc/thermodynamics-calc"
+    "/calc/thermodynamics-calc",
+    "/data/cnn",
+    "/data/importance",
+    "/data/persistent",
+    "/data/doe"
   ]
 }
