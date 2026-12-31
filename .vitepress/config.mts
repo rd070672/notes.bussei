@@ -96,7 +96,8 @@ export default defineConfig(withEnglish({
           token.type === 'heading_open' && token.level === 0 && index > heading ? [index] : [])
         const refs = sections.slice(0, 2).find(i =>
           /^(?:\d+\.\s*)?参考(?:にした)?(?:ドキュメント|リンク|文献)/.test(state.tokens[i + 1].content))
-        const start = sections.find(i => i > (refs ?? heading) && state.tokens[i].tag === 'h2')
+        const start = sections.find(i => i > (refs ?? heading) && state.tokens[i].tag === 'h2'
+          && state.tokens[i + 1].content !== 'この記事からわかること')
         const card = new state.Token('html_block', '', 0)
         card.content = '<RelatedReading />\n'
         state.tokens.splice(start ?? heading + 2, 0, card)
