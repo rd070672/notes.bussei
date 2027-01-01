@@ -157,6 +157,7 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
   text-wrap: pretty;
   text-decoration: none;
 }
+.day li a:lang(ja) { word-break: auto-phrase; overflow-wrap: anywhere; line-break: strict; }
 .day li a:hover, .day li a:focus-visible {
   color: var(--vp-c-brand-1);
   text-decoration: underline;
@@ -197,7 +198,9 @@ onUnmounted(() => document.removeEventListener('click', openRecent, true))
 }
 @media (max-width: 600px) {
   .recent .day li { grid-template-columns: 7em minmax(0, 1fr); gap: .6em; }
+  .recent .day li:lang(ja) { grid-template-columns: 6.5em minmax(0, 1fr); gap: .5em; }
   .badge { font-size: .72rem; }
+  .badge:lang(ja) { white-space: normal; overflow-wrap: anywhere; }
   .filter select { font-size: 13px; padding-left: 8px; padding-right: 26px; }
 }
 html[lang=en] .recent .day li {grid-template-columns: minmax(0,1fr); gap:4px}
