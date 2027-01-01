@@ -5,6 +5,8 @@ title: "Bussei Notes"
 titleTemplate: false
 
 recent:
+  exp/pvd: "2027-01-01"
+  exp/xps: "2027-01-01"
   data/importance: "2027-01-01"
   data/persistent: "2027-01-01"
   data/doe: "2027-01-01"
@@ -15,8 +17,6 @@ recent:
   sys/good-code: "2027-01-01"
   calc/fem: "2026-12-31"
   exp/sampling-digital: "2026-12-31"
-  exp/pvd: "2026-12-31"
-  exp/xps: "2026-12-31"
   calc/ab-calc: "2026-12-31"
   calc/localized-electron-magnetism: "2026-12-31"
   calc/md: "2026-12-31"
