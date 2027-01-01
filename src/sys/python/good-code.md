@@ -226,7 +226,7 @@ class RateTest(unittest.TestCase):
 
 上のテストで比較した0と9は、いずれも浮動小数点数で正確に表せる。測定時間を小数で記録した場合や、加算順序を変えた場合には、丸めのために末尾の数桁だけが変わることがある。
 
-配列を比較するときは、まず試料の並びと配列の形状を確かめる。[NumPy の `allclose`](https://numpy.org/doc/stable/reference/generated/numpy.allclose.html) は形状の異なる配列でも、要素を繰り返して比較できる場合があるためである。計算値を $a$、基準値を $b$ とすると、有限の値に対する判定は各要素について
+配列を比較するときは、まず試料の並びと配列の形状を確かめる。NumPy の [`allclose`](https://numpy.org/doc/stable/reference/generated/numpy.allclose.html) は形状の異なる配列でも、要素を繰り返して比較できる場合があるためである。計算値を $a$、基準値を $b$ とすると、有限の値に対する判定は各要素について
 
 $$
 |a-b| \leq \mathrm{atol} + \mathrm{rtol}\,|b|

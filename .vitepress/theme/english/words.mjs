@@ -27,6 +27,14 @@ function makeEnglish(dict,missing=()=>{},found=()=>{}){
    if(m=key.match(/^(\d{4})年(\d+)月$/))return ['January','February','March','April','May','June','July','August','September','October','November','December'][+m[2]-1]+' '+m[1]
    if(m=key.match(/^(.+?) · 配位数 (\d+)$/))return m[1]+' · Coordination number '+m[2]
    if(m=key.match(/^分野別記事 ([\d,]+)件 ・ 新しい順$/))return m[1]+' articles · Newest first'
+   // PhaseLever.vue updates these labels and the SVG description with each slider change.
+   if(m=key.match(/^(\d+) ℃、B (\d+) wt\.% における平衡状態$/))return 'Equilibrium at '+m[1]+' °C and '+m[2]+' wt.% B'
+   if(m=key.match(/^全体の B 濃度 (\d+) wt\.%$/))return 'Overall B content '+m[1]+' wt.%'
+   if(m=key.match(/^温度 (\d+) ℃$/))return 'Temperature '+m[1]+' °C'
+   if(m=key.match(/^● B 濃度 α 相 ([\d.]+) wt\.%、液相 ([\d.]+) wt\.%$/))return '● B content — α '+m[1]+' wt.%, liquid '+m[2]+' wt.%'
+   if(m=key.match(/^質量分率 α 相 ([\d.]+%)、液相 ([\d.]+%)$/))return 'Mass fractions — α '+m[1]+', liquid '+m[2]
+   if(m=key.match(/^(α 相|液相)のみ。$/))return m[1]==='α 相'?'Solid α only.':'Liquid only.'
+   if(m=key.match(/^B 濃度は全体と同じ (\d+) wt\.%$/))return 'B content equals the overall composition of '+m[1]+' wt.%'
    if(Object.hasOwn(dict,key)){found(key,dict[key]);return dict[key]}
    if(m=key.match(/^測定順のまま ([\d,]+) 点を結んでいます。$/))return 'The curve connects '+m[1]+' points in measurement order.'
    if(m=key.match(/^CSV の列名は T_K, x_(\w+), dG_eV_atom, phase。$/))return 'CSV columns: T_K, x_'+m[1]+', dG_eV_atom, phase.'

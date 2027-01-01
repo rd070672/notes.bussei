@@ -1,4 +1,7 @@
 {
+  "原子間ポテンシャルの勾配から力を求める。": "Forces follow from the negative gradient of the interatomic potential.",
+  "時間刻みを変えて積分誤差を調べる。": "Varying the time step reveals integration errors.",
+  "拡散係数の評価には十分に長い観測時間が必要である。": "Estimating a diffusion coefficient requires observing motion over a sufficiently long interval.",
   "分子動力学法では原子間ポテンシャルから力を求め、運動方程式を数値積分して原子の軌道を得る。積分誤差と熱揺らぎを区別し、構造や拡散の評価に必要な時間刻みと観測時間を決める。": "Molecular dynamics (MD) integrates the equations of motion using forces derived from an interatomic potential. Separating numerical errors from thermal fluctuations helps determine the time step and sampling duration needed for structural and diffusion measurements.",
   "粒子 $（質量 $、位置 $、運動量 $）に対して": "For particle $ of mass $, position $ and momentum $,",
   "であり、力はポテンシャルエネルギー $ から": "the force follows from the potential energy $ as",

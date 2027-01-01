@@ -1,4 +1,7 @@
 {
+  "吸収原子の周囲の構造から吸収スペクトルを計算する。": "FEFF10 calculates absorption spectra from the local structure around the absorber.",
+  "光電子の多重散乱がスペクトルの形に影響する。": "Multiple scattering of the photoelectron shapes the spectrum.",
+  "既知の構造で配位数や原子間距離を検証する。": "A known structure provides a check on coordination numbers and interatomic distances.",
   "FEFF10は、吸収原子の周囲にある原子の種類と位置から、光電子の多重散乱を考慮してX線吸収微細構造（XAFS）を計算するプログラムである。ここでは、Bussei Toolsの計算例を読むところから始め、手元のPCにFEFF10を導入し、自分の構造で計算を実行して結果を検証するまでを扱う。": "FEFF10 calculates X-ray absorption fine structure (XAFS) from the species and positions of atoms around an absorber, accounting for multiple scattering of the photoelectron. Start with a worked example in Bussei Tools, then install FEFF10 on your computer and test a structure of your own.",
   "測定の原理と吸収係数の定義は[X線吸収微細構造の原理]で扱っている。ここでの出発点は原子座標である。結晶構造から計算したスペクトルと測定結果を比較し、どの吸収サイトや散乱経路が観測された特徴を説明するかを調べる。": "See [XAFS fundamentals] for the measurement principle and absorption coefficient. Here we start with atomic coordinates. Comparing calculated and measured spectra helps identify which sites and scattering paths account for particular features.",
   "やりたいこと": "Task",

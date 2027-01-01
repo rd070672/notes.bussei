@@ -1,4 +1,7 @@
 {
+  "単層パーセプトロンの決定境界は線形である。": "A single-layer perceptron has a linear decision boundary.",
+  "非線形な中間層を使うと排他的論理和を表現できる。": "A nonlinear hidden layer can represent exclusive OR.",
+  "誤差逆伝播で各層の重みに対する損失の勾配を求める。": "Backpropagation computes the gradient of the loss with respect to the weights in each layer.",
   "単層パーセプトロンは入力の重み付き和で二つのクラスを分ける。排他的論理和を例に線形分離の限界を示し、非線形な中間層と誤差逆伝播の役割を整理する。": "A single perceptron separates two classes using a weighted sum of inputs. Exclusive OR illustrates the limits of linear separation and the roles of nonlinear layers and backpropagation.",
   "入力ベクトルを $、重みを $、バイアスを $ とする。 スコア（活性）を": "Let $ be the input, $ the weights and $ the bias. Define the score by",
   "と定義し、2値出力はしきい値関数で与えるのが基本である。": "and apply a threshold for binary output.",

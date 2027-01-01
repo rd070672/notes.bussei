@@ -1,5 +1,8 @@
 {
-  "有限要素法は、連続体の境界値問題を弱形式（変分形式）へ変換し、基底関数で近似して疎な連立方程式として解く数値解法である。複雑形状、異方性、材料定数の空間不均一、界面条件を同一の枠組みで扱える方法である。": "The finite element method (FEM) converts a continuum boundary value problem to a weak or variational form. Approximating the unknown fields with basis functions gives a sparse system of equations. The framework accommodates complex geometry, anisotropy, spatially varying properties and interface conditions.",
+  "弱形式では微分方程式を積分の形で表す。": "The weak form expresses a differential equation in integral form.",
+  "要素内の未知量を形状関数で近似する。": "Shape functions approximate the unknown field within each element.",
+  "境界条件とメッシュの細かさが解の精度を左右する。": "Boundary conditions and mesh resolution affect solution accuracy.",
+  "有限要素法では、連続体の境界値問題を弱形式に書き換え、未知の場を基底関数で近似して疎な連立方程式を得る。複雑な形状や異方性、場所ごとに異なる材料定数、界面の条件も同じ枠組みで扱える。": "The finite element method (FEM) converts a continuum boundary value problem to a weak or variational form. Approximating the unknown fields with basis functions gives a sparse system of equations. The framework accommodates complex geometry, anisotropy, spatially varying properties and interface conditions.",
   "対象は、領域 $ と境界 $ 上で定義される偏微分方程式（PDE）である。": "Consider a partial differential equation (PDE) on a domain $ with boundary $.",
   "代表例（スカラー場）": "Examples of scalar fields",
   "ポアソン方程式：$": "Poisson equation $",

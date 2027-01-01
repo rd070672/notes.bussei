@@ -1,4 +1,7 @@
 {
+  "相や組成の連続的な変化で界面を表す。": "A continuous variation in phase or composition represents an interface.",
+  "変数の総量が保存されるかで発展方程式を選ぶ。": "Whether a field is conserved determines which evolution equation to use.",
+  "格子幅と時間刻みを別々に変えて収束を確かめる。": "Vary the grid spacing and time step independently to test convergence.",
   "フェーズフィールド法は、相や組成の空間分布を連続場で表し、自由エネルギーに基づいて界面の運動を計算する。変数の保存性を出発点に、格子幅と時間刻みの選択を計算結果の検証に結びつける。": "Phase-field models represent phase and composition as continuous fields. Their free energy drives interface motion, and the conservation laws provide tests for choosing grid spacing and time step.",
   "界面を「厚みをもつ遷移領域」として表し、相（または結晶方位、損傷など）を表す場を 秩序変数（phase-field）$ で表現する。組成など保存される量は濃度場 $（あるいは $）で表す。": "A diffuse interface spans a finite region. An order parameter $ describes phase, orientation or damage, while a concentration field $ or $ represents a conserved composition.",
   "界面追跡を不要にする代償として、界面幅 $ を有限にとる。その結果、幾何学的な界面条件は「自由エネルギー汎関数＋運動学（勾配流）」に置き換わる。": "The finite width $ removes the need to track the interface. A free-energy functional and its gradient flow replace explicit geometric conditions at a moving boundary.",

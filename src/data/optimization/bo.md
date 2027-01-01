@@ -1,95 +1,101 @@
 # ベイズ最適化（BO）
 
-ベイズ最適化（BO: Bayesian Optimization）とは、評価に時間やコストがかかるブラックボックス関数（実験・計算）を、少ない試行回数で最適化する逐次探索手法である。材料開発では、組成・プロセス条件・合成条件・熱処理条件の最適化や自律実験（closed-loop）に特に有効である。
+## この記事からわかること
+
+- 代理モデルで物性値とその不確かさを予測する。
+- 獲得関数の値を比べて次に試す実験条件を選ぶ。
+- 測定誤差と予測の不確かさを区別する。
+
+ベイズ最適化（BO: Bayesian Optimization）とは、評価に時間やコストがかかるブラックボックス関数（実験・計算）を、限られた試行回数で最適化するための逐次探索手法である。材料開発では、組成・プロセス条件・合成条件・熱処理条件の最適化や自律実験（closed-loop）に利用できる。
 
 
 ## 参考ドキュメント
-- Peter I. Frazier, A Tutorial on Bayesian Optimization, arXiv:1807.02811 (2018)
-  https://arxiv.org/pdf/1807.02811
-- Bobak Shahriari et al., Taking the Human Out of the Loop: A Review of Bayesian Optimization, Proc. IEEE (2016)（著者公開PDF）
-  https://www.cs.ox.ac.uk/people/nando.defreitas/publications/BayesOptLoop.pdf
-- 中山亮, 材料研究者がベイズ最適化を物質合成に活用するには, J. Jpn. Assoc. Crystal Growth (2024)（PDF）
-  https://www.jstage.jst.go.jp/article/jjacg/51/4/51_51-4-02/_pdf/-char/en
 
+- Peter I. Frazier, [A Tutorial on Bayesian Optimization](https://arxiv.org/pdf/1807.02811), arXiv:1807.02811 (2018).
+- Bobak Shahriari et al., [Taking the Human Out of the Loop: A Review of Bayesian Optimization](https://www.cs.ox.ac.uk/people/nando.defreitas/publications/BayesOptLoop.pdf), Proc. IEEE (2016).
+- 中山亮「[材料研究者がベイズ最適化を物質合成に活用するには](https://www.jstage.jst.go.jp/article/jjacg/51/4/51_51-4-02/_pdf/-char/ja)」日本結晶成長学会誌 51, 51-4-02 (2024).
 
 ## 1. 何を「最適化」するのか
-目的関数（最大化/最小化）
+目的関数は、最大化または最小化したい量を入力条件の関数として表したものである。
 - 物性：硬さ、磁化、保磁力、電気伝導率、Seebeck係数、触媒活性、寿命など
 - 構造指標：相分率、結晶配向度、欠陥密度、粒径、ピーク比、結晶性など
 - 工程指標：歩留まり、膜質、再現性、スループット、コストなど
 
-設計変数（入力）
+設計変数には、実験者が変更できる条件を選ぶ。
 - 組成（混合比）、温度、時間、圧力、雰囲気、冷却速度、成膜条件、焼結条件、添加剤量など
 
 
 ## 2. BOの基本アイデア（サロゲート + 獲得関数）
-BOは次の2つで構成される。
+BOの中心は次の二つである。
 
-1) サロゲートモデル（代理モデル）
-未知の目的関数 $f(\mathbf{x})$ を、観測データ $(\mathbf{x}_n, y_n)$ から近似し、不確かさも同時に推定する。
+1. サロゲートモデル（代理モデル）は、未知の目的関数 $f(\mathbf{x})$ を、観測データ $(\mathbf{x}_{n}, y_{n})$ から近似し、不確かさも同時に推定する。
 
-2) 獲得関数（acquisition function）
-「次にどこを測るべきか」を、予測平均と不確かさを用いて1点（または複数点）提案する。
+2. 獲得関数（acquisition function）は予測平均や不確かさを使い、候補ごとに次に測る価値を数値化する。最大値を与える1点または複数点を提案する。
 
-逐次探索の骨格
-- 観測：$y_n = f(\mathbf{x}_n) + \varepsilon_n$
+これまでの観測データを $\mathcal{D}$、観測誤差を $\varepsilon_{n}$、獲得関数を $a$ として次の操作を繰り返す。
+- 観測：$y_{n} = f(\mathbf{x}_{n}) + \varepsilon_{n}$
 - 学習：サロゲートから $p(f|\mathcal{D})$ を更新
 - 提案：$\mathbf{x}_{n+1} = \arg\max_{\mathbf{x}} a(\mathbf{x}; p(f|\mathcal{D}))$
 - 実験/計算：$y_{n+1}$ を取得しデータに追加
 
 
 ## 3. ガウス過程（GP）回帰によるサロゲート
-代表的サロゲートはガウス過程（Gaussian Process, GP）である。
+代表的な代理モデルの一つがガウス過程（Gaussian process, GP）である。入力に対して関数値がどう変わるかを、平均関数 $m$ と共分散関数（カーネル）$k$ を通じて表す。
 
-事前分布
-$$
-f(\mathbf{x}) \sim \mathcal{GP}\left(m(\mathbf{x}), k(\mathbf{x},\mathbf{x}')\right)
-$$
+関数に対する事前分布を次のように置く。
 
-観測ノイズ（ガウス）
 $$
-y = f(\mathbf{x}) + \varepsilon,\quad \varepsilon \sim \mathcal{N}(0,\sigma_n^2)
+f \sim \mathcal{GP}\left(m(\mathbf{x}), k(\mathbf{x},\mathbf{x}')\right)
 $$
 
-学習データを $X=[\mathbf{x}_1,\dots,\mathbf{x}_N]$、$\mathbf{y}=[y_1,\dots,y_N]^T$ とすると、
-予測平均と分散は
-$$
-\mu(\mathbf{x}) = k(\mathbf{x},X)\left(K+\sigma_n^2 I\right)^{-1}\mathbf{y}
-$$
-$$
-\sigma^2(\mathbf{x}) = k(\mathbf{x},\mathbf{x}) - k(\mathbf{x},X)\left(K+\sigma_n^2 I\right)^{-1}k(X,\mathbf{x})
-$$
-ここで $K_{ij}=k(\mathbf{x}_i,\mathbf{x}_j)$ である。
+観測誤差は各点で独立かつ等分散の正規分布に従うと仮定する。
 
-よく使うカーネル例（連続変数）
-- RBF（ガウス）, Matérn（粗さを調整しやすい）
-材料では「なめらかな応答」か「急峻な相変化がある」かで選択が効く。
+$$
+y = f(\mathbf{x}) + \varepsilon,\quad \varepsilon \sim \mathcal{N}(0,\sigma_{\mathrm{n}}^{2})
+$$
 
+学習データを $X=(\mathbf{x}_{1},\dots,\mathbf{x}_{N})$、$\mathbf{y}=(y_{1},\dots,y_{N})^{T}$ とする。潜在関数の予測平均と分散は次の式で求める。
+
+$$
+\begin{aligned}
+A &= K+\sigma_{\mathrm{n}}^{2} I ,\\
+\mu(\mathbf{x}) &= m(\mathbf{x})+k(\mathbf{x},X)A^{-1}[\mathbf{y}-m(X)],\\
+\sigma^{2}(\mathbf{x}) &= k(\mathbf{x},\mathbf{x})-k(\mathbf{x},X)A^{-1}k(X,\mathbf{x}).
+\end{aligned}
+$$
+
+$K_{ij}=k(\mathbf{x}_{i},\mathbf{x}_{j})$、$I$ は単位行列、$m(X)$ は各学習点の事前平均を並べた列ベクトルである。$k(\mathbf{x},X)$ は候補点と全学習点の共分散を並べた行ベクトルで、$k(X,\mathbf{x})$ はその転置である。次の測定値の予測分散には、さらに観測ノイズの分散 $\sigma_{\mathrm{n}}^{2}$ が加わる。
+
+連続変数には滑らかな応答を仮定するRBF（ガウス）カーネルや、滑らかさを調整できるMatérnカーネルを用いる。相境界で物性が急変する場合は、変化を過度に平滑化していないか、境界付近の測定値と予測を比較する。
 
 <BookTip asin="4061529269" title="持橋大地・大羽成征『ガウス過程と機械学習』" />
 
 ## 4. 獲得関数：探索（exploration）と活用（exploitation）
-獲得関数は、未探索の領域（不確かさ大）を探索することと、良さそうな領域（平均が良い）を活用することをバランスする。
+獲得関数は、不確かさの大きい領域を調べる「探索」と、予測平均の高い領域を優先する「活用」の配分を決める。
 
-代表的獲得関数（最大化の例）
+以下では最大化を考える。観測誤差が無視できる場合は、既に得た最大値を $f_{\mathrm{best}}$ とする。$\xi\ge 0$ は改善に求める余裕、$\kappa\ge 0$ は不確かさに与える重みである。
 
 | 名称 | 形（概念） | 特徴 |
 |---|---|---|
-| PI（Probability of Improvement） | $P(f(\mathbf{x}) \ge f_{\mathrm{best}}+\xi)$ | 改善確率を重視、保守的になりうる |
-| EI（Expected Improvement） | $E[\max(0, f(\mathbf{x})-f_{\mathrm{best}}-\xi)]$ | 実務で定番、探索と活用のバランスが良い |
-| UCB（Upper Confidence Bound） | $\mu(\mathbf{x})+\kappa\sigma(\mathbf{x})$ | 直感的、$\kappa$ が探索強度 |
+| 改善確率（PI） | $P(f(\mathbf{x}) \ge f_{\mathrm{best}}+\xi)$ | 改善確率を重視、保守的になりうる |
+| 期待改善量（EI） | $E[\max(0, f(\mathbf{x})-f_{\mathrm{best}}-\xi)]$ | 改善の確率と大きさをともに反映 |
+| 信頼上限（UCB） | $\mu(\mathbf{x})+\kappa\sigma(\mathbf{x})$ | 直感的、$\kappa$ が探索強度 |
 
-（最小化では符号を反転するか、$f_{\mathrm{best}}$ の定義を入れ替える。）
+最小化する場合は $-f$ を最大化する。元の関数を使うなら、既知の最小値から予測値を引いて改善量を求める。
 
-EIの閉形式（$f(\mathbf{x}) \sim \mathcal{N}(\mu,\sigma^2)$ を仮定）
+予測分布が $f(\mathbf{x})\sim\mathcal{N}(\mu,\sigma^{2})$ で $\sigma>0$ なら、EIは次のように書ける。
+
 $$
 \mathrm{EI}(\mathbf{x}) = (\mu - f_{\mathrm{best}}-\xi)\Phi(z) + \sigma \phi(z),
 \quad z=\frac{\mu - f_{\mathrm{best}}-\xi}{\sigma}
 $$
-$\Phi,\phi$ は標準正規分布のCDF/PDFである。
+$\Phi,\phi$ は標準正規分布の累積分布関数と確率密度関数である。$\sigma=0$ ならEIは $\max(0,\mu-f_{\mathrm{best}}-\xi)$ となる。
 
+例として、硬さを最大化する熱処理条件を二つ比較する。既知の最大値を10 GPa、$\xi=0$ とし、予測平均と標準偏差を条件Aで10.1 GPaと0.1 GPa、条件Bで10.0 GPaと0.4 GPaと仮定する。Aでは $z=1$ でEIは約0.108 GPa、Bでは $z=0$ で約0.160 GPaとなる。平均値はAの方が高いが、EIは大きく改善する可能性を見込んでBを選ぶ。
 
-## 5. 「BOが強い」条件
+観測誤差が大きいと、偶然高かった測定値を基準にして改善を過小評価し得る。反復測定からノイズを見積もり、既測定点の真の値の不確かさも平均化するノイズ対応のEIなどを検討する。
+
+## 5. BOが適する条件 {#_5-「boが強い」条件}
 - 1点の評価が重い（合成・測定・DFT/MD/真空成膜・放射光など）
 - 試行回数が限られる（例：数十回程度）
 - 変数次元が中程度（目安として20次元未満が扱いやすいことが多い）
@@ -107,9 +113,7 @@ $\Phi,\phi$ は標準正規分布のCDF/PDFである。
 - 品質制約：相純度、割れ、密着性
 - 装置制約：実現可能領域のみ
 
-考え方の例
-- 目的 $f(\mathbf{x})$ と制約 $g(\mathbf{x})$ を別サロゲートで学習し、
-  期待改善×実行可能確率 のように組み合わせて提案する。
+既知の安全上限や装置の限界を超える候補はあらかじめ除く。測定しないと分からない品質については、目的 $f(\mathbf{x})$ と制約 $g(\mathbf{x})$ を別々の代理モデルで学習する。両者の予測が独立なら、EIと制約を満たす確率の積で候補を比較できる。
 
 ### 6.3 多目的BO（Multi-objective）
 例：高性能と低コスト、強度と延性、活性と耐久性などの同時最適化。
@@ -130,28 +134,33 @@ $\Phi,\phi$ は標準正規分布のCDF/PDFである。
 - BO：逐次的に「次の1点」を賢く決める最適化である
 - AL（アクティブラーニング）：不確かさに基づいてデータ取得を制御する枠組みであり、BOはその最適化版と見なせる（獲得関数で制御する）
 
-実務では
-初期DOE（少数点で全体を押さえる）→ BOで詰める
-の順が安定である。
+例えば、初めに実験計画法（DOE）で設計領域の各所を測定し、以降はBOで候補を選ぶ。
 
 
 ## 8. 材料系応用例
-- 成膜条件の自律探索：XRDピーク比などを目的に、基板温度をBOで逐次提案し最適条件へ収束させる
+- 成膜条件の自律探索：XRDピーク比などを目的に、基板温度をBOで逐次提案し改善を試みる
 - 材料データを秘匿した共同最適化：企業・機関が物性データを共有せずにBOを回す（秘匿計算と組み合わせ）
 - 自律実験・自動化ライン：候補数が多いプロセスパラメータ探索を少数試行で絞り込む
 
 
 ## 9. 実装・ツール選定
-海外で利用例が多い実装
+目的に応じてライブラリを選ぶ。
 - BoTorch / Ax（PyTorch系、研究開発向け）
-- scikit-optimize（軽量、教育向け）
+- scikit-optimize（軽量で教材にも使われるが、[元のリポジトリ](https://github.com/scikit-optimize/scikit-optimize)は2024年にアーカイブされた）
 - GPyTorch（GPを強化したい場合）
 
-注意点
+計算や実験を始める前に次の点を決めておく。
 - 目的関数のスケーリング（単位・桁）を揃えると安定する
-- ノイズの扱い（反復点の導入）が推奨である
+- 同じ条件での反復測定を組み込み、観測誤差を見積もる
 - 物理的に不可能な領域は、制約として明示するのが原則である
 
+## まとめと展望 {#まとめ}
 
-## まとめ
-ベイズ最適化は、サロゲートモデルで目的関数の予測と不確かさを推定し、獲得関数で次の実験点を提案することで、少ない試行回数で最適条件へ到達する方法である。材料研究では、DOEで全体像を押さえた上でBOにより局所探索・最適化を進める運用が実装容易で効果が高いのである。
+ベイズ最適化では、代理モデルが予測した物性値と不確かさを使い、獲得関数で次の実験条件を選ぶ。硬さの例のように、平均値が最も高い候補と、期待改善量が最も大きい候補は一致しないことがある。
+
+限られた試行で大域的な最適解に到達する保証はない。初期の実験計画と試行回数をそろえ、無作為探索などと比べてどこまで改善できたかを調べる。最終候補を独立に再測定すれば、改善が試料間のばらつきよりも大きいか確かめられる。
+
+## その他参考文献
+
+- C. E. Rasmussen and C. K. I. Williams, [Gaussian Processes for Machine Learning, Chapter 2](https://gaussianprocess.org/gpml/chapters/RW2.pdf), MIT Press (2006).
+- BoTorch, [Constraints](https://botorch.org/docs/constraints).
