@@ -2329,5 +2329,12 @@
   "7. 制約のある実験とD最適計画 {#_7-最適設計}": "7. D-optimal designs under constraints",
   "8. 実験を進める手順 {#_8-doeの標準ワークフロー}": "8. Planning and running the experiment",
   "9. 結果を解釈するときの注意点 {#_9-注意点}": "9. Interpreting the results",
-  "10.2 電磁場における要素選択：$H(\\mathrm{curl})$ と $H(\\mathrm{div})$": "10.2 Choosing elements for electromagnetic fields in H(curl) and H(div)"
+  "10.2 電磁場における要素選択：$H(\\mathrm{curl})$ と $H(\\mathrm{div})$": "10.2 Choosing elements for electromagnetic fields in H(curl) and H(div)",
+  "幾何学的位相": "Geometric phase",
+  "全編み込み": "Full braid",
+  "断熱近似": "Adiabatic approximation",
+  "動力学的位相": "Dynamical phase",
+  "編み込み": "Braiding",
+  "融合チャネル": "Fusion channel",
+  "量子ドット": "Quantum dot"
 }
